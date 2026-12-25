@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Packing · China trip</title>
+<meta name="claude:search" content="A day-by-day group trip itinerary website in an ink-and-seal style: black ink on white paper, red seal stamps for dates, and an ink-wash mountain header with the route shown as a row of city seals. During the trip it opens on today with what's on now and next and tonight's hotel in Chinese for the driver; place names link to their address and map.">
+<style>
+:root{color-scheme:light;--paper:#fbfbf9;--ink:#151515;--red:#c8231b;--mute:#6a6a66;--line:#e6e3dc;--wash:#f3f1ec;
+--serif:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--brush:"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi","Songti SC",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,h4,h5{font-family:var(--serif);line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.cjk{font-family:var(--brush);font-weight:400}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:clamp(28px,5vw,56px)}
+.hero svg.mt{position:absolute;inset:auto 0 0 0;width:100%;height:clamp(180px,30vw,320px);z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(32px,6vw,64px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hero h1 .cjk{color:var(--red);font-size:1.15em}
+.hero p.sub{margin:10px 0 0;font-size:17px;color:#3a3a37;max-width:60ch}
+.route{display:flex;align-items:flex-start;gap:0;margin-top:clamp(28px,5vw,56px);padding-bottom:clamp(36px,6vw,72px);overflow-x:auto;scrollbar-width:none}
+.stop{flex:1 0 104px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding:4px 4px 0}
+.stop::before{content:"";position:absolute;top:34px;left:-50%;width:100%;height:5px;border-radius:3px;background:linear-gradient(90deg,rgba(21,21,21,.85),rgba(21,21,21,.55) 40%,rgba(21,21,21,.9));z-index:0;clip-path:polygon(0 30%,30% 0,70% 20%,100% 0,100% 100%,60% 80%,25% 100%,0 70%)}
+.stop:first-child::before{display:none}
+.stop .s{position:relative;z-index:1;width:62px;height:62px;display:grid;place-items:center;background:var(--red);color:#fff;font-size:36px;border-radius:6px;box-shadow:0 0 0 4px var(--paper);transform:rotate(var(--r,0deg))}
+.stop b{margin-top:10px;font:700 16px var(--serif)}
+.stop small{color:#3a3a37;font-size:13px;white-space:nowrap;background:rgba(251,251,249,.8);padding:0 4px;border-radius:3px}
+.stop.side .s{background:var(--paper);color:var(--red);border:2px solid var(--red)}
+.stop:hover .s{filter:brightness(1.08)}
+
+/* main */
+.lay{display:grid;grid-template-columns:310px minmax(0,1fr);gap:36px;padding-block:28px 12px}
+.list{display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 32px);overflow:auto;position:sticky;top:16px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding-block:4px;scrollbar-width:thin}
+.list>*{flex:none}
+.list .city{padding:16px 10px 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.list .city b{font:700 15px var(--serif);color:var(--red)}
+.list .city small{font-size:12px;color:var(--mute);text-align:right}
+.list button{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:center;text-align:left;padding:8px 10px;min-height:60px;border-radius:4px;width:100%}
+.list button:hover{background:var(--wash)}
+.list button .s{width:40px;height:40px;display:grid;place-items:center;border:1.5px solid var(--red);color:var(--red);font:700 17px var(--serif);border-radius:3px;line-height:1}
+.list button .s small{display:none}
+.list button .tx{display:flex;flex-direction:column;gap:2px}
+.list button b{font-weight:600;font-size:15px;line-height:1.25}
+.list button .m{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.list button .tag{font-size:11px;font-weight:600;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:0 7px;line-height:17px}
+.list button[aria-current=true]{background:var(--ink);color:#fff}
+.list button[aria-current=true] .s{background:var(--red);color:#fff;border-color:var(--red)}
+.list button[aria-current=true] .m{color:#c9c9c4}
+.list button[aria-current=true] .tag{color:#ffb3ad;border-color:#ffb3ad}
+
+.deck{position:relative;display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;align-items:flex-start;padding-bottom:16px;scrollbar-width:none}
+.card{flex:none;width:calc(100% - 10px);scroll-snap-align:start;background:#fff;border:1px solid var(--ink);box-shadow:8px 8px 0 var(--line);margin-right:8px}
+.card .hd{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:24px 140px 22px 24px;border-bottom:1px solid var(--ink);overflow:hidden;min-height:150px}
+.card .hd svg{position:absolute;right:0;bottom:0;width:240px;height:100%;z-index:0}
+.card .hd>*{position:relative;z-index:1}
+.card .hd .ch{position:absolute;right:22px;top:14px;font-size:72px;line-height:1;color:var(--ink)}
+.seal{width:64px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--red);color:#fff;font:900 28px/1 var(--serif);border-radius:4px;transform:rotate(-3deg)}
+.seal small{font:600 12px var(--sans);margin-top:3px}
+.card .hd p{margin:0;font-size:14px;color:var(--mute)}
+.card .hd h3{font-size:clamp(26px,3vw,36px);margin-top:4px}
+.vb{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1.5px solid var(--ink)}
+.vb.big{background:var(--ink);color:#fff}
+.bd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+.bd>div{padding:20px 24px 24px}
+.bd>div+div{border-left:1px dashed var(--line);background:#fdfcf9}
+.bd h4{font:600 13px var(--sans);color:var(--mute);margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.bd h4 i{width:10px;height:10px;transform:rotate(45deg);background:var(--red);display:inline-block}
+.bd h4 i.f{background:transparent;border:1.5px dashed var(--red)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px;padding-bottom:14px;position:relative}
+.tl li::before{content:"";position:absolute;left:86px;top:10px;bottom:-4px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl em{font-style:normal;font-size:13px;color:var(--mute);padding-top:2px}
+.tl .b{padding-left:16px;position:relative}
+.tl .b::before{content:"";position:absolute;left:-3px;top:7px;width:10px;height:10px;transform:rotate(45deg);background:var(--red);z-index:1}
+.tl .b.t::before{background:#fff;border:2px solid var(--red)}
+.tl b{font-weight:600}
+.n{display:block;font-size:14px;color:var(--mute)}
+.fr+.fr{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.fr em{font-style:normal;font-size:13px;color:var(--mute);display:block}
+.fr b{font-weight:600}
+.fr .a{display:block;font-size:13px;font-weight:600;color:var(--red)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opts span{font-size:14px;padding:4px 10px;border-radius:4px;background:#fff;border:1px solid var(--line)}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px}
+.tracks div{border:1px solid var(--ink);padding:10px 12px;background:#fff}
+.tracks h5{font-size:15px;color:var(--red)}
+.tracks p{margin:4px 0 0;font-size:14px}
+.empty{color:var(--mute);font-size:15px}
+.ctl{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ctl div{display:flex;gap:10px;align-items:center}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);font-size:20px}
+.ctl button:hover{background:var(--ink);color:#fff}
+.ctl span{font-size:14px;color:var(--mute)}
+.ctl .cp{width:auto;border-radius:999px;padding:0 16px;font-size:14px;font-weight:600}
+footer{padding-block:28px 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:28px}
+@media(max-width:980px){.bd{grid-template-columns:minmax(0,1fr)}.bd>div+div{border-left:0;border-top:1px dashed var(--line)}}
+@media(max-width:860px){
+ .lay{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:8px}
+ .list{position:sticky;top:0;z-index:5;background:var(--paper);flex-direction:row;max-height:none;overflow-x:auto;border-top:0;border-bottom:3px solid var(--ink);padding:8px 0;gap:4px;scrollbar-width:none}
+ .list .city{display:none}
+ .list button{grid-template-columns:44px;padding:4px;min-height:0;flex:none}
+ .list button{grid-template-columns:44px;width:auto}.list button>span:not(.s){display:none}
+ .list button .s{height:52px;width:44px;flex-direction:column;display:flex;justify-content:center}
+ .list button .s small{display:block;font:400 15px var(--brush);margin-top:2px}
+ .card .hd{padding:18px 64px 18px 18px;min-height:0}.card .hd .ch{font-size:44px;right:12px}.card .hd svg{width:170px}
+ .seal{width:54px;height:54px;font-size:24px}
+ .bd>div{padding:16px 18px 20px}
+ .tl li{grid-template-columns:68px minmax(0,1fr)}.tl li::before{left:74px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.sec{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:18px 24px 18px 16px;border-top:1px solid var(--line)}
+.sec:first-child{border-top:0}
+.sl{display:flex;flex-direction:column;align-items:center;gap:4px;align-self:start;text-align:center}
+.sl .cjk{width:38px;height:38px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:50%;font-size:21px;line-height:1}
+.sl b{font:600 13px var(--sans);color:var(--mute)}
+.si{display:flex;flex-direction:column;gap:10px;padding-top:6px}
+.bl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bl li{position:relative;padding-left:20px}
+.bl li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;transform:rotate(45deg);background:var(--red)}
+.bl li.travel::before{background:#fff;border:2px solid var(--red);width:7px;height:7px}
+.bl li.opt::before{background:#fff;border:1.5px solid var(--mute)}
+.bl li.opt{color:#3a3a37}
+.bl b{font-weight:600}
+.bl li.opt b{font-weight:500}
+.lab{font-weight:600;color:var(--red);margin-right:4px}
+.badge{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:0 8px;line-height:18px;margin-left:8px;vertical-align:2px;color:var(--mute);border:1px solid #bdbab3;background:#fff}
+.bl li.tbd::before{background:#fff;border:1.5px dashed var(--red)}
+.badge.tbd{border-style:dashed}
+.badge.tr{color:var(--red);border-color:var(--red)}
+.bl .n{display:block;font-size:14px;color:var(--mute)}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.pick span{font-size:14px;padding:4px 12px;border:1px solid var(--ink);border-radius:999px;background:#fff}
+.pick i{font-style:normal;font-size:12px;color:var(--mute)}
+.fb{position:relative;padding:14px 16px 16px;border-radius:10px;background:#f4f1ea;overflow:hidden}
+.fb::after{content:"";position:absolute;right:-10px;bottom:-14px;width:180px;height:70px;background:radial-gradient(ellipse at 70% 100%,rgba(21,21,21,.07) 0 45%,transparent 46%),radial-gradient(ellipse at 25% 100%,rgba(21,21,21,.05) 0 38%,transparent 39%);pointer-events:none}
+.fb .c{position:relative;z-index:1}
+.fb .h small{display:block;font-size:12px;font-weight:600;color:var(--red)}
+.fb .h b{display:block;font:700 18px/1.25 var(--serif)}
+.fb .n{display:block;font-size:14px;color:var(--mute)}
+.og{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.og span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:6px 14px 6px 12px;border-radius:999px;background:#fff;border:1px solid #dcd8cf;box-shadow:0 1px 0 rgba(21,21,21,.04)}
+.og span::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--red);flex:none}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:8px}
+.tg div{border:1px solid var(--ink);border-top:4px solid var(--red);background:#fff;padding:10px 12px}
+.tg h5{font-size:15px}
+.tg p{margin:4px 0 0;font-size:14px}
+.si{gap:0;padding-top:2px}
+.row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;position:relative;padding:5px 0}
+.row::before{content:"";position:absolute;left:64px;top:0;bottom:0;border-left:1px solid var(--line)}
+.row>:last-child{padding-left:6px}
+.at{font:600 14px/22px var(--sans);font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);white-space:nowrap}
+.at.r{font-weight:500;color:var(--mute)}
+.at.r em{font-style:normal;margin-right:1px}
+.row.f{padding:8px 0}
+.oc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px}
+.oc div{background:#fff;border:1px solid #dcd8cf;border-radius:8px;padding:9px 12px 10px;position:relative}
+.oc div b{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.oc div b::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--red);flex:none}
+.oc div p{margin:3px 0 0 13px;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.ol{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-top:8px;letter-spacing:.02em}
+.ol+.oc{margin-top:4px}
+@media(max-width:860px){.sec{display:block;padding:14px 14px 12px}.sl{flex-direction:row;gap:8px;margin-bottom:6px}.sl .cjk{width:28px;height:28px;font-size:16px}.sl b{font-size:13px;color:var(--ink)}.row{grid-template-columns:44px minmax(0,1fr);gap:10px}.row::before{left:50px}.at{font-size:12.5px}.oc{grid-template-columns:1fr}}
+.tabs{display:flex;gap:10px;align-items:center;font:600 14px var(--sans);margin-bottom:14px;position:relative;z-index:2}
+.tabs a{color:var(--mute);text-decoration:none;padding:4px 12px;border-radius:999px;border:1px solid transparent}
+.tabs a[aria-current]{color:var(--paper);background:var(--ink)}
+.tabs a:not([aria-current]):hover{border-color:var(--ink);color:var(--ink)}
+.tabs span{color:#bdbab3}
+
+/* links from the plan to Places */
+a.pl{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer}
+a.pl:hover{color:var(--red)}
+.card .hd .from{font-weight:600;color:var(--ink)}
+/* tonight */
+.stay .si{padding-top:4px}
+.ho{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:4px 0}
+.ho+.ho{border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}
+.ho .w{flex:1 1 220px}
+.ho .w small{display:block;font-size:12px;font-weight:600;color:var(--red)}
+.ho .w b{font-weight:600}
+.ho .w .zh{display:block;font:700 16px/1.35 var(--serif)}
+.ho .w .nb{color:var(--mute)}
+.dbtn{height:40px;padding:0 16px;border-radius:999px;background:var(--red);color:#fff!important;font-weight:600;font-size:14px;white-space:nowrap}
+/* today */
+.today{margin:18px 0 4px;border:1px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--line)}
+.today[hidden]{display:none}
+.today .th{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--ink);background:var(--ink);color:#fff}
+.today .th .seal{width:50px;height:50px;font-size:22px;flex:none;transform:rotate(-3deg)}
+.today .th small{display:block;font-size:12px;font-weight:600;color:#ffb3ad;letter-spacing:.04em}
+.today .th b{display:block;font:700 20px/1.2 var(--serif)}
+.today .tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0}
+.today .tb>div{padding:12px 18px 14px;border-top:1px solid var(--line)}
+.today .tb>div+div{border-left:1px solid var(--line)}
+.today .k{display:block;font-size:12px;font-weight:700;color:var(--red);letter-spacing:.03em;margin-bottom:2px}
+.today .k em{font-style:normal;color:var(--mute);font-weight:600;margin-left:6px}
+.today .v{font-weight:600}
+.today .v .n{font-weight:400}
+.today .go{margin:0 18px 14px;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;font-size:14px}
+.today .tn .ho{padding:0}
+/* place sheet + driver */
+.psh{position:fixed;inset:0;z-index:50;display:none}
+.psh.on{display:block}
+.psh .bg{position:absolute;inset:0;background:rgba(21,21,21,.45)}
+.psh .pn{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--paper);border:1px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;padding:18px 20px 22px}
+.psh .k{font-size:13px;font-weight:600;color:var(--red)}
+.psh h2{font-size:26px;margin-top:4px;padding-right:48px}
+.psh .zh{font:700 20px/1.3 var(--serif);margin-top:4px}
+.psh .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);font-size:22px;background:#fff}
+.psh p{margin:10px 0 0}
+.psh dl{margin:12px 0 0;display:grid;grid-template-columns:88px minmax(0,1fr);gap:6px 12px;font-size:14.5px}
+.psh dt{color:var(--mute);font-weight:600;font-size:13px;padding-top:2px}
+.psh dd{margin:0;overflow-wrap:anywhere}
+.psh .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.psh .acts a,.psh .acts button{display:inline-flex;align-items:center;height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--ink);background:#fff;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;color:var(--ink)}
+.psh .acts .pri{background:var(--red);border-color:var(--red);color:#fff}
+.psh .cut{margin-top:10px;border-left:3px solid var(--red);padding:6px 10px;background:#fbf5f3;font-size:14px}
+.drv{position:fixed;inset:0;z-index:60;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;overflow:auto}
+.drv.on{display:flex}
+.drv p{margin:0;font-size:15px;color:var(--mute)}
+.drv .cy{margin-top:14px;font:700 22px var(--serif);color:var(--red)}
+.drv .big{font:900 clamp(40px,12vw,96px)/1.15 var(--serif);margin:16px 0 10px;overflow-wrap:anywhere}
+.drv .addr{font:700 clamp(20px,5.5vw,34px)/1.35 var(--serif);max-width:24ch}
+.drv .en{margin-top:16px;font-size:16px;color:var(--mute)}
+.drv .rw{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;justify-content:center}
+.drv button{height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;background:#fff}
+.drv button.pri{background:var(--ink);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.stop{cursor:pointer}
+/* phones */
+@media(max-width:860px){
+ .list .city{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;padding:0 4px 0 8px;margin:0 0 0 6px;border:0;border-left:2px solid var(--red);min-width:56px}
+ .list .city:first-child{margin-left:0}
+ .list .city small{display:none}
+ .list .city b{font-size:12px;line-height:1.25;white-space:nowrap}
+ .list .city b span{display:block;font:400 14px var(--brush)}
+ .today .tb>div+div{border-left:0}
+}
+@media(max-width:600px){
+ .hero{padding-top:12px}
+ .hero svg.mt{height:96px;opacity:.55}
+ .hero h1{font-size:28px;gap:10px}
+ .hero p.sub{font-size:14px;margin-top:4px}
+ .route{margin-top:12px;padding-bottom:14px}
+ .stop{flex:1 0 64px}
+ .stop .s{width:40px;height:40px;font-size:22px}
+ .stop::before{top:21px;height:4px}
+ .stop b{font-size:13px;margin-top:6px}
+ .stop small{font-size:11px}
+ .tabs{margin-bottom:8px}
+ .today{margin-top:12px;box-shadow:4px 4px 0 var(--line)}
+ .today .th{padding:12px 14px}
+ .today .tb>div{padding:10px 14px 12px}
+ .today .go{margin:0 14px 12px}
+ .lay{padding-top:4px}
+}
+
+/* free-time finder and city shortcuts */
+a.find{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:12px;padding:10px 14px;min-height:44px;border:1.5px solid var(--red);border-radius:8px;background:#fff;color:var(--red);font-weight:700;font-size:15px;text-decoration:none}
+a.find::after{content:"›";margin-left:auto;font-size:20px;line-height:1}
+a.find span{font-weight:500;font-size:13px;color:var(--ink)}
+a.find:hover{background:var(--red);color:#fff}a.find:hover span{color:#fff}
+.near .qk+.qk{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.near .qk>b{display:block;font:700 15px/1.3 var(--serif);margin-bottom:6px}
+.near .qb{display:flex;flex-wrap:wrap;gap:8px}
+.near .qb a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;background:#fff}
+.near .qb a:hover{background:var(--ink);color:#fff}
+.near .lv{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.near .lv a{color:var(--red);font-weight:600}
+
+.sec.wx .wl{margin:0 0 6px;font-size:12.5px;color:#62625e}
+.wx1{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;padding:8px 0;border-top:1px dashed #e0ddd5}
+.wx1:first-of-type{border-top:0;padding-top:0}
+.wx1 b{font-weight:700}
+.wx1 .t{font-weight:700;font-variant-numeric:tabular-nums}
+.wx1 .t i{font-style:normal;color:#b5b1a8}
+.wx1 .w{grid-column:1/-1;font-size:14px;color:#3a3a37}
+.wx1 a{grid-column:1/-1;font-size:13px;font-weight:600;color:#c8231b}
+.wx1 a small{margin-left:6px;font-weight:400;color:#62625e}
+.tabs a.em-l{color:#c8231b;font-weight:700}
+
+.pk-wl{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-weight:700;color:#c8231b}
+/* today homepage */
+.today{border:0;background:none;box-shadow:none;margin:12px 0 8px}
+@media (max-width:700px){body.hm-trip .hero .sub,body.hm-trip .hero .route,body.hm-trip .hero .mt{display:none}body.hm-trip .hero h1{font-size:24px;margin:6px 0 0}}
+
+.bl .hw,.it .hw{display:block;margin-top:4px;font-size:13px;font-weight:600;color:#8a4b00}
+.bl .hw::before,.it .hw::before{content:"Hours: ";font-weight:700}
+/* six-tab nav: wrap instead of overflowing on phones */
+.tabs{flex-wrap:wrap;row-gap:6px}
+@media (max-width:520px){.tabs{gap:2px}.tabs span{display:none}.tabs a{padding:4px 9px}}
+.to-itin{margin:18px 0 6px;font:600 15px var(--sans)}
+.to-itin a{color:var(--ink)}
+
+/* Dec 16: forecast links and quick finds in the day header */
+.wx1 .fcl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.wx1 .fcl a{grid-column:auto}
+.wx1 a.fcb{font-weight:400;color:#62625e;text-decoration:underline;text-underline-offset:2px}
+.dq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.dq+.dq{margin-top:6px}
+.dq-l{flex-basis:100%;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.dq a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 10px;border-radius:8px;background:var(--wash);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.dq a svg{width:16px;height:16px;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dq a:hover{background:#fff;border-color:var(--ink)}
+.dq a:active{transform:translateY(1px)}
+@media (max-width:640px){.dq a{min-height:40px;font-size:14px}}
+.card .hd .dq svg{position:static;width:16px;height:16px;z-index:auto}
+/* Dec 16 21:17: tighter quick finds, one row on desktop */
+.dq{gap:5px;margin-top:10px;margin-right:-116px}
+.dq-l{font-size:11px;margin-bottom:1px}
+.dq a{min-height:30px;padding:0 9px 0 7px;gap:5px;font-size:13px;border-radius:7px}
+.card .hd .dq svg{width:14px;height:14px}
+@media (max-width:860px){.dq{margin-right:-46px}.dq a{min-height:34px;font-size:13px}}
+
+/* day card: hotel + emergency pop-up buttons */
+.dk{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.dk button{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px 0 8px;border-radius:7px;background:#fff;border:1px solid var(--ink);color:var(--ink);font-family:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer}
+.card .hd .dk svg,.day .dk svg,.dk svg{position:static;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;z-index:auto}
+.dk .dk-em{color:#c8231b;border-color:#c8231b}
+.dk .dk-em span{font-weight:700}
+.dk button:active{transform:translateY(1px)}
+@media (max-width:860px){.dk button{min-height:36px}}
+/* Dec 16: pager tidy. Phones use the sticky day strip and swipe, so the arrows go. */
+.ctl{justify-content:flex-start}
+.ctl span{min-width:92px;text-align:center}
+@media (max-width:860px){.ctl{display:none}}
+
+/* Dec 16: compact day card header on phones */
+.dql{display:none}
+@media (max-width:700px){
+ .card .hd{padding:12px;gap:10px;min-height:0}
+ .card .hd>div{flex:1 1 auto;min-width:0}
+ .card .hd>svg,.card .hd .ch{display:none}
+ .card .hd .seal{width:44px;height:44px;font-size:20px;transform:rotate(-2deg)}
+ .card .hd .seal small{font-size:10.5px;margin-top:1px}
+ .card .hd p{font-size:12.5px}
+ .card .hd h3{font-size:20px;line-height:1.2;margin-top:1px}
+ .card .hd .vb{margin:7px 6px 0 0;font-size:12px;padding:1px 8px;border-width:1px;vertical-align:middle}
+ .card .hd .dk{display:inline-flex;vertical-align:middle;margin:7px 0 0;gap:6px;flex-wrap:nowrap}
+ .card .hd .dk button{min-height:32px;font-size:13.5px;padding:0 10px 0 8px;border-radius:7px}
+ .card .hd .dk svg{width:14px;height:14px}
+ .dq{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:10px -12px 0 -54px;padding:0 24px 0 12px;scroll-padding-left:12px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+ .dq::-webkit-scrollbar{display:none}
+ .dq+.dq{margin-top:8px}
+ .dq-l{display:none}
+ .dq a{flex:none;scroll-snap-align:start;min-height:32px;font-size:13.5px;padding:0 10px 0 8px;gap:5px}
+ .card .hd .dq svg{width:14px;height:14px}
+ .dql{display:block;margin:10px 0 -4px -54px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+}
+
+/* Dec 16: route row, no overlap at any width */
+.route{gap:0;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;position:relative;z-index:1}
+.route .stop{flex:1 0 auto;min-width:96px;padding:4px 8px 0;scroll-snap-align:start}
+.route .stop b,.route .stop small{white-space:nowrap}
+.route .stop b{font-size:15px;line-height:1.25}
+.route .stop small{font-size:12.5px}
+.route .stop::before{left:0;width:100%}
+.route .stop:first-child::before{display:block;left:50%;width:50%}
+.route .stop:last-child::before{width:50%}
+.route .stop:only-child::before{display:none}
+@media (max-width:1300px){.hero svg.mt circle{display:none}}
+@media (max-width:1100px){
+ .route{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ .route .stop{min-width:88px;padding:4px 6px 0}
+ .route .stop b{font-size:14px}
+ .route .stop small{font-size:12px}
+}
+@media (max-width:600px){
+ .route{margin-inline:calc(-1 * max(5vw,16px));padding-left:max(5vw,16px)}
+ .route .stop{min-width:72px;padding:4px 5px 0}
+ .route .stop b{font-size:13px}
+ .route .stop small{font-size:11px;padding:0 3px}
+}
+
+/* Dec 16: outfit lines in the schedule */
+.wrb{display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:30px;margin:0;padding:4px 11px 4px 9px;border:1px dashed #cfcbc2;border-radius:999px;background:transparent;color:var(--mute);font-family:inherit;font-size:13.5px;font-weight:500;line-height:1.3;text-align:left;cursor:pointer}
+.wrb svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wrb b{color:var(--ink);font-weight:600}
+.wrb i{font-style:normal;font-size:16px;line-height:1;margin-left:1px}
+.wrb:hover{border-color:var(--mute)}
+.wrb:active{transform:translateY(1px)}
+.wr.c .wrb{border-color:rgba(200,35,27,.45);color:#9a1c15}
+.wr.c .wrb b{color:#9a1c15}
+.row.wr{padding:3px 0}
+
+@media (max-width:860px){.row.wr{display:block;padding:4px 0}.row.wr::before,.row.wr>.at{display:none}.row.wr>div{padding-left:0}}
+
+/* Dec 16 22:05: outfit lines easier to spot */
+.wrb{gap:8px;min-height:34px;padding:6px 12px 6px 9px;border:1px solid #ecdcc4;border-radius:10px;background:#fbf4e9;color:var(--ink);font-size:14px;font-weight:500}
+.wrb svg{width:18px;height:18px;stroke:var(--red);stroke-width:1.7}
+.wrb b{color:var(--red);font-weight:700}
+.wrb i{color:var(--red);opacity:.75;font-size:18px;margin-left:2px}
+.wrb:hover{background:#f7ecda;border-color:#dcc6a4}
+.wr.c .wrb{background:#fcefed;border-color:#f0cdc8;color:var(--ink)}
+.wr.c .wrb b{color:var(--red)}
+.hb{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 10px 0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer}
+.hb svg{position:static;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;z-index:auto}
+.hb:hover{border-color:var(--ink)}
+.hb:active{transform:translateY(1px)}
+.hb:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.hb2{float:right;display:flex;gap:6px;margin:0 0 6px 12px;position:relative;z-index:2}
+.dq{gap:6px;margin:10px 0 0;flex-wrap:wrap;align-items:center;clear:right}
+.dq+.dq{margin-top:6px}
+.dq-l{flex-basis:auto;margin:0 2px 0 0;font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--mute)}
+.dq a{min-height:28px;padding:0 9px 0 7px;gap:5px;font-size:13px;font-weight:500;border-radius:999px;background:transparent;border:1px solid var(--line)}
+.dq a:hover{background:var(--wash);border-color:var(--ink)}
+.dql{display:none!important}
+@media (max-width:860px){.dq{margin-right:0}.dq a{min-height:30px;font-size:13px}}
+/* Dec 16 22:05: day header. Hotel and Wear in the corner, quiet tag, light find chips */
+.card .hd{padding:18px 20px 16px;min-height:0;gap:14px}
+.card .hd>.hx{position:relative;z-index:1;min-width:0}
+.card .hd .ch{top:auto;bottom:8px;right:18px;font-size:56px;opacity:.12;pointer-events:none;z-index:0}
+.card .hd h3{margin-top:2px}
+.card .hd .vb{display:block;margin:4px 0 0;padding:0;border:0;border-radius:0;background:none;font-size:13.5px;font-weight:500;color:var(--mute)}
+.card .hd .vb.big{background:none;color:var(--red);font-weight:600}
+.card .hd .hb svg,.card .hd .dq svg{position:static;width:16px;height:16px;z-index:auto}
+.card .hd .dq svg{width:14px;height:14px}
+@media (min-width:701px){.card .hd .dq{padding-right:64px}}
+@media (max-width:860px){.card .hd{padding:16px}}
+@media (max-width:700px){
+ .card .hd{padding:12px;gap:10px}
+ .hb2{margin:-2px -2px 4px 8px}
+ .hb{width:34px;height:34px;padding:0}
+ .hb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .card .hd .vb{margin:3px 0 0;padding:0;font-size:12.5px;border:0}
+ .card .hd .dq{flex-wrap:wrap;overflow:visible;margin:10px 0 0 -54px;padding:0;-webkit-mask-image:none;mask-image:none;scroll-snap-type:none}
+ .card .hd .dq+.dq{margin-top:6px}
+ .card .hd .dq-l{display:inline}
+ .card .hd .dq a{min-height:30px;font-size:13px;padding:0 9px 0 7px}
+}
+@media (max-width:700px){.wrb{display:flex;width:100%;font-size:14px}.wrb>span{flex:1 1 auto;min-width:0}.wrb i{margin-left:auto;padding-left:6px}}
+
+/* Dec 16 22:15: schedule cleanup. Three sizes (16 titles, 14 time and details, 12.5 small labels),
+   two weights (400, 600), red only for the rail dots and the outfit label and icon. */
+.si{font-size:16px;line-height:24px}
+.at{font:600 14px/24px var(--sans);color:var(--ink)}
+.at.r{font-weight:600;color:var(--mute)}
+.row{padding:8px 0}
+.row.f{padding:8px 0}
+.bl{gap:8px}
+.bl li{padding-left:0;font-size:16px;line-height:24px;color:var(--ink)}
+.bl li.opt{color:var(--ink)}
+.bl b,.bl li.opt b{font-weight:600}
+.bl li::before,.bl li.travel::before,.bl li.opt::before,.bl li.tbd::before{content:"";position:absolute;left:-17px;top:9px;width:7px;height:7px;transform:none;border:0;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff}
+.lab{font-weight:600;color:var(--mute);margin-right:4px}
+.badge,.badge.tr,.badge.tbd{display:inline-block;margin-left:8px;padding:0 7px;border:1px solid var(--line);border-style:solid;border-radius:6px;background:transparent;color:var(--mute);font-size:12.5px;font-weight:600;line-height:20px;vertical-align:1px}
+.lab~.badge.tr{display:none}
+.n,.bl .n,.fb .n{display:block;margin-top:2px;font-size:14px;line-height:20px;color:var(--mute)}
+.bl .hw{display:block;margin-top:4px;font-size:14px;line-height:20px;font-weight:400;color:var(--red)}
+.bl .hw::before{font-weight:600}
+a.pl{color:inherit;text-decoration:underline dotted;text-decoration-color:#a9a59c;text-decoration-thickness:1px;text-underline-offset:4px}
+a.pl:hover{color:var(--ink);text-decoration-color:var(--ink)}
+/* options and ideas: a flat list with hairlines */
+.ol{display:block;margin:8px 0 0;font-size:12.5px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.oc,.ol+.oc{display:block;margin:8px 0 0;border-top:1px solid var(--line)}
+.oc div{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0}
+.oc div b{display:block;font-size:14px;line-height:20px;font-weight:600;color:var(--ink)}
+.oc div b::before{content:none}
+.oc div p{margin:2px 0 0;font-size:14px;line-height:20px;color:var(--mute)}
+/* free time: same title size, no tinted box, quiet label */
+.fb{position:relative;padding:0;border-radius:0;background:none;overflow:visible}
+.fb::after{content:none}
+.fb::before{content:"";position:absolute;left:-11px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff}
+.fb .h small{display:block;font-size:12.5px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.fb .h{display:flex;flex-direction:column-reverse}
+.fb .h small{margin:2px 0 0}
+.fb .h b{display:block;font:600 16px/24px var(--sans)}
+a.find{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;min-height:0;margin-top:8px;padding:4px 0;border:0;border-radius:0;background:none;color:var(--ink);font-size:14px;line-height:20px;font-weight:600;text-decoration:none}
+a.find span{font-size:14px;font-weight:400;color:var(--mute)}
+a.find::after{content:"›";margin-left:2px;font-size:16px;color:var(--mute)}
+a.find:hover,a.find:hover span{background:none;color:var(--red)}
+/* group splits */
+.tg{gap:0 16px;margin-top:8px}
+.tg div{border:0;border-left:2px solid var(--line);background:none;padding:2px 0 2px 12px}
+.tg h5{font-family:var(--sans);font-size:14px;line-height:20px;font-weight:600}
+.tg p{margin:2px 0 0;font-size:14px;line-height:20px;color:var(--mute)}
+/* outfit lines match the system: ink text, red only on the icon and label */
+.wrb{font-size:14px;line-height:20px;font-weight:400}
+.wrb b{font-weight:600}
+.wrb i{color:var(--mute);opacity:1}
+.row.wr{padding:4px 0}
+.sl b{font-size:14px}
+@media(max-width:860px){
+ .at{font-size:14px}
+ .bl li::before,.bl li.travel::before,.bl li.opt::before,.bl li.tbd::before{left:-13px}
+ .fb::before{left:-7px}
+ .tg{grid-template-columns:1fr;gap:8px}
+}
+/* Dec 16 22:16: free time keeps its box (easy to scan ideas), with the new type system */
+.fb{padding:12px 14px 14px;border-radius:10px;background:var(--wash)}
+.fb::before{top:21px}
+.row.f>.at{padding-top:12px}
+.fb .oc,.fb .ol+.oc{display:flex;flex-direction:column;gap:6px;margin-top:8px;border-top:0}
+.fb .oc div{background:#fff;border:0;border-radius:8px;padding:8px 12px}
+.fb a.find{margin-top:10px}
+@media(max-width:860px){.fb{padding:12px}}
+/* Dec 16 22:16: time column wide enough for "~20:45", clear gap before the rail */
+.row{grid-template-columns:60px minmax(0,1fr);gap:16px}
+.row::before{left:68px}
+.at{font-variant-numeric:tabular-nums;overflow:visible}
+@media(max-width:860px){
+ .row{grid-template-columns:52px minmax(0,1fr);gap:14px}
+ .row::before{left:59px}
+ .at{font-size:13px}
+ .bl li::before,.bl li.travel::before,.bl li.opt::before,.bl li.tbd::before{left:-16px}
+ .fb::before{left:-10px}
+}
+/* weather: one temperature line, one advice line, one row of links */
+.sec.wx .wl{margin:0 0 8px;font-size:12.5px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.wx1{display:block;padding:8px 0;border-top:1px solid var(--line)}
+.wx1:first-of-type{border-top:0;padding-top:0}
+.wx1 p{margin:0}
+.wx1 .wt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;font-size:16px;line-height:24px}
+.wx1 .wt b{font-weight:600}
+.wx1 .wt .t{font-weight:600;font-variant-numeric:tabular-nums}
+.wx1 .wt .f{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.wx1 .w{margin-top:2px;font-size:14px;line-height:20px;color:var(--ink)}
+.wx1 .fcl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:8px;font-size:14px;line-height:20px}
+.wx1 .fcl a,.wx1 .fcl a:visited{grid-column:auto;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.wx1 .fcl a span[aria-hidden]{margin-left:3px;color:var(--mute);font-weight:400}
+.wx1 .fcl a:hover{color:var(--red)}
+.wx1 .fcl small{font-size:12.5px;color:var(--mute)}
+/* Dec 16 22:21: weather as a compact widget per city */
+.wx1{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:0 12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.wx1:first-of-type{border-top:0;padding-top:4px}
+.wx1 p{margin:0}
+.wx1 .wi{width:40px;height:40px;border-radius:50%;background:var(--wash);display:grid;place-items:center}
+.wx1 .wi svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wx1 .wm{min-width:0}
+.wx1 .wc{font-size:14px;line-height:20px;font-weight:600;color:var(--mute)}
+.wx1 .wt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;line-height:28px}
+.wx1 .wt .t{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;margin:0;color:var(--ink)}
+.wx1 .wt .f{font-size:14px;font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
+.wx1 .w{margin-top:4px;font-size:14px;line-height:20px;color:var(--ink)}
+.wx1 .fcl{display:flex;gap:6px;margin:0;align-self:start}
+.wx1 .fcl a,.wx1 .fcl a:visited{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap}
+.wx1 .fcl a span[aria-hidden]{margin:0;color:var(--mute);font-weight:400}
+.wx1 .fcl a:hover{border-color:var(--ink);color:var(--ink)}
+@media (max-width:560px){
+ .wx1{grid-template-columns:40px minmax(0,1fr)}
+ .wx1 .fcl{grid-column:2;margin-top:10px}
+ .wx1 .fcl a{min-height:40px;padding:0 12px}
+}
+/* free time: Find places is a real button again, calmer than before */
+.fb a.find,.it.free a.find{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;width:100%;box-sizing:border-box;min-height:44px;margin-top:10px;padding:8px 12px 8px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:14px;line-height:20px;font-weight:600;text-decoration:none}
+.fb a.find span,.it.free a.find span{font-weight:400;color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fb a.find::after,.it.free a.find::after{content:"›";margin-left:auto;padding-left:8px;font-size:20px;line-height:1;color:var(--ink)}
+.fb a.find:hover,.it.free a.find:hover{border-color:var(--ink);background:#fff;color:var(--ink)}
+.fb a.find:hover span,.it.free a.find:hover span{color:var(--mute)}
+.fb a.find:active,.it.free a.find:active{transform:translateY(1px)}
+/* Dec 16 22:21: more room inside the free-time box */
+.fb,.fb:is(*){padding:16px}
+.fb::before{top:25px}
+.row.f>.at{padding-top:16px}
+@media(max-width:860px){.fb{padding:16px}}
+/* Dec 16 22:30: weather buttons sit in the text column; more room above, less below */
+.wx1{grid-template-columns:40px minmax(0,1fr)}
+.wx1 .fcl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;grid-column:auto}
+.wx1:last-child{padding-bottom:4px}
+@media (max-width:560px){.wx1 .fcl{grid-column:auto;margin-top:14px}}
+/* Dec 16 22:30: free-time box. The old ".row>:last-child" rule was cutting its left padding to 6px */
+.row>.fb{padding:20px;border:1px solid #e9e5dc;border-radius:12px;background:linear-gradient(180deg,#f7f5f0 0,var(--wash) 100%)}
+.row>.fb::before{top:30px}
+.row.f>.at{padding-top:24px}
+.fb .fbh{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:0 12px;align-items:center}
+.fb .fbi{width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid #e9e5dc;display:grid;place-items:center}
+.fb .fbi svg,.fb .og svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fb .fbd{align-self:center;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #e9e5dc;font-size:12.5px;line-height:16px;font-weight:600;color:var(--mute);white-space:nowrap}
+.fb .fbh+.n{margin-top:12px}
+.fb .ol{display:block;margin:16px 0 0;font-size:12.5px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.fb .oc,.fb .ol+.oc{display:flex;flex-direction:column;gap:8px;margin-top:8px;border-top:0}
+.fb .oc .oi{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px;border:1px solid #ece8e0;border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s,transform .1s}
+.fb .oc .oi .og{width:32px;height:32px;border-radius:50%;background:var(--wash);display:grid;place-items:center}
+.fb .oc .oi b{display:block;font-size:14px;line-height:20px;font-weight:600;color:var(--ink)}
+.fb .oc .oi b::before{content:none}
+.fb .oc .oi p{margin:2px 0 0;font-size:14px;line-height:20px;color:var(--mute)}
+.fb .oc .oi>i{font-style:normal;font-size:20px;line-height:1;color:var(--mute)}
+.fb .oc .oi.ln{cursor:pointer}
+.fb .oc .oi.ln:hover{border-color:#d9d4c9;box-shadow:0 1px 3px rgba(21,21,21,.06)}
+.fb .oc .oi.ln:active{transform:translateY(1px)}
+.fb .oc .oi a.pl{text-decoration:none;color:inherit}
+.fb a.find{margin-top:12px}
+@media(max-width:860px){.row>.fb{padding:16px}.row>.fb::before{top:26px}.row.f>.at{padding-top:20px}.fb .oc .oi{padding:10px 12px}}
+.fb .oc .oi .ot{min-width:0;padding:0;border:0;border-radius:0;background:none}
+/* keep the 22:25 page edit: a little more room on the left of the box and its idea rows */
+.row>.fb{padding-left:22px}
+.fb .oc .oi{padding:12px 14px}
+@media(max-width:860px){.row>.fb{padding-left:20px}.fb .oc .oi{padding:10px 14px}}
+
+.fb .fbh{grid-template-columns:minmax(0,1fr) auto}
+.row>.fb{padding:16px 16px 16px 18px}
+.row>.fb::before{top:26px}
+.row.f>.at{padding-top:20px}
+@media(max-width:860px){.row>.fb{padding:13px 13px 13px 16px}.row>.fb::before{top:23px}.row.f>.at{padding-top:17px}}
+/* leave-by line under timed stops */
+.lb{display:flex;gap:8px;align-items:flex-start;max-width:520px;margin:8px 0 2px;padding:8px 11px 9px 10px;border-radius:10px;background:var(--wash);font-size:14px;line-height:20px;font-weight:400;color:var(--ink)}
+.lb svg{flex:none;width:17px;height:17px;margin-top:2px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lb>span{display:block;min-width:0}
+.lb .lbw{display:block;font-weight:600}
+.lb .lbw b{font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.lb small{display:block;margin-top:1px;font-size:13px;line-height:18px;color:var(--mute)}
+.oc .bk,.op .bk{display:inline-block;margin-top:4px;font-size:14px;line-height:20px;font-weight:600;color:var(--red);text-decoration:none}.op .bk{display:block}.oc .bk:hover,.op .bk:hover{text-decoration:underline}
+.wx1 .wfc{margin-top:2px;font-size:14px;line-height:20px;color:var(--mute)}
+.wx .wnt,.sec.wx .wnt{margin:8px 0 0;font-size:13px;line-height:18px;color:var(--mute)}
+/* Dec 19: day maps */
+.dmap .si{gap:8px}
+.dmt{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:40px;cursor:pointer;font-size:15px;color:var(--mute)}
+.dmt i{font-style:normal;font-weight:600;color:var(--ink);font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;flex:none}
+.dmt:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:8px}
+.dmw[hidden]{display:none}
+.dmm{height:250px;border:1px solid var(--ink);border-radius:12px}
+@media(min-width:860px){.dmm{height:320px}}
+.dmn{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--mute)}
+@media(pointer:fine){.dmn .tch{display:none}}
+.mn{display:inline-grid;place-items:center;box-sizing:border-box;min-width:22px;height:22px;padding:0 5px;margin:0 6px 0 0;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 12px/1 -apple-system,system-ui,sans-serif;vertical-align:2px;cursor:pointer;position:relative}
+.mn::after{content:"";position:absolute;inset:-10px -6px}
+.mn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.mflash{animation:mflash 1.8s ease-out}
+@keyframes mflash{0%,30%{background-color:#fde7d9;box-shadow:0 0 0 6px #fde7d9}100%{background-color:transparent;box-shadow:0 0 0 6px transparent}}
+@media(prefers-reduced-motion:reduce){.mflash{animation:none;outline:2px solid var(--red)}}
+
+.psh .wbtn{position:absolute;right:66px;top:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid #b7791f;background:#fff7e6;color:#8a5a00;font:800 20px/1 var(--sans,inherit);display:flex;align-items:center;justify-content:center}
+.psh .wpop{position:absolute;right:14px;top:64px;width:min(300px,calc(100% - 28px));z-index:2;background:#fff7e6;border:1.5px solid #b7791f;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.psh .wpop b{display:block;font-size:13px;color:#8a5a00;margin-bottom:2px}
+.psh .wbtn~h2{padding-right:100px}
+.psh p.nb{font-size:14px;color:var(--mute)}
+.psh .wpop ul{margin:2px 0 0;padding-left:18px}.psh .wpop li{margin:3px 0}
+
+/* bill links (Dec 23) */
+.addb{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:#b8241c;text-decoration:none;border:1px solid #f0cbc6;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.sp-fab{position:fixed;right:16px;bottom:24px;z-index:44;display:flex;align-items:center;gap:6px;padding:12px 16px;border-radius:999px;background:#c8231b;color:#fff;font:700 15px/1 -apple-system,BlinkMacSystemFont,sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+@media (max-width:760px){.sp-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:12px;padding:11px 14px}}
+@media print{.sp-fab,.addb{display:none}}
+
+.py{--pr:#c8231b;--pi:#151515;--pm:#62625e;--pl:#e6e3dc;--pp:#fbfbf9;color:var(--pi)}
+.py-lead{font-size:17px;max-width:60ch;margin:8px 0 14px}
+.py-mu{color:var(--pm);font-size:13.5px;margin:4px 0 10px}
+.py-jump{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;position:sticky;top:0;z-index:5;background:var(--pp)}
+.py-jump a{flex:none;padding:7px 12px;border:1px solid var(--pi);border-radius:999px;color:var(--pi);text-decoration:none;font-weight:600;font-size:14px;background:#fff}
+.py-sec{padding:18px 0 8px;border-top:3px solid var(--pi);margin-top:14px;scroll-margin-top:56px}
+.py-sec h2{display:flex;align-items:center;gap:10px;font:700 24px/1.15 "Noto Serif SC","Songti SC","STSong",Georgia,serif;margin:0 0 8px}
+.py-sec h2 span{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:5px;background:var(--pr);color:#fff;font:400 24px "Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi",serif;transform:rotate(-3deg)}
+.py-sec h3{font:700 16px/1.2 "Noto Serif SC","Songti SC",Georgia,serif;margin:14px 0 6px}
+.py-now{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.py-big{border:2px solid var(--pi);border-radius:14px;background:#fff;overflow:hidden}
+.py-big summary{list-style:none;cursor:pointer;padding:16px;display:grid;grid-template-columns:1fr 120px;gap:2px 10px;align-items:center}
+.py-big summary::-webkit-details-marker{display:none}
+.py-big summary b{font:800 24px/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--pr)}
+.py-big summary small{grid-column:1;font-size:14px;color:var(--pm)}
+.py-big summary svg{grid-row:1/3;grid-column:2;width:120px;height:auto}
+.py-big[open] summary{border-bottom:1px solid var(--pl)}
+.py-big ol,.py-fx ol{margin:12px 16px 0 34px;padding:0;font-size:15.5px}
+.py-big ol li,.py-fx ol li{margin:0 0 6px}
+.py-big .py-say{margin:10px 16px 16px;width:calc(100% - 32px)}
+.py-say{all:unset;box-sizing:border-box;display:block;padding:12px 14px;border:1px solid var(--pl);border-radius:10px;background:#fff;cursor:pointer}
+.py-say b{display:block;font:700 20px/1.35 "Noto Serif SC","Songti SC","STSong",serif;color:var(--pi)}
+.py-say span{font-size:13.5px;color:var(--pm)}
+.py-say:focus-visible{outline:3px solid var(--pr)}
+.py-phs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.py-ck{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.py-ck label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--pl);border-radius:10px;background:#fff;cursor:pointer}
+.py-ck input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--pr)}
+.py-ck b{display:block;font-weight:600}
+.py-ck small{display:block;color:var(--pm);font-size:13.5px}
+.py-ck input:checked+span b{text-decoration:line-through;color:var(--pm)}
+.py-fx{border:1px solid var(--pl);border-radius:10px;background:#fff;margin-bottom:8px}
+.py-fx summary{cursor:pointer;padding:12px 14px;font-weight:700}
+.py-fx[open]{padding-bottom:10px}
+.py-fa{padding:12px 14px;border:1px solid var(--pl);border-radius:10px;background:#fff;margin-bottom:8px}
+.py-fa p{margin:4px 0;font-size:14.5px}
+.py-fa a{font-size:13.5px;font-weight:600;color:var(--pr)}
+.py-card{border:1.5px solid var(--pi);border-radius:14px;background:#fff;padding:14px 16px;margin-bottom:12px}
+.py-card h3{margin-top:0}
+.py-card h4{margin:12px 0 4px;font:700 13px -apple-system,sans-serif;color:var(--pr)}
+.py-in{width:100%;height:44px;padding:0 12px;border:1px solid #c9c5bc;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--pi)}
+.py-names{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.py-lab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:14px;margin:12px 0 6px}
+.py-rate{display:flex;align-items:center;gap:8px;font-weight:400}
+.py-rate .py-in{width:100px}
+.py-lab small{flex-basis:100%;font-weight:400}
+.py-amt{display:flex;align-items:baseline;gap:6px;border-bottom:2px solid var(--pi);padding-bottom:4px}
+.py-amt span{font:700 30px -apple-system,sans-serif;color:var(--pm)}
+.py-amt input{flex:1;border:0;outline:0;font:800 38px/1.1 -apple-system,BlinkMacSystemFont,sans-serif;background:transparent;color:var(--pi);width:100%}
+.py-amt small{font-size:16px;color:var(--pm);font-weight:600;white-space:nowrap}
+.py-chips{display:flex;flex-wrap:wrap;gap:6px}
+.py-chips button{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--pi);background:#fff;color:var(--pi);font:600 15px -apple-system,sans-serif;cursor:pointer}
+.py-chips button[aria-pressed=true]{background:var(--pi);color:#fff}
+.py-form .py-in#py-n{margin-top:12px}
+.py-phr{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:12px}
+.py-ph{display:inline-flex;align-items:center;height:42px;padding:0 14px;border:1.5px dashed var(--pi);border-radius:999px;font-weight:600;cursor:pointer}
+.py-thumb{display:block;max-width:160px;max-height:160px;border-radius:8px;margin-top:8px;border:1px solid var(--pl)}
+.py-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.py-pri,.py-sec2,.py-del,.py-tools button,.py-tbtn{height:46px;padding:0 20px;border-radius:999px;font:700 16px -apple-system,sans-serif;cursor:pointer;display:inline-flex;align-items:center}
+.py-pri{border:0;background:var(--pr);color:#fff;min-width:120px;justify-content:center}
+.py-sec2,.py-tools button,.py-tbtn{border:1.5px solid var(--pi);background:#fff;color:var(--pi);font-size:14.5px;height:42px}
+.py-del{border:1.5px solid var(--pr);background:#fff;color:var(--pr)}
+.py-lnk{all:unset;color:var(--pr);font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline}
+.py-tools{display:flex;flex-wrap:wrap;gap:8px}
+.py-set{list-style:none;margin:0;padding:0}
+.py-set li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;padding:10px 0;border-bottom:1px solid var(--pl);font-size:17px}
+.py-set li span{margin-left:auto;font-weight:800;font-size:19px;color:var(--pr)}
+.py-set small{font-weight:600;color:var(--pm);font-size:13px}
+.py-more summary{cursor:pointer;font-weight:600;margin-top:8px}
+.py-tb{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}
+.py-tb th,.py-tb td{text-align:right;padding:5px 4px;border-bottom:1px solid var(--pl)}
+.py-tb th:first-child,.py-tb td:first-child{text-align:left}
+.py-tb td.neg{color:var(--pr)}
+.py-ex{list-style:none;margin:0;padding:0}
+.py-ex button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--pl);cursor:pointer}
+.py-ex .c{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:6px;background:#f3f1ec;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:17px}
+.py-ex .m{flex:1;min-width:0}
+.py-ex .m b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.py-ex .m small,.py-ex .a small{display:block;color:var(--pm);font-size:12.5px}
+.py-ex .a{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.py-warn{margin:10px 0;padding:10px 12px;border-left:4px solid var(--pr);background:#fdf3f2;font-size:14px}
+.py-out{width:100%;min-height:160px;margin-top:10px;font:13px ui-monospace,Menlo,monospace}
+.py-nojs{color:var(--pm)}
+.py-toast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,20px);opacity:0;transition:.2s;background:#151515;color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;z-index:95;pointer-events:none}
+.py-toast.on{opacity:1;transform:translate(-50%,0)}
+.py-f{position:fixed;inset:0;z-index:90;background:#fff;color:#151515;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
+.py-f.on{display:flex}
+.py-f p{margin:0 0 10px;color:#c8231b;font-weight:700}
+.py-f .big{font:900 clamp(34px,10vw,72px)/1.25 "Noto Serif SC","Songti SC","STSong",serif}
+.py-f .en{margin-top:16px;font-size:16px;color:#62625e}
+.py-f button{margin-top:28px;height:48px;padding:0 28px;border-radius:999px;border:1.5px solid #151515;background:#fff;font-weight:700;font-size:16px}
+
+.pk{max-width:820px}
+.pk h3{font:700 19px/1.3 var(--serif,serif);margin:22px 0 8px}
+.pk h3 small{font:600 14px var(--sans,sans-serif);color:var(--pm)}
+.pk-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
+.pk-sel{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;color:var(--pm)}
+.pk-sel select{min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--pi);background:#fff;color:var(--pi);font:600 16px var(--sans,sans-serif);max-width:100%}
+.pk-tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 0 6px;background:var(--paper,#fbfbf9);scrollbar-width:none}
+.pk-tabs::-webkit-scrollbar{display:none}
+.pk-tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--pi);background:#fff;color:var(--pi);font:700 15px var(--sans,sans-serif);cursor:pointer}
+.pk-tabs button[aria-selected=true]{background:var(--pr);border-color:var(--pr);color:#fff}
+.pk-flt{display:grid;gap:10px;padding:12px;border:1px solid var(--pl);border-radius:14px;background:#fff;margin-bottom:10px}
+.pk-flt .py-chips{align-items:center}
+.pk-fl{flex-basis:100%;font-weight:700;font-size:13px;color:var(--pm);text-transform:uppercase;letter-spacing:.04em}
+.pk-flt .py-chips button{min-height:44px;height:auto}
+.pk-ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pk-it{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--pl);border-radius:12px;background:#fff}
+.pk-it.need{border-left:4px solid var(--pr)}
+.pk-it.done .pk-tx b{text-decoration:line-through;color:var(--pm)}
+.pk-ck{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-8px -4px -8px -8px;cursor:pointer}
+.pk-ck input{width:24px;height:24px;accent-color:var(--pr);margin:0}
+.pk-x{font-weight:800;color:var(--pm)}
+.pk-tx{flex:1}
+.pk-tx b{display:block;font-weight:700;font-size:16px}
+.pk-tx small{display:block;color:var(--pm);font-size:14.5px;margin-top:2px}
+.pk-meta{display:block;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--pi)}
+.pk-strip{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;margin-top:6px;max-width:300px}
+.pk-strip i{display:block;height:10px;border-radius:2px;background:#e9e6df}
+.pk-strip i.on{background:var(--pr)}
+.pk-strip i.dc:not(.on){background:#d9e3ef}
+.pk-strip i.hi{outline:2px solid var(--pi);outline-offset:1px}
+.pk-bd{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.pk-bd em,.pk-bd a{font-style:normal;font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#f1efe9;color:var(--pi);text-decoration:none}
+.pk-bd em.b1{background:#fff1d6;color:#7a4b00}
+.pk-bd em.tb{background:#ffe6e3;color:#a0170f}
+.pk-bd em.dl{background:#e5efff;color:#1b4b91}
+.pk-bd em.ru{background:var(--pi);color:#fff}
+.pk-bd a{background:#fff;border:1px solid var(--pr);color:var(--pr)}
+.pk-pick{flex:none;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--pi);background:#fff;color:var(--pi);font:700 13.5px var(--sans,sans-serif);cursor:pointer;white-space:nowrap}
+.pk-pick[aria-pressed=true]{background:var(--pi);color:#fff}
+.pk-days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px}
+.pk-days button{min-height:52px;border-radius:10px;border:1px solid var(--pl);background:#fff;color:var(--pi);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit}
+.pk-days button b{font-size:16px}.pk-days button small{font:700 13px var(--serif,serif);color:var(--pr)}
+.pk-days button[aria-pressed=true]{background:var(--pi);color:#fff;border-color:var(--pi)}
+.pk-days button[aria-pressed=true] small{color:#fff}
+.pk-k{margin:0;font-weight:700;font-size:14px;color:var(--pr)}
+.pk-wx{margin:6px 0;font-size:15px}
+.pk-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pk-tags span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#f1efe9}
+.pk-of{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--pl)}
+.pk-of:first-of-type{border-top:0}
+.pk-of span{flex:0 0 96px;font-size:13.5px;font-weight:700;color:var(--pm)}
+.pk-of b{flex:1;font-weight:600}
+.pk-gw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--pl);border-radius:12px;background:#fff;max-height:75vh}
+.pk-g{border-collapse:separate;border-spacing:0;font-size:13px}
+.pk-g th,.pk-g td{padding:0;border-bottom:1px solid #f0ede6;text-align:center}
+.pk-g thead th{position:sticky;top:0;z-index:2;background:#fff;padding:6px 0;min-width:26px}
+.pk-g thead th span{display:block;font-weight:700}.pk-g thead th small{display:block;font:700 12px var(--serif,serif);color:var(--pr)}
+.pk-g .pk-gn{position:sticky;left:0;z-index:1;background:#fff;text-align:left;padding:6px 8px;min-width:130px;max-width:150px;font-weight:600;font-size:13px;line-height:1.25;border-right:1px solid var(--pl)}
+.pk-g thead .pk-gn{z-index:3}
+.pk-g .pk-gc{font-weight:800;min-width:30px;border-right:1px solid var(--pl)}
+.pk-g td i{display:inline-block;width:16px;height:16px;border-radius:4px;background:#e2a29d;vertical-align:middle}
+.pk-g td i.pk{background:var(--pr)}
+.pk-g td i.cd{background:#5b7fa8}
+.pk-g tr.one .pk-gn{color:#7a4b00}
+.pk-g tr.pk-sp th{background:var(--wash,#f3f1ec);text-align:left;padding:8px;font-size:13px;position:sticky;left:0}
+.pk-gap{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pk-gap button{all:unset;display:block;width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--pl);border-radius:12px;cursor:pointer}
+.pk-gap b{display:block}.pk-gap small{display:block;color:var(--pm);font-size:14px}
+.pk-noscript li{margin:4px 0}
+@media (max-width:420px){.pk-it{flex-wrap:wrap}.pk-pick{margin-left:46px}.pk-days{grid-template-columns:repeat(6,1fr)}}
+.pk-sum .pk-big{display:flex;gap:12px;margin:8px 0 12px}
+.pk-sum .pk-big div{flex:1;padding:12px;border:1px solid #e4e1d9;border-radius:14px;text-align:center}
+.pk-sum .pk-big b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.pk-sum .pk-big span{font-size:13px;color:#5d5d59}
+.pk-q{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#eef3f6;color:#22577a;font-size:13px;font-weight:700;vertical-align:1px}
+.pk-nt{display:block;color:#22577a}
+.pk-off summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.pk-off li{padding:6px 0}
+.pk-gh{margin:20px 2px 6px;font-size:15px}
+/* Dec 16 calm layout */
+.pk-tabs{gap:4px;padding:8px 0 10px}
+.pk-tabs button{padding:0 14px;font-size:15px}
+.pk-sum{padding-bottom:10px}
+.pk-bar{height:8px;border-radius:999px;background:#ece9e2;overflow:hidden;margin:4px 0 8px}
+.pk-bar i{display:block;height:100%;background:var(--pr);border-radius:999px;transition:width .2s}
+.pk-cnt{margin:0 0 6px;font-size:15px;color:var(--pm)}.pk-cnt b{color:var(--pi);font-size:18px}
+.pk .pk-gh{font:700 13px var(--sans,sans-serif);text-transform:uppercase;letter-spacing:.05em;color:var(--pm);margin:24px 2px 8px}
+.pk-ul{gap:0;border:1px solid var(--pl);border-radius:14px;background:#fff;overflow:hidden}
+.pk-ul .pk-it{border:0;border-radius:0;border-top:1px solid #f0ede6;padding:10px 12px;align-items:center}
+.pk-ul .pk-it:first-child{border-top:0}
+.pk-it.need{border-left:0}
+.pk-tx small{font-size:14px;line-height:1.35}
+.pk-meta{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--pm)}
+.pk-rm{flex:none;width:36px;height:36px;border:0;border-radius:999px;background:transparent;color:#a8a49b;font-size:15px;cursor:pointer}
+.pk-rm:hover,.pk-rm:focus-visible{background:#f1efe9;color:var(--pi)}
+.pk-bag{padding:14px}
+.pk-bag .pk-ul{margin-top:8px}
+.pk-bh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pk-bh h3{margin:0}
+.pk-n{font-size:14px;font-weight:700;color:var(--pm);white-space:nowrap}
+.pk-bag .py-mu{margin:4px 0 0}
+.pk-sw{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14.5px;font-weight:700;color:var(--pi);cursor:pointer;white-space:nowrap}
+.pk-sw input{width:22px;height:22px;accent-color:var(--pr);margin:0}
+.pk-more{border:1px solid var(--pl);border-radius:14px;background:#fff;padding:0 12px;margin:10px 0}
+.pk-more summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.pk-more>ul{list-style:none;margin:0 0 10px;padding:0}
+.pk-more>ul>li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #f0ede6}
+.pk-more>ul>li small{display:block;color:var(--pm);font-size:14px}
+.pk-more>.pk-ul{border:0;margin:0 -12px}
+.pk-more>p{margin:0 0 10px}
+.pk-reset{margin:14px 2px;text-align:center}
+.pk-plain{margin:6px 0 0;padding-left:20px}.pk-plain li{margin:4px 0}
+.pk-days{grid-template-columns:repeat(9,1fr);gap:4px}
+.pk-days button{min-height:46px}
+@media (max-width:520px){.pk-days{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:420px){.pk-ul .pk-it{flex-wrap:nowrap}}
+
+.tabs{flex-wrap:wrap;row-gap:6px}.tabs a.em-l{color:#c8231b;font-weight:700}@media (max-width:520px){.tabs{gap:2px}.tabs span{display:none}.tabs a{padding:4px 9px}}
+
+.tb{display:none}
+.tabs .tn-sos{color:#c8231b;font-weight:700}
+@media (max-width:760px){
+ .tabs,.topj{display:none!important}
+ body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
+ .tb{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.86);border-top:.5px solid rgba(0,0,0,.14);box-shadow:0 -1px 12px rgba(0,0,0,.05);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}
+ .tb a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-width:0;min-height:52px;padding:2px 0 0;color:#6b6a65;font:600 10.5px/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+ .tb .ic{display:flex;align-items:center;justify-content:center;width:48px;height:30px;border-radius:15px;transition:background .15s}
+ .tb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .tb [aria-current=page]{color:#b8241c}
+ .tb [aria-current=page] .ic{background:#fbe7e4}
+ .tb [aria-current=page] svg{stroke-width:2.1}
+ .tb a:active .ic{background:#efece6}
+ .tb .sos{color:#b8241c}
+ .tb .sos .ic i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#c8231b;color:#fff;font:400 14px/1 "Kaiti SC","STKaiti","KaiTi","Songti SC",serif;font-style:normal}
+ .tb .sos:active .ic{background:#fbe7e4}
+ .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+ .py-toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+ .phmsg{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (max-width:340px){.tb a{font-size:9.5px}.tb .ic{width:40px}}
+.sp-fab{position:fixed;right:16px;bottom:24px;z-index:44;display:flex;align-items:center;gap:6px;padding:12px 16px;border-radius:999px;background:#c8231b;color:#fff;font:700 15px/1 -apple-system,BlinkMacSystemFont,sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+@media (max-width:760px){.sp-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:12px;padding:11px 14px}}
+@media print{.sp-fab{display:none}}
+</style>
+<style id="gh-nopay">a[href^="pay.html"],a[href^="./pay.html"]{display:none!important}</style></head>
+<body>
+<header class="hero band" style="padding-bottom:8px"><div class="wrap"><nav class="tabs" aria-label="Site sections"><a href="index.html">Today</a><span>·</span><a href="itinerary.html">Itinerary</a><span>·</span><a href="places.html">Places</a><span>·</span><a href="pack.html" aria-current="page">Packing</a><span>·</span><a href="phrases.html">Phrases</a><span>·</span><a href="#" class="em-l" data-em-open>急 Emergency</a></nav>
+<h1><span class="cjk">装</span>Packing</h1><p class="lede">One list for the whole trip, already filled in. Tick things off as they go in, and see which bag each one goes in.</p></div></header>
+<main class="band"><div class="wrap py pk"><div id="pk-app"><div class="pk-noscript"><p class="py-mu">The full list. Open this page with scripts on to tick things off.</p><h3>Documents and visa</h3><ul><li><b>Passport</b>: Needed to enter, check in at every hotel, board trains and verify Alipay and WeChat. <i>(Side pack)</i></li><li><b>Chinese visa in your passport</b>: U.S. passports aren’t on China’s 30-day visa-free list, and the 240-hour transit rule allows at most 10 days. Your mainland stay, Dec 26 – Jan 12, is longer. <i>(Side pack)</i></li><li><b>Arrival card, filed online before you land</b>: China’s immigration agency lets you file it ahead in its app or the WeChat and Alipay mini-programs, or on arrival. <i>(On your phone)</i></li><li><b>Hotel, flight and train bookings saved offline</b>: Hotels and trains ask to see them; the offline file of this site has the hotel addresses in Chinese. <i>(On your phone)</i></li><li><b>Photo and paper copy of your passport, kept apart</b>: Makes a lost passport much easier to replace at the U.S. embassy. <i>(Checked bag)</i></li><li><b>Vegetarian note in Chinese, saved on your phone</b>: “我吃素，不吃肉、鱼和海鲜，也不要用肉汤。” It says you don’t eat meat, fish or seafood, and no meat broth, which hides in many soups and sauces. <i>(On your phone)</i></li><li><b>Travel insurance details</b>: Hospitals may ask for payment up front; keep the policy number and claim phone line. <i>(On your phone)</i></li></ul><h3>Money and payments</h3><ul><li><b>Alipay, set up with your card</b>: Most places in mainland China take only phone payments. <i>(On your phone)</i></li><li><b>WeChat Pay, set up with your card</b>: Backup when Alipay or a card is refused; some sellers only show a WeChat code. <i>(On your phone)</i></li><li><b>Main card with no foreign transaction fee</b>: Linked to both apps; also works for hotels and in Hong Kong. <i>(Side pack)</i></li><li><b>Second card on a different network</b>: If one card is declined, the other often works. <i>(Side pack)</i></li><li><b>Some yuan in small notes</b>: For taxis, small stalls and the rare place that won’t take foreign cards. <i>(Side pack)</i></li><li><b>A card or some Hong Kong dollars for Hong Kong</b>: Hong Kong has its own currency. <i>(Side pack)</i></li><li><b>Small zip pouch for cash and receipts</b>: Keeps receipts for the expense splitter together. <i>(Side pack)</i></li></ul><h3>Phone and power</h3><ul><li><b>Phone with data for China (eSIM or roaming)</b>: Payments, maps, DiDi and translation all need data. <i>(Side pack)</i></li><li><b>Power bank with the 3C mark</b>: Chinese domestic flights refuse power banks without the 3C mark. Always in your side pack or backpack, never checked. <i>(Side pack)</i></li><li><b>Wall charger and cables</b>: Mainland sockets mostly take U.S. two-pin plugs. <i>(Backpack)</i></li><li><b>UK-style three-pin adapter for Hong Kong</b>: Hong Kong uses the UK-style plug. I didn’t check this on an official page. <i>(Checked bag)</i></li><li><b>Phone lanyard or neck strap</b>: You’ll scan codes all day; harder to drop or lose in crowds. <i>(What you wear)</i></li><li><b>Noise-cancelling headphones</b>: Flights and trains, and the recharge kit. <i>(Backpack)</i></li></ul><h3>Apps to set up before you fly</h3><ul><li><b>Amap (高德) or Apple Maps</b>: Most accurate maps in China; this site’s Amap links open it. <i>(On your phone)</i></li><li><b>DiDi for taxis, inside Alipay</b>: Add your hotel addresses before you need a ride. <i>(On your phone)</i></li><li><b>Translation app with Chinese saved offline</b>: Menus, signs and talking with drivers; works with no signal once saved. <i>(On your phone)</i></li><li><b>Trip.com or 12306 for train tickets</b>: Ticket changes and platform info on train days. <i>(On your phone)</i></li><li><b>This site’s offline file saved to your phone</b>: Hotels in Chinese, the plan and the emergency card with no signal. <i>(On your phone)</i></li><li><b>Playlists, podcasts and shows downloaded</b>: Some apps may not load in China without the roaming eSIM. <i>(On your phone)</i></li></ul><h3>Harbin and Beijing cold</h3><ul><li><b>Down coat or long parka</b>: Beijing nights and Harbin need real insulation. On the Taobao order to the Beijing hotel. <i>(What you wear)</i></li><li><b>Thermal base layers, top and bottom</b>: Under everything on the coldest days, including the Great Wall and Zhangjiajie peaks. <i>(Checked bag)</i></li><li><b>Fleece or wool mid layer</b>: The layer you take off indoors, where it’s heated and warm. <i>(Checked bag)</i></li><li><b>Insulated waterproof boots</b>: Harbin streets are packed snow and ice; warm feet decide how long you last outside. <i>(What you wear)</i></li><li><b>Ice cleats</b>: Slip-on grips for icy streets and the ice festival. On the Taobao order. <i>(Checked bag)</i></li><li><b>Wool socks</b>: Warm when damp; hand-wash and dry overnight. <i>(Checked bag)</i></li><li><b>Warm hat that covers your ears</b>: Ears freeze first in Harbin wind. <i>(Checked bag)</i></li><li><b>Insulated gloves plus thin touchscreen liners</b>: Liners let you pay and take photos without bare hands. <i>(Checked bag)</i></li><li><b>Neck gaiter or face cover</b>: Protects your face and warms the air you breathe at the ice festival. <i>(Checked bag)</i></li><li><b>Hand and foot warmers</b>: Slip into gloves and boots for long nights outside. <i>(Checked bag)</i></li><li><b>Rechargeable hand warmer or heated insoles</b>: Counts as a power bank on flights, so it needs the 3C mark and stays in your backpack. <i>(Backpack)</i></li><li><b>Insulated over-trousers</b>: Optional for the ice festival nights; you can also buy them in Harbin. <i>(Checked bag)</i></li><li><b>Thermos</b>: Hot water is free almost everywhere in China; warm drinks keep you going in Harbin. <i>(Checked bag)</i></li></ul><h3>Hiking and walking</h3><ul><li><b>Comfortable walking shoes with grip, broken in</b>: You’ll walk 15,000+ steps most days, and stairs are wet in the damp cities. <i>(Checked bag)</i></li><li><b>Foldable daypack</b>: Layers come off indoors and need somewhere to go. <i>(Checked bag)</i></li><li><b>Water bottle</b>: Refill with boiled water at hotels and trains. <i>(Backpack)</i></li><li><b>Light waterproof shell</b>: Drizzle and mist in Chongqing, Chengdu and Zhangjiajie; goes over a mid layer. <i>(Checked bag)</i></li><li><b>Small umbrella</b>: For city drizzle when a shell is too much. <i>(Checked bag)</i></li><li><b>Snacks for trails and trains</b>: Long train rides and mountain days with few food stops. <i>(Backpack)</i></li><li><b>Blister plasters</b>: Long walking days, new boots. <i>(Checked bag)</i></li></ul><h3>Clothes for the other cities</h3><ul><li><b>Warm insulated jacket for the damp cities</b>: Lighter than the down coat; damp cold feels colder than the number. <i>(Checked bag)</i></li><li><b>Long-sleeve tops</b>: Re-wear and wash; layers do the warm work. <i>(Checked bag)</i></li><li><b>Trousers</b>: One warmer pair for Harbin and Beijing. <i>(Checked bag)</i></li><li><b>Underwear</b>: Plan to wash once or twice. <i>(Checked bag)</i></li><li><b>One smarter outfit</b>: Nice dinners, bars and New Year’s Eve in Shanghai. <i>(Checked bag)</i></li><li><b>A top you don’t mind smelling of hot pot</b>: The smell sticks; keep it out of the suitcase until washed. <i>(Checked bag)</i></li><li><b>Swimsuit</b>: Hotel pool or spa on the Shanghai days. <i>(Checked bag)</i></li><li><b>T-shirt and light jacket for Hong Kong</b>: About 19°C by day in January. <i>(Checked bag)</i></li><li><b>Sleepwear</b>: Hotels are heated, often warmly. <i>(Checked bag)</i></li></ul><h3>Health kit</h3><ul><li><b>Your prescriptions</b>: In original packaging, with a copy of each prescription; pharmacies in China won’t carry your brands. <i>(Backpack)</i></li><li><b>Pain relief, cold and stomach medicine</b>: Spicy food, cold weather and long days. Optional to buy in China. <i>(Checked bag)</i></li><li><b>Reusable N95 masks</b>: Flights, crowded trains and days with bad air. <i>(Backpack)</i></li><li><b>Hand sanitizer and wet wipes</b>: Before eating street food. <i>(Side pack)</i></li><li><b>Pocket tissues</b>: Many public restrooms have no paper. <i>(Side pack)</i></li><li><b>Lip balm and hand cream</b>: Dry heated air and freezing wind crack lips and hands. <i>(Side pack)</i></li><li><b>Earplugs and eye mask</b>: Planes, trains and hotel rooms near busy streets. <i>(Backpack)</i></li><li><b>Portable humidifier</b>: Beijing and Harbin hotel rooms are very dry. <i>(Checked bag)</i></li></ul><h3>Toiletries and hotel</h3><ul><li><b>Travel toiletries and sunscreen</b>: Snow glare in Harbin and mountain sun in Zhangjiajie burn. <i>(Checked bag)</i></li><li><b>Laundry sheets or travel detergent</b>: Wash base layers and socks in the sink. <i>(Checked bag)</i></li><li><b>Compact steamer or travel iron</b>: For the smarter outfit. <i>(Checked bag)</i></li><li><b>Compression packing cubes</b>: Down coats and fleeces take space once you’re past Harbin. <i>(Checked bag)</i></li><li><b>Packable duffel bag</b>: Room for shopping and the winter gear on the way home. <i>(Checked bag)</i></li><li><b>Instant coffee or drip bags</b>: Hotel kettles everywhere; good coffee before a 7 a.m. start. <i>(Checked bag)</i></li></ul><h3>Recharge kit</h3><ul><li><b>Meditation app with sessions saved offline</b>: Download before you go. <i>(On your phone)</i></li><li><b>Kindle with books loaded</b>: River Town and Country Driving by Peter Hessler, plus one escape read. Download before you go. <i>(Backpack)</i></li><li><b>Small journal</b>:  <i>(Backpack)</i></li><li><b>A 10-minute stretching routine saved to your phone</b>: For mornings after flights and long walking days. <i>(On your phone)</i></li><li><b>Travel tea set</b>: Or buy one in China. <i>(Checked bag)</i></li></ul><h3>Leave at home</h3><ul><li><b>Power banks without a 3C mark</b>: Taken away at security on domestic flights. <i>(Leave at home)</i></li><li><b>A second heavy coat</b>: The down coat on the Taobao order covers Beijing and Harbin. <i>(Leave at home)</i></li><li><b>Hair dryer</b>: Your hotels are large chain hotels that usually have them. I didn’t check each one. <i>(Leave at home)</i></li><li><b>Full-size toiletries</b>: Travel sizes are on the Taobao order and in every convenience store. <i>(Leave at home)</i></li><li><b>Paper books</b>: The Kindle is lighter. <i>(Leave at home)</i></li></ul></div></div></div></main>
+<footer class="band"><div class="wrap">Rules read on Dec 16, 2026; see the Rules tab for sources. Temperatures are typical, not forecasts. Ticks and lists stay on this phone only.<br><br><small>Typical temperatures are long-term averages from the China Meteorological Administration and the World Meteorological Organization, via currentresults.com; Zhangjiajie uses CMA 1991–2020 normals. Niseko uses Kutchan averages from weather-atlas.com. Live forecasts link to AccuWeather in English, with weather.com.cn (China Meteorological Administration, in Chinese) as a backup. Both need signal. U.S. embassy and consulate details are from travel.state.gov, checked Dec 16.</small></div></footer>
+<script>/* Amap app links */(function(){
+var ua=navigator.userAgent||'',os=/iPhone|iPad|iPod/.test(ua)?'ios':/Android/.test(ua)?'and':'';
+window.AMAPP=function(u){if(!os)return u;var x;try{x=new URL(u)}catch(e){return u}
+ if(x.hostname!=='uri.amap.com'||x.pathname!=='/search')return u;
+ var k=x.searchParams.get('keyword')||'',c=(x.searchParams.get('city')||'').replace(/市$/,''),ce=x.searchParams.get('center');
+ if(!k)return u;if(c&&k.indexOf(c)<0)k=c+' '+k;
+ var b='';if(ce){var g=ce.split(',').map(Number);if(g.length===2&&isFinite(g[0])&&isFinite(g[1])){var d=.03;b='&lat1='+(g[1]+d).toFixed(5)+'&lon1='+(g[0]-d).toFixed(5)+'&lat2='+(g[1]-d).toFixed(5)+'&lon2='+(g[0]+d).toFixed(5)}}
+ var dev=b&&x.searchParams.get('coordinate')!=='gaode'?1:0;
+ return os==='ios'?'iosamap://poi?sourceApplication=chinatrip&name='+encodeURIComponent(k)+b+'&dev='+dev
+  :'androidamap://poi?sourceApplication=chinatrip&keywords='+encodeURIComponent(k)+b+'&dev='+dev};
+if(os)document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://uri.amap.com/search"]');
+ if(!a||a.hasAttribute('data-web'))return;var h=window.AMAPP(a.href);if(h!==a.href)a.setAttribute('href',h)},true);
+})();</script><script>
+(function(){
+const E={"of":{"of":{"city":["City cold","Cozy city layers","Take the mid layer off indoors, where it’s heated."],"hike":["Warm hiking","Warm, comfy hiking layers","Layers come off on the climbs and go back on at the top."],"night":["Night out","Dark jeans and a nice jacket, or dressier",""],"freeze":["Deep freeze","Full winter, bundle up","Keep your phone in an inside pocket; the cold drains batteries fast."],"damp":["Damp chill","Easy layers for grey, damp days","Damp cold feels colder than the number, and some places are barely heated."],"trail":["Hiking cold","Warm hiking layers for the peaks","Colder and sometimes icy up on the peaks, and the mist rolls in fast."],"mild":["Mild","Relaxed and light","The warm jacket can stay in the bag."]},"bag":{"wear":"Worn on travel days","side":"Side pack","back":"Backpack","carry":"Carry-on","checked":"Checked bag","phone":"Phone"},"d":[[{"o":"city","w":"From landing","a":"Arrival and dinner by the hotel","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Beijing",3,-7,38,20]],"t":"The down coat is on the Taobao order to the Beijing hotel, so collect it at check-in."}],[{"o":"city","w":"All day","a":"Lama Temple, hutongs, Jingshan at sunset","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Beijing",3,-7,38,20]],"t":"Jingshan at sunset gets cold fast. Add the thermal top if you feel the cold."}],[{"o":"hike","w":"Morning to afternoon","a":"Mutianyu Great Wall","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Down coat","wear"],["Comfortable trousers","checked"],["Walking shoes with grip","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"],["Neck gaiter for the wind","checked"]],"wx":[["Beijing",3,-7,38,20]],"x":[["Snacks","back"],["Water bottle","back"]]},{"o":"night","w":"Evening","a":"Ganges dinner and the Chimney bar","it":[["Smarter outfit","checked"],["Down coat over it","wear"],["Warm hat","checked"],["Gloves","checked"]],"wx":[["Beijing",3,-7,38,20]],"ch":"Change at the hotel in the break from about 16:30."}],[{"o":"city","w":"All day","a":"Forbidden City, Shichahai","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Beijing",3,-7,38,20]],"t":"Lots of time outside at the Forbidden City. Add the thermal top on a windy day."}],[{"o":"city","w":"All day","a":"Fly to Shanghai, the Bund at night","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Beijing",3,-7,38,20],["Shanghai",11,2,51,36]],"t":"Wear the coat on the plane rather than packing it. Shanghai is milder and damp. Swimsuit if you try the pool or spa.","x":[["Swimsuit","checked"]]}],[{"o":"city","w":"Morning and afternoon","a":"Free morning and lunch","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Shanghai",11,2,51,36]]},{"o":"night","w":"Evening","a":"Skyline dinner and the club in Puxi","it":[["Smarter outfit","checked"],["Down coat over it","wear"],["Warm hat","checked"],["Gloves","checked"]],"wx":[["Shanghai",11,2,51,36]],"ch":"Change at the hotel in the break, 13:30 to about 16:15.","t":"Home around 2am, so keep the coat for the late walk."}],[{"o":"city","w":"All day","a":"Rest day","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Shanghai",8,1,46,33]],"t":"Swimsuit if you go to the spa.","x":[["Swimsuit","checked"]]}],[{"o":"city","w":"All day","a":"Your track, Zhangyuan, dinner and cocktails","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Shanghai",8,1,46,33]]}],[{"o":"city","w":"Morning to early afternoon","a":"Maglev and the flight to Harbin","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Shanghai",8,1,46,33]],"t":"Wear the coat on the plane rather than packing it."},{"o":"freeze","w":"From about 16:00","a":"St. Sophia at dusk, Central Street, ice lanterns","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Warm trousers","checked"],["Heavy coat","wear"],["Insulated boots","wear"],["Wool socks","checked"],["Hat over the ears","checked"],["Neck gaiter or face cover","checked"],["Gloves with liners","checked"],["Hand and foot warmers","checked"]],"wx":[["Harbin",-13,-25,9,-12]],"ch":"Put the thermals and mid layer on at the hotel at about 15:30, then change into the coats, pants and boots at the cold-gear pickup.","x":[["Ice cleats","checked"]]}],[{"o":"freeze","w":"All day","a":"River carnival, then Ice and Snow World","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Warm trousers","checked"],["Heavy coat","wear"],["Insulated boots","wear"],["Wool socks","checked"],["Hat over the ears","checked"],["Neck gaiter or face cover","checked"],["Gloves with liners","checked"],["Hand and foot warmers","checked"]],"wx":[["Harbin",-13,-25,9,-12]],"t":"Put fresh hand and foot warmers in during the hotel break, 14:00 to 16:15.","x":[["Ice cleats","checked"],["Insulated over-trousers","checked"],["Rechargeable hand warmer","back"]]}],[{"o":"freeze","w":"Morning to the airport","a":"Harbin hotel to the airport","it":[["Heavy coat","wear"],["Insulated boots","wear"],["Hat over the ears","checked"],["Gloves with liners","checked"]],"wx":[["Harbin",-13,-25,9,-12]],"t":"Just the outer layers for the short trip."},{"o":"damp","w":"From landing","a":"Chengdu, dinner at Mi Xun","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chengdu",10,2,49,36]],"ch":"Switch to the jacket and walking shoes at the Chengdu hotel, and pack the Harbin layers away."}],[{"o":"damp","w":"All day","a":"Panda Base, hot pot, night cruise","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chengdu",10,2,49,36]],"t":"Wear the hot pot top to dinner; the smell sticks.","x":[["A top you don’t mind smelling of hot pot","checked"]]}],[{"o":"damp","w":"All day","a":"Train to Chongqing, dinner","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chengdu",10,2,49,36],["Chongqing",10,6,49,42]]}],[{"o":"damp","w":"All day","a":"Hot pot, Hongyadong, river cruise","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chongqing",10,6,49,42]],"t":"Wear the hot pot top to dinner; the smell sticks. Keep the mid layer for the windy cruise.","x":[["A top you don’t mind smelling of hot pot","checked"]]}],[{"o":"damp","w":"All day","a":"Liziba, the 8D city walk, group dinner","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chongqing",10,6,49,42]],"t":"Lots of stairs, so wear the shoes with grip."}],[{"o":"trail","w":"All day","a":"Yuanjiajie, Tianzi rim, Pullman hot spring","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Warm jacket","checked"],["Rain shell for the mist","checked"],["Comfortable trousers","checked"],["Walking shoes with grip","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves","checked"]],"wx":[["Zhangjiajie",10,3,49,37]],"t":"The train is at 7:12, so lay it out the night before.","g":"Zhangjiajie group","x":[["Snacks","back"],["Water bottle","back"],["Swimsuit","checked"]]},{"o":"damp","w":"All day","a":"Free day in Chongqing","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chongqing",10,6,49,42]],"g":"Chongqing group"}],[{"o":"trail","w":"All day","a":"Ten-Mile Gallery, Golden Whip Stream, train back","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Warm jacket","checked"],["Rain shell for the mist","checked"],["Comfortable trousers","checked"],["Walking shoes with grip","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves","checked"]],"wx":[["Zhangjiajie",10,3,49,37]],"g":"Zhangjiajie group","x":[["Snacks","back"],["Water bottle","back"]]},{"o":"damp","w":"All day","a":"Free morning, dinner near the hotel","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chongqing",10,6,49,42]],"g":"Chongqing group"}],[{"o":"damp","w":"Morning","a":"Flight from Chongqing","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chongqing",10,6,49,42]]},{"o":"mild","w":"From landing","a":"Hong Kong","it":[["T-shirt and light jacket","checked"],["Trousers","checked"],["Walking shoes","checked"]],"wx":[["Hong Kong",19,14,65,56]],"ch":"Swap to the light layer once you have your bags in Hong Kong."}],[{"o":"mild","w":"Morning","a":"Flight from Hong Kong","it":[["T-shirt and light jacket","checked"],["Trousers","checked"],["Walking shoes","checked"]],"wx":[["Hong Kong",19,14,65,56]],"t":"Keep the coat in your carry-on for landing in Sapporo."},{"o":"freeze","w":"From landing","a":"Bus to Niseko, check in","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Warm trousers","checked"],["Heavy coat","wear"],["Insulated boots","wear"],["Wool socks","checked"],["Hat over the ears","checked"],["Neck gaiter or face cover","checked"],["Gloves with liners","checked"],["Hand and foot warmers","checked"]],"wx":[["Niseko",-4,-8,25,17]],"ch":"Put the coat, hat and gloves on before you leave the airport.","x":[["Ice cleats","checked"]]}],[{"o":"freeze","w":"All day","a":"Skiing, après in Hirafu, dinner at Melt","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Warm trousers","checked"],["Heavy coat","wear"],["Insulated boots","wear"],["Wool socks","checked"],["Hat over the ears","checked"],["Neck gaiter or face cover","checked"],["Gloves with liners","checked"],["Hand and foot warmers","checked"]],"wx":[["Niseko",-4,-8,25,17]],"t":"Ski jacket, ski pants, goggles and helmet go on top of the thermals; rent them at the base if you aren’t bringing them.","x":[["Rechargeable hand warmer","back"]]}],[{"o":"freeze","w":"All day","a":"Morning ski, then the flight to Tokyo","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Warm trousers","checked"],["Heavy coat","wear"],["Insulated boots","wear"],["Wool socks","checked"],["Hat over the ears","checked"],["Neck gaiter or face cover","checked"],["Gloves with liners","checked"],["Hand and foot warmers","checked"]],"wx":[["Niseko",-4,-8,25,17]],"t":"Wear the coat on the plane rather than packing it."}]]},"city":{"bj":{"n":"Beijing","post":"emb"},"sh":{"n":"Shanghai","post":"sh"},"hb":{"n":"Harbin","post":"sy","note":"Harbin is covered by the consulate in Shenyang, about 550 km away. Call before going."},"cd":{"n":"Chengdu","post":"cd"},"cq":{"n":"Chongqing","post":"cd","note":"Chongqing is covered by the consulate in Chengdu. Call before going."},"zj":{"n":"Zhangjiajie","post":"emb","note":"Hunan is covered by the embassy in Beijing. Call first."},"hk":{"n":"Hong Kong","post":"hk","hk":1},"jp":{"n":"Niseko","post":"sap","jp":1,"note":"Visits are by appointment. After hours, the U.S. Embassy in Tokyo answers."}},"post":{"emb":{"n":"U.S. Embassy Beijing","cn":"美国驻华大使馆","ca":"北京市朝阳区安家楼路55号","a":"55 Anjialou Road, Chaoyang District, Beijing","tel":"+86 10 8531 4000","ah":"+86 10 8531 4000"},"sh":{"n":"U.S. Consulate General Shanghai, American Citizen Services","cn":"美国驻上海总领事馆 美国公民服务处","ca":"上海市南京西路1038号梅龙镇广场8楼","a":"Westgate Mall, 8th floor, 1038 Nanjing West Road, Shanghai","tel":"+86 21 3217 4650","ah":"+86 21 3217 4650"},"sy":{"n":"U.S. Consulate General Shenyang","cn":"美国驻沈阳总领事馆","ca":"沈阳市和平区十四纬路52号","a":"52 14th Wei Road, Heping District, Shenyang","tel":"+86 24 2322 1198","ah":"+86 24 2322 1198"},"cd":{"n":"U.S. Consulate General Chengdu","cn":"美国驻成都总领事馆","ca":"成都市领事馆路4号","a":"4 Lingshiguan Road, Section 4, Renmin South Road, Chengdu","tel":"+86 28 8558 3992","ah":"+86 10 8531 4000"},"sap":{"n":"U.S. Consulate General Sapporo","cn":"在札幌米国総領事館","ca":"札幌市中央区北1条西28丁目","a":"Kita 1-jo Nishi 28-chome, Chuo-ku, Sapporo","tel":"+81 11 641 1115","ah":"+81 3 3224 5000"},"hk":{"n":"U.S. Consulate General Hong Kong & Macau","cn":"美国驻香港总领事馆","ca":"香港中环花园道26号","a":"26 Garden Road, Central, Hong Kong","tel":"+852 2841 2211","ah":"+852 2523 9011"}},"nums":[["110","Police","报警"],["120","Ambulance","急救"],["119","Fire","火警"]],"numsHK":[["999","Police, ambulance, fire","紧急"]],"numsJP":[["110","Police","警察"],["119","Ambulance and fire","救急・消防"]],"ph":[["我需要看医生。","I need a doctor."],["请帮我叫救护车。","Please call an ambulance for me."],["请帮我报警。","Please call the police for me."],["请带我去最近的医院。","Please take me to the nearest hospital."],["我是美国公民，请帮我联系美国大使馆。","I am a U.S. citizen. Please help me contact the U.S. Embassy."],["我迷路了，请帮我回酒店。","I am lost. Please help me get back to my hotel."],["我吃素：不吃肉、鱼、海鲜，也不要用肉汤。鸡蛋可以吃。","I am vegetarian: no meat, fish or seafood, and no meat broth. Eggs are fine."]],"hotel":{"hotel-bj":{"id":"hotel-bj","n":"Conrad Beijing","cn":"北京康莱德酒店","ca":"北京市朝阳区东三环北路29号","a":"29 East 3rd Ring Rd North, Chaoyang (东三环北路29号)","nb":""},"hotel-sh":{"id":"hotel-sh","n":"Regent Shanghai Pudong","cn":"上海浦东丽晶酒店","ca":"上海市浦东新区世纪大道210号","a":"210 Century Ave, Pudong (世纪大道210号)","nb":""},"hotel-hrb":{"id":"hotel-hrb","n":"Hotel Indigo Harbin Central Avenue","cn":"哈尔滨中央大街英迪格酒店","ca":"哈尔滨市道里区中央大街259号","a":"259 Central Avenue, Daoli","nb":""},"hotel-cd":{"id":"hotel-cd","n":"voco Chengdu Chunxi Road","cn":"成都春熙路voco酒店","ca":"成都市锦江区东大街上东大街段9号","a":"No. 9 Shangdongdajie Section, Dongda Street, Jinjiang (near Chunxi Road)","nb":""},"hotel-zjj":{"id":"hotel-zjj","n":"Pullman Zhangjiajie","cn":"张家界京武雅高铂尔曼酒店","ca":"张家界市武陵源区高云路188号","a":"188 Gaoyun Rd, Wulingyuan","nb":"Not booked yet as of Dec 16"}},"days":[{"n":"Sat Dec 26","c":"bj","side":null,"ho":[["","hotel-bj"]]},{"n":"Sun Dec 27","c":"bj","side":null,"ho":[["","hotel-bj"]]},{"n":"Mon Dec 28","c":"bj","side":null,"ho":[["","hotel-bj"]]},{"n":"Tue Dec 29","c":"bj","side":null,"ho":[["","hotel-bj"]]},{"n":"Wed Dec 30","c":"sh","side":null,"ho":[["","hotel-sh"]]},{"n":"Thu Dec 31","c":"sh","side":null,"ho":[["","hotel-sh"]]},{"n":"Fri Jan 1","c":"sh","side":null,"ho":[["","hotel-sh"]]},{"n":"Sat Jan 2","c":"sh","side":null,"ho":[["","hotel-sh"]]},{"n":"Sun Jan 3","c":"hb","side":null,"ho":[["","hotel-hrb"]]},{"n":"Mon Jan 4","c":"hb","side":null,"ho":[["","hotel-hrb"]]},{"n":"Tue Jan 5","c":"cd","side":null,"ho":[["","hotel-cd"]]},{"n":"Wed Jan 6","c":"cd","side":null,"ho":[["","hotel-cd"]]},{"n":"Thu Jan 7","c":"cq","side":null,"ho":[["","cq"]]},{"n":"Fri Jan 8","c":"cq","side":null,"ho":[["","cq"]]},{"n":"Sat Jan 9","c":"cq","side":null,"ho":[["","cq"]]},{"n":"Sun Jan 10","c":"cq","side":"zj","ho":[["Zhangjiajie (3)","hotel-zjj"],["Chongqing (5)","cq"]]},{"n":"Mon Jan 11","c":"cq","side":"zj","ho":[["","cq"]]},{"n":"Tue Jan 12","c":"hk","side":null,"ho":[["","hk"]]},{"n":"Wed Jan 13","c":"jp","side":null,"ho":[["","jp"]]},{"n":"Thu Jan 14","c":"jp","side":null,"ho":[["","jp"]]},{"n":"Fri Jan 15","c":"jp","side":null,"ho":[["","tk"]]}],"noh":{"cq":"Chongqing hotel not booked yet","hk":"Hong Kong stay not planned yet","jp":"Moxy Niseko Village, not booked as of your Dec 9 notes","tk":"Tokyo hotel not booked yet"},"wx":{"bj":{"12":[3,-7,38,20],"1":[2,-9,35,15]},"sh":{"12":[11,2,51,36],"1":[8,1,46,33]},"hb":{"12":[-10,-20,14,-5],"1":[-13,-25,9,-12]},"cd":{"12":[11,4,51,40],"1":[10,2,49,36]},"cq":{"12":[11,7,52,45],"1":[10,6,49,42]},"zj":{"12":[12,5,54,41],"1":[10,3,49,37]},"hk":{"12":[21,15,69,60],"1":[19,14,65,56]},"jp":{"12":[-4,-8,25,17],"1":[-4,-8,25,17]}},"wear":{"bj":"Dry and freezing at night. Warm coat, hat and gloves.","sh":"Damp and chilly, near freezing at night. Warm layers and a rain jacket.","hb":"Far below freezing all day. Thermals, insulated boots, a face cover and hand warmers. Keep your phone warm; batteries die fast.","cd":"Grey and damp with little sun. Layers and a warm jacket; some indoor places are barely heated.","cq":"Grey, damp and often misty. Layers, a light rain jacket and good shoes for the stairs.","zj":"Cool and often misty, and colder, sometimes icy, up on the peaks. Warm layers and grippy shoes.","hk":"Mild and mostly dry. A light jacket for the evening.","jp":"Below freezing all day, with snow most days. Ski layers on the hill, and the full winter coat and boots in the village."},"fc":{"bj":"101010100","sh":"101020100","hb":"101050101","cd":"101270101","cq":"101040100","zj":"101251101","hk":"101320101","jp":""},"aw":{"bj":"https://www.accuweather.com/en/cn/beijing/101924/daily-weather-forecast/101924","sh":"https://www.accuweather.com/en/cn/shanghai/106577/daily-weather-forecast/106577","hb":"https://www.accuweather.com/en/cn/harbin/102669/daily-weather-forecast/102669","cd":"https://www.accuweather.com/en/cn/chengdu/106774/daily-weather-forecast/106774","cq":"https://www.accuweather.com/en/cn/chongqing/102144/daily-weather-forecast/102144","zj":"https://www.accuweather.com/en/cn/zhangjiajie/1775661/daily-weather-forecast/1775661","hk":"https://www.accuweather.com/en/hk/hong-kong/1123655/daily-weather-forecast/1123655","jp":"https://www.accuweather.com/en/jp/niseko-cho/217815/daily-weather-forecast/217815"},"fx":{"Dec 26":{"bj":[30,13,"Windy and chilly, plenty of sun"]},"Dec 27":{"bj":[37,22,"Hazy sun"]},"Dec 28":{"bj":[40,14,"Hazy sunshine"]},"Dec 29":{"bj":[40,16,"Hazy sunshine"]},"Dec 30":{"bj":[37,22,"Mostly cloudy"],"sh":[54,46,"Turning cloudy, 25% chance of rain"]},"Dec 31":{"sh":[52,29,"Cloudy"]},"Jan 1":{"sh":[38,19,"Sunny and colder"]},"Jan 2":{"sh":[44,27,"Plenty of sun"]},"Jan 3":{"sh":[51,37,"Sunny"],"hb":[2,-12,"Mostly sunny and bitterly cold"]},"Jan 4":{"hb":[18,-1,"Cloudy, morning flurries, afternoon snow, 62% chance"]},"Jan 5":{"hb":[15,-4,"Clouds giving way to sun"],"cd":[53,37,"Sunny"]},"Jan 6":{"cd":[51,35,"Mostly cloudy"]},"Jan 7":{"cd":[51,32,"Plenty of sunshine"],"cq":[55,36,"Plenty of sunshine"]},"Jan 8":{"cq":[56,36,"Plenty of sunshine"]},"Jan 9":{"cq":[56,37,"More sun than clouds, 20% chance of rain"]}},"fxas":"Dec 25"};window.EMD=E;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=`.em-s,.em-f,.em-b,.em-hp{--e-paper:#fbfbf9;--e-ink:#151515;--e-card:#fff;--e-line:#e6e3dc;--e-mute:#62625e;--e-red:#c8231b;--e-serif:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;--e-sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--e-brush:"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi","Songti SC",serif;color-scheme:light}
+@media (prefers-color-scheme:dark){.em-s,.em-f,.em-hp{--e-paper:#131312;--e-ink:#efede7;--e-card:#1c1c1a;--e-line:#33322e;--e-mute:#aeaca5;color-scheme:dark}}
+.em-b{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 6px;border-radius:999px;border:0;background:var(--e-ink);color:var(--e-paper);font:600 15px/1 var(--e-sans);box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer}
+.em-b span{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--e-red);color:#fff;font:400 20px/1 var(--e-brush)}
+.em-s{position:fixed;inset:0;z-index:80;background:var(--e-paper);color:var(--e-ink);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:none;font:16px/1.5 var(--e-sans);-webkit-text-size-adjust:100%}
+.em-s.on{display:block}.em-s *,.em-f *{box-sizing:border-box}
+.em-s button,.em-f button{font:inherit;color:inherit;cursor:pointer}
+.em-top{padding-top:6px;position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 6px 4px;background:var(--e-paper);border-bottom:1px solid var(--e-line)}
+.em-top button{min-height:48px;padding:0 12px;border:0;background:none;font-weight:600;font-size:16px}
+.em-top h2{margin:0;padding-right:8px;font:700 19px/1 var(--e-serif);display:flex;align-items:center;gap:8px}
+.em-top h2 i{font:normal 400 22px/1 var(--e-brush);color:var(--e-red)}
+.em-w{max-width:520px;margin:0 auto;padding:14px 18px 48px;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.em-ctx{color:var(--e-mute);font-size:15px;line-height:44px}
+.em-ctx b{color:var(--e-ink);font-weight:600}
+.em-ctx button{display:inline;margin-left:4px;padding:12px 4px;border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--e-ink);font-weight:600}
+.em-pick{margin:4px 0 0;padding:8px 0 4px;border-top:1px solid var(--e-line)}
+.em-pick[hidden]{display:none}
+.em-pick div{display:flex;flex-wrap:wrap;gap:0 2px;align-items:center}
+.em-pick button{min-height:44px;padding:0 10px;border:0;background:none;border-radius:8px;font-size:15px}
+.em-pick button[aria-pressed=true]{background:var(--e-ink);color:var(--e-paper);font-weight:600}
+.em-pick .dy{justify-content:space-between;margin-top:4px}
+.em-pick .dy span{font-weight:600}
+.em-pick .dy button{font-size:20px;min-width:48px}
+.em-calls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 10px}
+.em-calls.one{grid-template-columns:1fr}
+.em-gl{margin:16px 2px -8px;font-weight:700;font-size:14px;color:var(--e-ink)}
+.em-gl+.em-calls{margin-top:14px}
+.em-call{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;padding:10px 4px;border-radius:14px;background:var(--e-red);color:#fff;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
+.em-call:active{filter:brightness(.9)}
+.em-call b{font:700 34px/1 var(--e-sans);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.em-call span{margin-top:8px;font-weight:600;font-size:15px;line-height:1.2}
+.em-call small{font:400 13px/1.2 var(--e-serif);opacity:.9;margin-top:2px}
+.em-note{margin:0 2px;color:var(--e-mute);font-size:14.5px}
+.em-sl{display:flex;align-items:center;gap:10px;margin:34px 0 12px}
+.em-sl i{display:flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border:1.5px solid var(--e-ink);border-radius:50%;font:normal 400 17px/1 var(--e-brush)}
+.em-sl b{font:600 15px var(--e-sans)}
+.em-card{background:var(--e-card);border:1px solid var(--e-line);border-radius:16px;padding:18px 18px 16px;margin-bottom:16px}
+.em-card .lb{margin:0 0 6px;color:var(--e-mute);font-size:14px}
+.em-card .zh{margin:0;font:700 25px/1.3 var(--e-serif);overflow-wrap:anywhere}
+.em-card .ca{margin:6px 0 0;font:400 17px/1.45 var(--e-serif);overflow-wrap:anywhere}
+.em-card .en{margin:8px 0 0;color:var(--e-mute);font-size:15px}
+.em-card .x{margin:10px 0 0;color:var(--e-mute);font-size:14.5px}
+.em-card hr{border:0;border-top:1px solid var(--e-line);margin:14px -18px}
+.em-drv{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:16px;border:1.5px solid var(--e-ink);border-radius:999px;background:transparent;font-weight:600!important;font-size:16px!important}
+.em-tel{display:flex;align-items:center;justify-content:space-between;min-height:52px;color:var(--e-ink);text-decoration:none;border-top:1px solid var(--e-line)}
+.em-tel:first-of-type{border-top:0}
+.em-tel span{color:var(--e-mute);font-size:15px}
+.em-tel b{font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:3px;font-variant-numeric:tabular-nums}
+.em-ph{background:var(--e-card);border:1px solid var(--e-line);border-radius:16px;overflow:hidden}
+.em-ph button{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 16px;border:0;border-top:1px solid var(--e-line);background:none;text-align:left}
+.em-ph button:first-child{border-top:0}
+.em-ph button div{flex:1}
+.em-ph button b{display:block;font:600 20px/1.35 var(--e-serif)}
+.em-ph button span{display:block;color:var(--e-mute);font-size:14.5px;margin-top:2px}
+.em-ph button i{font-style:normal;font-size:22px;color:var(--e-mute)}
+.em-back{display:block;width:100%;min-height:52px;margin:36px 0 0;border:1.5px solid var(--e-ink);border-radius:999px;background:transparent;font-weight:600!important}
+.em-src{margin:14px 2px 0;color:var(--e-mute);font-size:13.5px;text-align:center}
+.em-f{position:fixed;inset:0;z-index:90;background:var(--e-paper);color:var(--e-ink);display:none;overflow:hidden;font-family:var(--e-sans)}
+.em-f.on{display:block}
+.em-ft{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;gap:6px;padding:6px 8px;justify-content:space-between;border-bottom:1px solid var(--e-line);background:var(--e-paper)}
+.em-ft span{display:flex;gap:4px}
+.em-ft button{min-height:48px;min-width:48px;padding:0 12px;border:0;border-radius:999px;background:none;font-weight:600;font-size:16px}
+.em-fi{position:absolute;left:0;right:0;top:calc(61px + env(safe-area-inset-top,0px));bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px 22px 28px;overflow-y:auto}
+.em-f.rot .em-fi{top:50%;left:50%;right:auto;bottom:auto;width:calc(100vh - 80px);height:calc(100vw - 16px);transform:translate(-50%,-50%) rotate(90deg);margin-top:30px}
+.em-fi p{margin:0 0 14px;color:var(--e-mute);font-size:17px}
+.em-fi .big{font:700 calc(var(--z,1)*clamp(38px,11.5vw,84px))/1.25 var(--e-serif);overflow-wrap:anywhere}
+.em-f.rot .em-fi .big{font-size:calc(var(--z,1)*clamp(38px,11vh,100px))}
+.em-fi .sm{margin-top:18px;font:400 calc(var(--z,1)*clamp(22px,6.2vw,34px))/1.45 var(--e-serif);overflow-wrap:anywhere}
+.em-f.rot .em-fi .sm{font-size:calc(var(--z,1)*clamp(22px,6vh,40px))}
+.em-fi .en{margin-top:18px;font-size:16px;color:var(--e-mute)}
+@supports (padding:env(safe-area-inset-top)){.em-top,.em-ft{padding-top:calc(6px + env(safe-area-inset-top,0px))}}
+.em-hp{position:fixed;inset:0;z-index:82;display:none;align-items:flex-end;justify-content:center;background:rgba(10,10,10,.45)}
+.em-hp.on{display:flex}
+.em-hpw{position:relative;width:min(560px,100%);max-height:88vh;overflow-y:auto;background:var(--e-paper);color:var(--e-ink);border-radius:18px 18px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px));font:16px/1.5 var(--e-sans);box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+@media (min-width:700px){.em-hp{align-items:center}.em-hpw{border-radius:18px}}
+.em-hpt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.em-hpt b{font-size:17px}.em-hpt small{display:block;color:var(--e-mute);font-size:13.5px;font-weight:400}
+.em-hpx{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--e-line);background:var(--e-card);font-size:20px;line-height:1}
+.em-hpc{background:var(--e-card);border:1px solid var(--e-line);border-radius:14px;padding:14px 16px;margin-top:10px}
+.em-hpc .lb{margin:0 0 4px;color:var(--e-mute);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.em-hpc .zh{margin:0;font:700 clamp(28px,8vw,40px)/1.25 var(--e-serif);overflow-wrap:anywhere}
+.em-hpc .ca{margin:8px 0 0;font:500 clamp(20px,5.6vw,26px)/1.4 var(--e-serif);overflow-wrap:anywhere}
+.em-hpc .en{margin:10px 0 0;color:var(--e-mute);font-size:15px}
+.em-hpc .nb{margin:8px 0 0;color:var(--e-red);font-size:14px;font-weight:600}
+.em-hpc .em-drv{margin-top:12px}
+.em-hp .em-hpn{margin:0;color:var(--e-mute)}
+.em-of .em-hpt b{font-size:17px}
+.em-ofs{background:var(--e-card);border:1px solid var(--e-line);border-radius:14px;padding:13px 15px;margin-top:10px}
+.em-ofs .lb{margin:0;color:var(--e-mute);font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.em-ofs .lb i{font-style:normal;color:var(--e-ink)}
+.em-ofs h3{margin:3px 0 0;font:700 20px/1.2 var(--e-serif)}
+.em-ofs .vi{margin:2px 0 0;font-size:14.5px;font-weight:500}
+.em-ofs .tp{margin:2px 0 0;color:var(--e-mute);font-size:13px}
+.em-ofs ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.em-ofs li{font-size:13.5px;line-height:1.25;padding:5px 9px;border-radius:999px;background:var(--e-paper);border:1px solid var(--e-line)}
+.em-ofs li.ex{background:var(--e-card);border-style:dashed}
+.em-ofs .bg{margin:10px 0 0;font-size:13px;color:var(--e-mute);line-height:1.45}
+.em-ofs .bg b{color:var(--e-ink);font-weight:600}
+.em-ofs .tip{margin:8px 0 0;font-size:13.5px;line-height:1.45}
+.em-ofc{display:flex;gap:8px;align-items:flex-start;margin:10px 2px 0;padding:9px 12px;border-radius:12px;background:rgba(200,35,27,.1);color:var(--e-red);font-size:14px;font-weight:600;line-height:1.4}
+.em-ofc span{flex:none}
+.em-off{margin:12px 2px 0;font-size:12.5px;color:var(--e-mute)}
+.em-off a{color:var(--e-ink);font-weight:600}
+
+@media print{.em-b{display:none}}`;
+let st=null,stack=[],Z=1;
+function chinaIdx(){const q=(location.search.match(/[?&]now=([\d\-T:]+)/)||[])[1];const n=q?new Date(q+':00Z'):new Date(Date.now()+8*3600e3);const y=n.getUTCFullYear(),m=n.getUTCMonth()+1,d=n.getUTCDate();if(y===2026&&m===12&&d>=26)return d-26;if(y===2027&&m===1&&d<=15)return d+5;return -1}
+function dayIdx(){const i=chinaIdx();if(i>=0)return i;try{if(typeof window.emDay==='function'){const k=window.emDay();if(k>=0)return k}}catch(e){}return 0}
+function push(el){el.classList.add('on');stack.push(el);document.documentElement.style.overflow='hidden';try{history.pushState({em:stack.length},'')}catch(e){}}
+function pop(fromHist){const el=stack.pop();if(!el)return;el.classList.remove('on');if(!stack.length)document.documentElement.style.overflow='';if(!fromHist){try{history.back()}catch(e){}}}
+addEventListener('popstate',ev=>{if(stack.length&&!(history.state&&history.state.em>=stack.length)){pop(true);ev.stopImmediatePropagation()}},true);
+function full(top,big,sm,en){const f=st.f;f.classList.remove('rot');Z=1;f.style.setProperty('--z',1);f.querySelector('.em-fi p').textContent=top;f.querySelector('.big').textContent=big;f.querySelector('.sm').textContent=sm||'';f.querySelector('.en').textContent=en||'';push(f);f.querySelector('.x').focus()}
+const tel=s=>s.replace(/[^\d+]/g,'');
+const cityOf=d=>d?(d.side&&d.ho.some(x=>x[1]==='hotel-zjj')?'zj':d.c):'bj';
+function render(ci,di,pick,both){
+ const c=E.city[ci],p=E.post[c.post],day=E.days[di];
+ const here=day&&(day.c===ci||day.side===ci);
+ const hotels=(here?day.ho:[]).map(([lab,h])=>E.hotel[h]?{h:Object.assign({},E.hotel[h],{lab})}:{none:(lab?lab+': ':'')+(E.noh[h]||'Hotel not booked yet')});
+ const hotelHTML=hotels.length?hotels.map(x=>x.h?`<div class="em-card">${x.h.lab?`<p class="lb">${esc(x.h.lab)}</p>`:''}<p class="zh">${esc(x.h.cn)}</p><p class="ca">${esc(x.h.ca)}</p><p class="en">${esc(x.h.n)}</p><button type="button" class="em-drv" data-full="h:${esc(x.h.id)}">Show driver</button></div>`:`<div class="em-card"><p class="en" style="margin:0">${esc(x.none)}</p></div>`).join(''):`<div class="em-card"><p class="en" style="margin:0">No hotel in ${esc(c.n)} on ${esc(day?day.n:'this day')}. Tap Change above to pick where you are.</p></div>`;
+ const N=c.hk?E.numsHK:c.jp?E.numsJP:E.nums;
+ const cl=([n,en,cn])=>`<a class="em-call" href="tel:${n}"><b>${n}</b><span>${esc(en)}</span><small>${esc(cn)}</small></a>`;const nums=N.map(cl).join('');
+ const tels=[['Main line',p.tel]].concat(p.ah!==p.tel?[['After hours',p.ah]]:[]);
+ st.s.querySelector('.em-w').innerHTML=`<div class="em-ctx"><span><b>${esc(c.n)}</b> · ${esc(day?day.n:'')}</span><button type="button" data-pk aria-expanded="${!!pick}">Change</button></div>
+ <div class="em-pick" ${pick?'':'hidden'}><div>${Object.keys(E.city).map(k=>`<button type="button" data-city="${k}" aria-pressed="${k===ci}">${esc(E.city[k].n)}</button>`).join('')}</div><div class="dy"><button type="button" data-step="-1" aria-label="Day before">‹</button><span>${esc(day?day.n:'')}</span><button type="button" data-step="1" aria-label="Day after">›</button></div></div>
+ ${both?`<p class="em-gl">Mainland China</p><div class="em-calls">${E.nums.map(cl).join('')}</div><p class="em-gl">Hong Kong</p><div class="em-calls one">${E.numsHK.map(cl).join('')}</div><p class="em-gl">Japan</p><div class="em-calls">${E.numsJP.map(cl).join('')}</div><p class="em-note">Free from any phone. 999 is police, ambulance and fire in Hong Kong; in Japan, 110 is police and 119 is ambulance and fire. In China, staff may not speak English, so show a phrase below.</p>`:`<div class="em-calls${N.length===1?' one':''}">${nums}</div><p class="em-note">Free from any phone. ${c.hk?'999 is police, ambulance and fire.':c.jp?'110 is police; 119 is ambulance and fire.':'Staff may not speak English, so show a phrase below.'}</p>`}
+ <div class="em-sl"><i>宿</i><b>Tonight</b></div>${hotelHTML}
+ <div class="em-sl"><i>美</i><b>U.S. help</b></div><div class="em-card"><p class="lb">${esc(p.n)}</p><p class="zh" style="font-size:21px">${esc(p.cn)}</p><p class="ca">${esc(p.ca)}</p><p class="en">${esc(p.a)}</p>${c.note?`<p class="x">${esc(c.note)}</p>`:''}<hr>${tels.map(([l,t])=>`<a class="em-tel" href="tel:${tel(t)}"><span>${l}</span><b>${esc(t)}</b></a>`).join('')}${p.ah===p.tel?'<p class="x" style="margin-top:2px">Answers after hours too.</p>':''}<button type="button" class="em-drv" data-full="p:${esc(c.post)}">Show driver</button></div>
+ ${c.jp?'':`<div class="em-sl"><i>话</i><b>Show someone</b></div><div class="em-ph">${E.ph.map(([cn,en],i)=>`<button type="button" data-full="x:${i}"><div><b>${esc(cn)}</b><span>${esc(en)}</span></div><i aria-hidden="true">›</i></button>`).join('')}</div>`}
+ <button type="button" class="em-back" data-close>Back to the trip</button>
+ <p class="em-src">U.S. office details from travel.state.gov, checked Dec 16. Works with no signal.</p>`;
+ st.ci=ci;st.di=di;
+}
+
+function hotelPop(di){const d=E.days[di];if(!d)return;const hp=st.hp;hp.classList.remove('em-of');hp.setAttribute('aria-label','Tonight’s hotel');
+ const items=d.ho.map(([lab,h])=>{const x=E.hotel[h];if(!x)return `<div class="em-hpc">${lab?`<p class="lb">${esc(lab)}</p>`:''}<p class="em-hpn">${esc(E.noh[h]||'Hotel not booked yet')}</p></div>`;
+  return `<div class="em-hpc">${lab?`<p class="lb">${esc(lab)}</p>`:''}<p class="zh" lang="zh-Hans">${esc(x.cn)}</p><p class="ca" lang="zh-Hans">${esc(x.ca)}</p><p class="en">${esc(x.n)}${x.a?' · '+esc(x.a):''}</p>${x.nb?`<p class="nb">${esc(x.nb)}</p>`:''}<button type="button" class="em-drv" data-full="h:${esc(x.id)}">Full screen for the driver</button></div>`}).join('');
+ hp.querySelector('.em-hpw').innerHTML=`<div class="em-hpt"><div><b>请带我去 · Take me to this hotel</b><small>${esc(d.n)} · tonight</small></div><button type="button" class="em-hpx" aria-label="Close">✕</button></div>${items}`;
+ push(hp);hp.querySelector('.em-hpx').focus()}
+function ofPop(di){const d=E.days[di],O=E.of,S=O&&O.d[di];if(!d||!S)return;const hp=st.hp;
+ const deg=n=>(n<0?'−'+(-n):n)+'°';
+ const wx=w=>w.map(([c,h,l,hf,lf],i)=>`${w.length>1?esc(c)+' ':''}${deg(h)} / ${deg(l)}C <span>(${deg(hf)} / ${deg(lf)}F)</span>`).join(' · ');
+ const bags=x=>{const by={};x.forEach(([n,b])=>{(by[b]=by[b]||[]).push(n)});const L=[];
+  ['wear','side','back','carry','phone'].forEach(b=>{if(by[b])L.push(`<b>${esc(by[b].join(', '))}</b>: ${esc(O.bag[b].toLowerCase())}`)});
+  if(by.checked)L.push(L.length?'the rest: checked bag':'all in the checked bag');return L.join(' · ')};
+ const seg=(s,i)=>{const o=O.of[s.o];const all=s.it.concat(s.x||[]);
+  return `${s.ch&&i?`<p class="em-ofc"><span aria-hidden="true">↺</span>${esc(s.ch)}</p>`:''}<div class="em-ofs"><p class="lb">${s.g?`<i>${esc(s.g)}</i> · `:''}${esc(s.w)} · ${esc(s.a)}</p><h3>${esc(o[0])}</h3><p class="vi">${esc(o[1])}</p><p class="tp">Typical ${wx(s.wx)}</p><ul>${s.it.map(([n])=>`<li>${esc(n)}</li>`).join('')}${(s.x||[]).map(([n])=>`<li class="ex">+ ${esc(n)}</li>`).join('')}</ul><p class="bg">Packing: ${bags(all)}</p>${s.t||o[2]?`<p class="tip">${esc(s.t||o[2])}</p>`:''}</div>`};
+ const pk=document.getElementById('pack')?'#pack':'pack.html';
+ hp.setAttribute('aria-label','What to wear');hp.classList.add('em-of');
+ hp.querySelector('.em-hpw').innerHTML=`<div class="em-hpt"><div><b>What to wear</b><small>${esc(d.n)}${S.length>1&&!S[0].g?' · '+S.length+' outfits':''}${S[0].g?' · the groups split':''}</small></div><button type="button" class="em-hpx" aria-label="Close">✕</button></div>${S.map(seg).join('')}<p class="em-off">Temperatures are typical for the month, not a forecast. Bags match the <a href="${pk}">packing list</a>.</p>`;
+ push(hp);hp.querySelector('.em-hpx').focus()}
+function openDay(di){di=Math.max(0,Math.min(E.days.length-1,+di||0));render(cityOf(E.days[di]),di);push(st.s);st.s.scrollTop=0;st.s.querySelector('.em-top button').focus()}
+function onFull(v){const[k,id]=v.split(':');
+  if(k==='h'){const h=E.hotel[id];full('请带我去 · Please take me to',h.cn,h.ca,h.n)}
+  else if(k==='p'){const p=E.post[id];full('请带我去 · Please take me to',p.cn,p.ca,p.n)}
+  else{const[cn,en]=E.ph[+id];full('',cn,'',en)}}
+function open(){const di=dayIdx();render(cityOf(E.days[di]),di,0,chinaIdx()<0);push(st.s);st.s.scrollTop=0;st.s.querySelector('.em-top button').focus()}
+function init(){
+ const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+ const b=document.createElement('button');b.type='button';b.className='em-b';b.innerHTML='<span>急</span>Emergency';b.setAttribute('aria-label','Emergency card: numbers, hotel, U.S. embassy, phrases');
+ const sh=document.createElement('div');sh.className='em-s';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label','Emergency card');sh.innerHTML='<div class="em-top"><button type="button" aria-label="Back to the trip">‹ Back</button><h2><i>急</i>Emergency</h2></div><div class="em-w"></div>';
+ const f=document.createElement('div');f.className='em-f';f.setAttribute('role','dialog');f.setAttribute('aria-modal','true');f.setAttribute('aria-label','Full screen');f.innerHTML='<div class="em-ft"><button type="button" class="x">‹ Back</button><span><button type="button" data-z="-1" aria-label="Smaller text">A−</button><button type="button" data-z="1" aria-label="Bigger text">A+</button><button type="button" data-rot aria-label="Turn sideways">Turn ↻</button></span></div><div class="em-fi"><p></p><div class="big"></div><div class="sm"></div><div class="en"></div></div>';
+ const hp=document.createElement('div');hp.className='em-hp';hp.setAttribute('role','dialog');hp.setAttribute('aria-modal','true');hp.setAttribute('aria-label','Tonight’s hotel');hp.innerHTML='<div class="em-hpw"></div>';
+ document.body.append(sh,f,hp);st={s:sh,f,hp};
+ hp.addEventListener('click',e=>{if(e.target===hp){pop(false);return}if(e.target.closest('a[href]')){pop(false);return}const t=e.target.closest('button');if(!t)return;if(t.classList.contains('em-hpx')){pop(false);return}if(t.dataset.full)onFull(t.dataset.full)});
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-ho-day],[data-em-day],[data-of-day]');if(!t||t.closest('.em-s,.em-hp'))return;e.preventDefault();if(t.dataset.hoDay!==undefined)hotelPop(+t.dataset.hoDay);else if(t.dataset.ofDay!==undefined)ofPop(+t.dataset.ofDay);else openDay(+t.dataset.emDay)});
+ sh.querySelector('.em-top button').addEventListener('click',()=>pop(false));
+ f.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.classList.contains('x'))pop(false);else if(t.dataset.rot!==undefined)f.classList.toggle('rot');else if(t.dataset.z){Z=Math.max(.6,Math.min(1.8,Z+0.2*+t.dataset.z));f.style.setProperty('--z',Z)}});
+ sh.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.close!==undefined){pop(false);return}
+  if(t.dataset.pk!==undefined){const pk=sh.querySelector('.em-pick');pk.hidden=!pk.hidden;t.setAttribute('aria-expanded',!pk.hidden);return}
+  if(t.dataset.city){render(t.dataset.city,st.di,1);return}
+  if(t.dataset.step){const di=Math.max(0,Math.min(E.days.length-1,st.di+ +t.dataset.step));render(cityOf(E.days[di]),di,1);return}
+  const v=t.dataset.full;if(!v)return;onFull(v)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length)pop(false)});
+ document.querySelectorAll('[data-em-open]').forEach(x=>x.addEventListener('click',e=>{e.preventDefault();open()}));
+ if(location.hash==='#emergency')open();
+ addEventListener('hashchange',()=>{if(location.hash==='#emergency'&&!stack.length)open()});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+window.__em={render,open,openDay,hotelPop,ofPop,get st(){return st}};
+})();
+
+</script>
+<script>
+(function(){
+// Dec 16 rework: four calm tabs (Everything, Bags, By day, Before you fly). The older views are in pack.js.bak-bags.
+const K={"read": "Dec 16, 2026", "days": [{"i": 0, "n": "Sat Dec 26", "c": "bj", "cn": "Beijing", "th": "Touch down in Beijing", "wx": [["Beijing", 3, -7, 38, 20]], "cond": ["freeze", "dry"], "act": ["fly"]}, {"i": 1, "n": "Sun Dec 27", "c": "bj", "cn": "Beijing", "th": "Lama Temple, hutongs, drums and a Jingshan sunset", "wx": [["Beijing", 3, -7, 38, 20]], "cond": ["freeze", "dry"], "act": []}, {"i": 2, "n": "Mon Dec 28", "c": "bj", "cn": "Beijing", "th": "The Great Wall", "wx": [["Beijing", 3, -7, 38, 20]], "cond": ["freeze", "dry"], "act": ["hike", "night"]}, {"i": 3, "n": "Tue Dec 29", "c": "bj", "cn": "Beijing", "th": "Forbidden City, Shichahai and the Temple of Heaven", "wx": [["Beijing", 3, -7, 38, 20]], "cond": ["freeze", "dry"], "act": ["night"]}, {"i": 4, "n": "Wed Dec 30", "c": "sh", "cn": "Shanghai", "th": "Fly to Shanghai", "wx": [["Shanghai", 11, 2, 51, 36]], "cond": ["damp", "rain"], "act": ["fly", "spa"]}, {"i": 5, "n": "Thu Dec 31", "c": "sh", "cn": "Shanghai", "th": "New Year's Eve", "wx": [["Shanghai", 11, 2, 51, 36]], "cond": ["damp", "rain"], "act": ["night", "spa"]}, {"i": 6, "n": "Fri Jan 1", "c": "sh", "cn": "Shanghai", "th": "Rest day", "wx": [["Shanghai", 8, 1, 46, 33]], "cond": ["damp", "rain"], "act": ["spa"]}, {"i": 7, "n": "Sat Jan 2", "c": "sh", "cn": "Shanghai", "th": "Old Shanghai or futuristic China", "wx": [["Shanghai", 8, 1, 46, 33]], "cond": ["damp", "rain"], "act": ["night"]}, {"i": 8, "n": "Sun Jan 3", "c": "hb", "cn": "Harbin", "th": "Fly north to the ice", "wx": [["Harbin", -13, -25, 9, -12]], "cond": ["deep", "dry"], "act": ["fly", "ice"]}, {"i": 9, "n": "Mon Jan 4", "c": "hb", "cn": "Harbin", "th": "Ice and Snow World", "wx": [["Harbin", -13, -25, 9, -12]], "cond": ["deep", "dry"], "act": ["ice"]}, {"i": 10, "n": "Tue Jan 5", "c": "cd", "cn": "Chengdu", "th": "Fly to Chengdu, late dinner", "wx": [["Chengdu", 10, 2, 49, 36]], "cond": ["damp", "rain"], "act": ["fly", "night"]}, {"i": 11, "n": "Wed Jan 6", "c": "cd", "cn": "Chengdu", "th": "Pandas, a temple and teahouse time", "wx": [["Chengdu", 10, 2, 49, 36]], "cond": ["damp", "rain"], "act": ["hotpot"]}, {"i": 12, "n": "Thu Jan 7", "c": "cq", "cn": "Chongqing", "th": "Taikoo Li, then the train to Chongqing", "wx": [["Chongqing", 10, 6, 49, 42]], "cond": ["damp", "rain"], "act": ["train", "night"]}, {"i": 13, "n": "Fri Jan 8", "c": "cq", "cn": "Chongqing", "th": "Slow day, big river night", "wx": [["Chongqing", 10, 6, 49, 42]], "cond": ["damp", "rain"], "act": ["night", "hotpot"]}, {"i": 14, "n": "Sat Jan 9", "c": "cq", "cn": "Chongqing", "th": "Cyberpunk Chongqing", "wx": [["Chongqing", 10, 6, 49, 42]], "cond": ["damp", "rain"], "act": ["hotpot"]}, {"i": 15, "n": "Sun Jan 10", "c": "cq", "cn": "Chongqing + Zhangjiajie", "th": "Zhangjiajie side trip", "wx": [["Chongqing", 10, 6, 49, 42], ["Zhangjiajie", 10, 3, 49, 37]], "cond": ["damp", "rain"], "act": ["train", "hike"]}, {"i": 16, "n": "Mon Jan 11", "c": "cq", "cn": "Chongqing + Zhangjiajie", "th": "Avatar peaks, then goodbyes", "wx": [["Chongqing", 10, 6, 49, 42], ["Zhangjiajie", 10, 3, 49, 37]], "cond": ["damp", "rain"], "act": ["train", "hike"]}, {"i": 17, "n": "Tue Jan 12", "c": "hk", "cn": "Hong Kong", "th": "On to Hong Kong", "wx": [["Hong Kong", 19, 14, 65, 56]], "cond": ["mild"], "act": ["fly"]}, {"i": 18, "n": "Wed Jan 13", "c": "jp", "cn": "Niseko", "th": "Fly to Hokkaido", "wx": [["Niseko", -4, -8, 25, 17]], "cond": [], "act": []}, {"i": 19, "n": "Thu Jan 14", "c": "jp", "cn": "Niseko", "th": "Ski day and après", "wx": [["Niseko", -4, -8, 25, 17]], "cond": [], "act": []}, {"i": 20, "n": "Fri Jan 15", "c": "jp", "cn": "Niseko", "th": "Last runs, then Tokyo", "wx": [["Niseko", -4, -8, 25, 17]], "cond": [], "act": []}], "cond": {"deep": ["Deep cold", "Harbin, far below freezing"], "freeze": ["Freezing and dry", "Beijing, below freezing at night"], "damp": ["Cold and damp", "Shanghai, Chengdu, Chongqing, Zhangjiajie"], "rain": ["Rain or mist", "Drizzle and mist are common in the damp cities"], "mild": ["Mild", "Hong Kong"], "dry": ["Dry heated air", "Beijing and Harbin hotels and air"]}, "act": {"fly": ["Flights", "Dec 26 arrival, then Shanghai, Harbin, Chengdu, Hong Kong"], "train": ["Trains", "Chongqing and Zhangjiajie"], "ice": ["Ice festival at night", "Harbin outdoors after dark"], "hike": ["Hiking and stairs", "Great Wall, Zhangjiajie peaks"], "night": ["Dinners and nights out", "Bars, nice dinners, New Year’s Eve"], "hotpot": ["Hot pot", "Chengdu and Chongqing"], "spa": ["Pool or spa", "Shanghai hotel days"]}, "groups": [["docs", "Documents and visa"], ["money", "Money and payments"], ["power", "Phone and power"], ["apps", "Apps to set up before you fly"], ["cold", "Harbin and Beijing cold"], ["hike", "Hiking and walking"], ["clothes", "Clothes for the other cities"], ["health", "Health kit"], ["toil", "Toiletries and hotel"], ["recharge", "Recharge kit"], ["leave", "Leave at home"]], "items": [{"id": "passport", "g": "docs", "n": "Passport", "w": "Needed to enter, check in at every hotel, board trains and verify Alipay and WeChat.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "side", "s": "docs", "need": 1, "rec": 1}, {"id": "visa", "g": "docs", "n": "Chinese visa in your passport", "w": "U.S. passports aren’t on China’s 30-day visa-free list, and the 240-hour transit rule allows at most 10 days. Your mainland stay, Dec 26 – Jan 12, is longer.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "side", "s": "docs", "need": 1, "rule": 1, "rec": 1}, {"id": "arrival", "g": "docs", "n": "Arrival card, filed online before you land", "w": "China’s immigration agency lets you file it ahead in its app or the WeChat and Alipay mini-programs, or on arrival.", "d": [0], "t": [], "b": "phone", "s": "", "need": 0, "rule": 1, "rec": 1}, {"id": "bookings", "g": "docs", "n": "Hotel, flight and train bookings saved offline", "w": "Hotels and trains ask to see them; the offline file of this site has the hotel addresses in Chinese.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "phone", "s": "", "need": 0, "rec": 1}, {"id": "passcopy", "g": "docs", "n": "Photo and paper copy of your passport, kept apart", "w": "Makes a lost passport much easier to replace at the U.S. embassy.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "checked", "s": "", "need": 0, "rec": 1}, {"id": "vegcard", "g": "docs", "n": "Vegetarian note in Chinese, saved on your phone", "w": "“我吃素，不吃肉、鱼和海鲜，也不要用肉汤。” It says you don’t eat meat, fish or seafood, and no meat broth, which hides in many soups and sauces.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "t": [], "b": "phone", "s": "", "need": 1, "rec": 1}, {"id": "insure", "g": "docs", "n": "Travel insurance details", "w": "Hospitals may ask for payment up front; keep the policy number and claim phone line.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "phone", "s": "", "need": 0, "rec": 1}, {"id": "alipay", "g": "money", "n": "Alipay, set up with your card", "w": "Most places in mainland China take only phone payments.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "t": [], "b": "phone", "s": "pay", "need": 1, "pay": 1, "rec": 1}, {"id": "wechat", "g": "money", "n": "WeChat Pay, set up with your card", "w": "Backup when Alipay or a card is refused; some sellers only show a WeChat code.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "t": [], "b": "phone", "s": "", "need": 0, "pay": 1, "rec": 1}, {"id": "card1", "g": "money", "n": "Main card with no foreign transaction fee", "w": "Linked to both apps; also works for hotels and in Hong Kong.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "side", "s": "pay", "need": 1, "rec": 1}, {"id": "card2", "g": "money", "n": "Second card on a different network", "w": "If one card is declined, the other often works.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "side", "s": "", "need": 0, "rec": 1}, {"id": "cash", "g": "money", "n": "Some yuan in small notes", "w": "For taxis, small stalls and the rare place that won’t take foreign cards.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "t": [], "b": "side", "s": "", "need": 0, "rec": 1, "q": "About ¥500"}, {"id": "hkd", "g": "money", "n": "A card or some Hong Kong dollars for Hong Kong", "w": "Hong Kong has its own currency.", "d": [17], "t": [], "b": "side", "s": "", "need": 0, "rec": 1}, {"id": "pouch", "g": "money", "n": "Small zip pouch for cash and receipts", "w": "Keeps receipts for the expense splitter together.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "side", "s": "", "need": 0, "rec": 1}, {"id": "phone", "g": "power", "n": "Phone with data for China (eSIM or roaming)", "w": "Payments, maps, DiDi and translation all need data.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "side", "s": "phone", "need": 1, "rec": 1}, {"id": "pbank", "g": "power", "n": "Power bank with the 3C mark", "w": "Chinese domestic flights refuse power banks without the 3C mark. Always in your side pack or backpack, never checked.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": ["fly"], "b": "side", "s": "power", "need": 1, "rule": 1, "tb": 1, "rec": 1}, {"id": "charger", "g": "power", "n": "Wall charger and cables", "w": "Mainland sockets mostly take U.S. two-pin plugs.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "back", "s": "", "need": 0, "tb": 1, "rec": 1}, {"id": "ukplug", "g": "power", "n": "UK-style three-pin adapter for Hong Kong", "w": "Hong Kong uses the UK-style plug. I didn’t check this on an official page.", "d": [17], "t": [], "b": "checked", "s": "", "need": 0, "rec": 1}, {"id": "lanyard", "g": "power", "n": "Phone lanyard or neck strap", "w": "You’ll scan codes all day; harder to drop or lose in crowds.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "wear", "s": "", "need": 0, "tb": 1, "rec": 1}, {"id": "ncphones", "g": "power", "n": "Noise-cancelling headphones", "w": "Flights and trains, and the recharge kit.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": ["fly", "train"], "b": "back", "s": "", "need": 0, "rec": 1}, {"id": "a_amap", "g": "apps", "n": "Amap (高德) or Apple Maps", "w": "Most accurate maps in China; this site’s Amap links open it.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "t": [], "b": "phone", "s": "", "need": 0, "dl": 1, "rec": 1}, {"id": "a_didi", "g": "apps", "n": "DiDi for taxis, inside Alipay", "w": "Add your hotel addresses before you need a ride.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "t": [], "b": "phone", "s": "", "need": 0, "dl": 1, "pay": 1, "rec": 1}, {"id": "a_trans", "g": "apps", "n": "Translation app with Chinese saved offline", "w": "Menus, signs and talking with drivers; works with no signal once saved.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "phone", "s": "", "need": 0, "dl": 1, "rec": 1}, {"id": "a_rail", "g": "apps", "n": "Trip.com or 12306 for train tickets", "w": "Ticket changes and platform info on train days.", "d": [12, 15, 16], "t": ["train"], "b": "phone", "s": "", "need": 0, "dl": 1, "rec": 1}, {"id": "a_site", "g": "apps", "n": "This site’s offline file saved to your phone", "w": "Hotels in Chinese, the plan and the emergency card with no signal.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "phone", "s": "", "need": 0, "dl": 1, "rec": 1}, {"id": "a_media", "g": "apps", "n": "Playlists, podcasts and shows downloaded", "w": "Some apps may not load in China without the roaming eSIM.", "d": [0, 4, 8, 10, 12, 15, 16, 17], "t": ["fly", "train"], "b": "phone", "s": "", "need": 0, "dl": 1, "rec": 1}, {"id": "coat", "g": "cold", "n": "Down coat or long parka", "w": "Beijing nights and Harbin need real insulation. On the Taobao order to the Beijing hotel.", "d": [0, 1, 2, 3, 8, 9], "t": ["deep", "freeze"], "b": "wear", "s": "outer-cold", "need": 1, "tb": 1, "wear": "outer", "rec": 1, "nt": "You run warm: in Beijing by day, the damp-city jacket over a mid layer may be enough. Keep the coat for Harbin and Beijing nights."}, {"id": "thermal", "g": "cold", "n": "Thermal base layers, top and bottom", "w": "Under everything on the coldest days, including the Great Wall and Zhangjiajie peaks.", "d": [0, 1, 2, 3, 8, 9, 15, 16], "t": ["deep", "freeze", "hike"], "b": "checked", "s": "base", "need": 1, "tb": 1, "wear": "base", "rec": 1, "q": "2 sets", "nt": "You run warm: midweight, not heavyweight. Two sets, washed in Shanghai."}, {"id": "mid", "g": "cold", "n": "Fleece or wool mid layer", "w": "The layer you take off indoors, where it’s heated and warm.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "t": ["deep", "freeze", "damp"], "b": "checked", "s": "mid", "need": 1, "wear": "mid", "rec": 1, "q": "2", "nt": "One fleece, one light merino. Take it off indoors."}, {"id": "boots", "g": "cold", "n": "Insulated waterproof boots", "w": "Harbin streets are packed snow and ice; warm feet decide how long you last outside.", "d": [8, 9], "t": ["deep", "ice"], "b": "wear", "s": "feet-cold", "need": 1, "wear": "feet", "rec": 1}, {"id": "cleats", "g": "cold", "n": "Ice cleats", "w": "Slip-on grips for icy streets and the ice festival. On the Taobao order.", "d": [8, 9], "t": ["deep", "ice"], "b": "checked", "s": "grip", "need": 1, "tb": 1, "wear": "extra", "rec": 1}, {"id": "socks", "g": "cold", "n": "Wool socks", "w": "Warm when damp; hand-wash and dry overnight.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "t": [], "b": "checked", "s": "", "need": 0, "wear": "feet2", "rec": 1, "q": "7 pairs", "nt": "Wash in Shanghai and Chongqing."}, {"id": "hat", "g": "cold", "n": "Warm hat that covers your ears", "w": "Ears freeze first in Harbin wind.", "d": [0, 1, 2, 3, 8, 9, 15, 16], "t": ["deep", "freeze", "hike"], "b": "checked", "s": "head", "need": 1, "tb": 1, "wear": "head", "rec": 1}, {"id": "gloves", "g": "cold", "n": "Insulated gloves plus thin touchscreen liners", "w": "Liners let you pay and take photos without bare hands.", "d": [0, 1, 2, 3, 8, 9], "t": ["deep", "freeze"], "b": "checked", "s": "hands", "need": 1, "tb": 1, "wear": "hands", "rec": 1, "q": "1 pair + liners"}, {"id": "gaiter", "g": "cold", "n": "Neck gaiter or face cover", "w": "Protects your face and warms the air you breathe at the ice festival.", "d": [8, 9], "t": ["deep", "ice"], "b": "checked", "s": "face", "need": 1, "tb": 1, "wear": "head2", "rec": 1}, {"id": "warmers", "g": "cold", "n": "Hand and foot warmers", "w": "Slip into gloves and boots for long nights outside.", "d": [8, 9], "t": ["deep", "ice"], "b": "checked", "s": "", "need": 0, "tb": 1, "wear": "extra", "rec": 1, "q": "10 pairs"}, {"id": "usbwarm", "g": "cold", "n": "Rechargeable hand warmer or heated insoles", "w": "Counts as a power bank on flights, so it needs the 3C mark and stays in your backpack.", "d": [8, 9], "t": ["deep"], "b": "back", "s": "", "need": 0, "tb": 1, "rule": 1, "rec": 0, "sk": "You run warm, and it counts as a power bank on flights"}, {"id": "snowpants", "g": "cold", "n": "Insulated over-trousers", "w": "Optional for the ice festival nights; you can also buy them in Harbin.", "d": [8, 9], "t": ["ice"], "b": "checked", "s": "", "need": 0, "wear": "legs2", "opt": 1, "rec": 0, "sk": "Optional: buy in Harbin if the ice nights feel too cold"}, {"id": "thermos", "g": "cold", "n": "Thermos", "w": "Hot water is free almost everywhere in China; warm drinks keep you going in Harbin.", "d": [0, 1, 2, 3, 8, 9, 15, 16], "t": ["deep", "freeze", "hike"], "b": "checked", "s": "", "need": 0, "tb": 1, "rec": 1}, {"id": "shoes", "g": "hike", "n": "Comfortable walking shoes with grip, broken in", "w": "You’ll walk 15,000+ steps most days, and stairs are wet in the damp cities.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "checked", "s": "feet", "need": 1, "wear": "feet", "rec": 1}, {"id": "daypack", "g": "hike", "n": "Foldable daypack", "w": "Layers come off indoors and need somewhere to go.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "checked", "s": "pack", "need": 1, "tb": 1, "rec": 0, "sk": "Your backpack does this job"}, {"id": "bottle", "g": "hike", "n": "Water bottle", "w": "Refill with boiled water at hotels and trains.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "back", "s": "", "need": 0, "rec": 1}, {"id": "rainshell", "g": "hike", "n": "Light waterproof shell", "w": "Drizzle and mist in Chongqing, Chengdu and Zhangjiajie; goes over a mid layer.", "d": [2, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16], "t": ["rain", "hike"], "b": "checked", "s": "rain", "need": 1, "wear": "outer2", "rec": 1}, {"id": "umbrella", "g": "hike", "n": "Small umbrella", "w": "For city drizzle when a shell is too much.", "d": [4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16], "t": ["rain"], "b": "checked", "s": "", "need": 0, "tb": 1, "rec": 1}, {"id": "snacks", "g": "hike", "n": "Snacks for trails and trains", "w": "Long train rides and mountain days with few food stops.", "d": [2, 12, 15, 16], "t": ["hike", "train"], "b": "back", "s": "", "need": 0, "tb": 1, "rec": 1, "q": "A few days’ worth"}, {"id": "blister", "g": "hike", "n": "Blister plasters", "w": "Long walking days, new boots.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": ["hike"], "b": "checked", "s": "", "need": 0, "rec": 1, "q": "1 pack"}, {"id": "jacket", "g": "clothes", "n": "Warm insulated jacket for the damp cities", "w": "Lighter than the down coat; damp cold feels colder than the number.", "d": [4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16], "t": ["damp"], "b": "checked", "s": "outer-damp", "need": 1, "wear": "outer", "rec": 1}, {"id": "tops", "g": "clothes", "n": "Long-sleeve tops", "w": "Re-wear and wash; layers do the warm work.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "checked", "s": "top", "need": 1, "wear": "top", "rec": 1, "q": "5", "nt": "Worn about three days each with washes in Shanghai and Chongqing."}, {"id": "pants", "g": "clothes", "n": "Trousers", "w": "One warmer pair for Harbin and Beijing.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "checked", "s": "legs", "need": 1, "wear": "legs", "rec": 1, "q": "3, one warm pair"}, {"id": "under", "g": "clothes", "n": "Underwear", "w": "Plan to wash once or twice.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "checked", "s": "", "need": 0, "rec": 1, "q": "7", "nt": "Wash in Shanghai and Chongqing.", "co": 1}, {"id": "smart", "g": "clothes", "n": "One smarter outfit", "w": "Nice dinners, bars and New Year’s Eve in Shanghai.", "d": [2, 3, 5, 7, 10, 12, 13], "t": ["night"], "b": "checked", "s": "smart", "need": 1, "wear": "smart", "rec": 1, "q": "1 outfit", "co": 1}, {"id": "hotpotclothes", "g": "clothes", "n": "A top you don’t mind smelling of hot pot", "w": "The smell sticks; keep it out of the suitcase until washed.", "d": [11, 13, 14], "t": ["hotpot"], "b": "checked", "s": "", "need": 0, "rec": 1, "q": "1 (re-use an old top)"}, {"id": "swim", "g": "clothes", "n": "Swimsuit", "w": "Hotel pool or spa on the Shanghai days.", "d": [4, 5, 6], "t": ["spa"], "b": "checked", "s": "swim", "need": 1, "rec": 1}, {"id": "hkset", "g": "clothes", "n": "T-shirt and light jacket for Hong Kong", "w": "About 19°C by day in January.", "d": [17], "t": [], "b": "checked", "s": "light", "need": 1, "wear": "outer", "rec": 1, "nt": "Hong Kong is mild: a T-shirt and the damp-city jacket cover it."}, {"id": "sleep", "g": "clothes", "n": "Sleepwear", "w": "Hotels are heated, often warmly.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "checked", "s": "", "need": 0, "rec": 1, "q": "1 set", "co": 1}, {"id": "rx", "g": "health", "n": "Your prescriptions", "w": "In original packaging, with a copy of each prescription; pharmacies in China won’t carry your brands.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "back", "s": "", "need": 0, "rec": 1}, {"id": "meds", "g": "health", "n": "Pain relief, cold and stomach medicine", "w": "Spicy food, cold weather and long days. Optional to buy in China.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": ["hotpot"], "b": "checked", "s": "", "need": 0, "tb": 1, "rec": 1}, {"id": "masks", "g": "health", "n": "Reusable N95 masks", "w": "Flights, crowded trains and days with bad air.", "d": [0, 1, 2, 3, 4, 8, 10, 12, 15, 16, 17], "t": ["fly", "train", "freeze"], "b": "back", "s": "", "need": 0, "tb": 1, "rec": 1, "q": "4"}, {"id": "sanit", "g": "health", "n": "Hand sanitizer and wet wipes", "w": "Before eating street food.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "side", "s": "", "need": 0, "tb": 1, "rec": 1}, {"id": "tissues", "g": "health", "n": "Pocket tissues", "w": "Many public restrooms have no paper.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "side", "s": "", "need": 0, "tb": 1, "rec": 1, "q": "3 packs"}, {"id": "lipbalm", "g": "health", "n": "Lip balm and hand cream", "w": "Dry heated air and freezing wind crack lips and hands.", "d": [0, 1, 2, 3, 8, 9], "t": ["dry", "deep", "freeze"], "b": "side", "s": "", "need": 0, "tb": 1, "rec": 1}, {"id": "earplugs", "g": "health", "n": "Earplugs and eye mask", "w": "Planes, trains and hotel rooms near busy streets.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": ["fly", "train"], "b": "back", "s": "", "need": 0, "tb": 1, "rec": 1}, {"id": "humid", "g": "health", "n": "Portable humidifier", "w": "Beijing and Harbin hotel rooms are very dry.", "d": [0, 1, 2, 3, 8, 9], "t": ["dry"], "b": "checked", "s": "", "need": 0, "tb": 1, "rec": 0, "sk": "Nice to have in Beijing and Harbin, not needed"}, {"id": "toiletries", "g": "toil", "n": "Travel toiletries and sunscreen", "w": "Snow glare in Harbin and mountain sun in Zhangjiajie burn.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "checked", "s": "", "need": 0, "tb": 1, "rec": 1}, {"id": "laundry", "g": "toil", "n": "Laundry sheets or travel detergent", "w": "Wash base layers and socks in the sink.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "checked", "s": "", "need": 0, "tb": 1, "rec": 1, "q": "1 pack"}, {"id": "steamer", "g": "toil", "n": "Compact steamer or travel iron", "w": "For the smarter outfit.", "d": [2, 3, 5, 7, 10, 12, 13], "t": ["night"], "b": "checked", "s": "", "need": 0, "tb": 1, "rec": 0, "sk": "Hotels usually lend an iron"}, {"id": "cubes", "g": "toil", "n": "Compression packing cubes", "w": "Down coats and fleeces take space once you’re past Harbin.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "checked", "s": "", "need": 0, "tb": 1, "rec": 1, "q": "3 to 4"}, {"id": "duffel", "g": "toil", "n": "Packable duffel bag", "w": "Room for shopping and the winter gear on the way home.", "d": [17], "t": [], "b": "checked", "s": "", "need": 0, "tb": 1, "rec": 1}, {"id": "coffee", "g": "toil", "n": "Instant coffee or drip bags", "w": "Hotel kettles everywhere; good coffee before a 7 a.m. start.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "checked", "s": "", "need": 0, "tb": 1, "rec": 1, "q": "About 15"}, {"id": "r_med", "g": "recharge", "n": "Meditation app with sessions saved offline", "w": "Download before you go.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": ["fly", "train"], "b": "phone", "s": "", "need": 0, "dl": 1, "rec": 1}, {"id": "r_kindle", "g": "recharge", "n": "Kindle with books loaded", "w": "River Town and Country Driving by Peter Hessler, plus one escape read. Download before you go.", "d": [0, 4, 8, 10, 12, 15, 16, 17], "t": ["fly", "train"], "b": "back", "s": "", "need": 0, "dl": 1, "rec": 1}, {"id": "r_journal", "g": "recharge", "n": "Small journal", "w": "", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "back", "s": "", "need": 0, "rec": 1}, {"id": "r_stretch", "g": "recharge", "n": "A 10-minute stretching routine saved to your phone", "w": "For mornings after flights and long walking days.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": ["fly", "hike"], "b": "phone", "s": "", "need": 0, "dl": 1, "rec": 1}, {"id": "r_tea", "g": "recharge", "n": "Travel tea set", "w": "Or buy one in China.", "d": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "t": [], "b": "checked", "s": "", "need": 0, "rec": 0, "sk": "Easy to buy in China if you want one"}, {"id": "x_pbank", "g": "leave", "n": "Power banks without a 3C mark", "w": "Taken away at security on domestic flights.", "d": [], "t": [], "b": "leave", "s": "", "need": 0, "rule": 1, "rec": 0}, {"id": "x_coat2", "g": "leave", "n": "A second heavy coat", "w": "The down coat on the Taobao order covers Beijing and Harbin.", "d": [], "t": [], "b": "leave", "s": "", "need": 0, "rec": 0}, {"id": "x_dryer", "g": "leave", "n": "Hair dryer", "w": "Your hotels are large chain hotels that usually have them. I didn’t check each one.", "d": [], "t": [], "b": "leave", "s": "", "need": 0, "rec": 0}, {"id": "x_full", "g": "leave", "n": "Full-size toiletries", "w": "Travel sizes are on the Taobao order and in every convenience store.", "d": [], "t": [], "b": "leave", "s": "", "need": 0, "rec": 0}, {"id": "x_books", "g": "leave", "n": "Paper books", "w": "The Kindle is lighter.", "d": [], "t": [], "b": "leave", "s": "", "need": 0, "rec": 0}], "laundry": "Wash in Shanghai (Dec 30 – Jan 2) and Chongqing (Jan 7 – 11), the two longer stays.", "air": [["passport", "Passport (and visa page) in your hand or front pocket"], ["phone", "Phone charged, with data on"], ["pbank", "Power bank in your side pack or backpack, 3C mark showing, not in the checked bag"], ["usbwarm", "Rechargeable warmers in your backpack too"], ["pay", "Cards and a little cash"], ["booking", "Booking or ticket number ready"], ["rx", "Medicines in your backpack"], ["liquids", "Liquids in small bottles in one clear bag"], ["coat", "Wear the bulkiest coat and boots instead of packing them"], ["room", "Room check: safe, chargers at the wall, under the bed, bathroom hook"], ["card", "Room key cards handed back"], ["next", "Next hotel’s Chinese address open on this site (Show driver)"]], "bags": [["wear", "What you wear"], ["side", "Side pack"], ["back", "Backpack"], ["carry", "Carry-on"], ["checked", "Checked bag"]], "rules": [["Power banks on domestic flights", "China’s civil aviation regulator bans power banks without a 3C mark, with an unclear mark, or from recalled batches on domestic flights, effective June 28, 2025. Airports may check them, so arrive early. The usual airline rule is carry-on only, up to 100 Wh without airline approval; I didn’t find that limit on the Chinese page.", "https://english.beijing.gov.cn/latest/news/202506/t20250628_4131163.html"], ["Visa", "The U.S. isn’t on China’s list of countries with 30-day visa-free entry (National Immigration Administration list, dated Feb 17, 2026). The 240-hour visa-free transit rule does include the U.S. but caps the stay at 10 days with an onward ticket, and your mainland stay is longer. So each of you needs a Chinese visa unless you already have one. I don’t know whether you do.", "https://en.nia.gov.cn/n147418/n147463/c183390/content.html"], ["240-hour transit details", "From the Shanghai government page, updated Aug 20, 2026: U.S. citizens are eligible, the stay is up to 240 hours, and you need a confirmed onward ticket. I couldn’t read which ports and provinces it covers because that part of the page is an image.", "https://english.shanghai.gov.cn/en-Individuals-ImmigrationandVisas-Visa-freepolicies/20260709/d70a1231ba4641ff9a024e53751ad480.html"], ["Arrival card", "Since Nov 20, 2025 you can file the arrival card before landing in the immigration agency’s app or the WeChat and Alipay mini-programs, or on arrival (Beijing government, Nov 5, 2025).", "https://english.beijing.gov.cn/latest/news/202511/t20251105_4259688.html"], ["Hong Kong", "I didn’t check Hong Kong’s entry rules or plug type on an official page for this trip.", null]]};
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#pk-app');if(!app||!K)return;
+const BN=Object.fromEntries(K.bags.concat([['phone','On your phone'],['leave','Leave at home']]));
+const SEAL={bj:'京',sh:'沪',hb:'哈',cd:'蓉',cq:'渝',zj:'张',hk:'港'};
+let LS=null;try{localStorage.setItem('__p','1');localStorage.removeItem('__p');LS=localStorage}catch(e){}
+const KEY='pack-v2';let S=null;try{S=JSON.parse(LS&&LS.getItem(KEY)||'null')}catch(e){}
+const fresh=()=>({pick:Object.fromEntries(K.items.filter(i=>i.rec).map(i=>[i.id,1])),pack:{},air:{},co:false});
+if(!S||!S.pick)S=fresh();
+const save=()=>{try{LS&&LS.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const bagOf=it=>S.co&&it.co?'carry':it.b;
+function chinaDay(){const q=(location.search.match(/[?&]now=([\d\-T:]+)/)||[])[1];const n=q?new Date(q+':00Z'):new Date(Date.now()+8*3600e3);const y=n.getUTCFullYear(),m=n.getUTCMonth()+1,d=n.getUTCDate();if(y===2026&&m===12&&d>=26)return d-26;if(y===2027&&m===1&&d<=15)return d+5;return -1}
+let V={tab:'all',dsel:Math.max(chinaDay(),0)};
+const mine=()=>K.items.filter(i=>S.pick[i.id]&&i.b!=='leave');
+function row(it,o={}){const on=!!S.pack[it.id];
+ return `<li class="pk-it${on?' done':''}"><label class="pk-ck"><input type="checkbox" data-pk="${it.id}" ${on?'checked':''} aria-label="Packed: ${esc(it.n)}"></label><div class="pk-tx"><b>${esc(it.n)}${it.q?` <span class="pk-q">${esc(it.q)}</span>`:''}</b>${o.why&&it.w?`<small>${esc(it.w)}</small>`:''}${o.why&&it.nt?`<small class="pk-nt">${esc(it.nt)}</small>`:''}${o.bag?`<span class="pk-meta">${esc(BN[bagOf(it)])}</span>`:''}</div>${o.rm?`<button type="button" class="pk-rm" data-pick="${it.id}" aria-label="Take ${esc(it.n)} off your list">✕</button>`:''}</li>`}
+function bar(xs){const d=xs.filter(i=>S.pack[i.id]).length,t=xs.length;return `<div class="pk-bar" role="img" aria-label="${d} of ${t} packed"><i style="width:${t?Math.round(100*d/t):0}%"></i></div><p class="pk-cnt"><b>${d}</b> of ${t} packed</p>`}
+function vAll(){const P=mine();const off=K.items.filter(i=>!S.pick[i.id]&&i.b!=='leave');
+ return `<div class="py-card pk-sum">${bar(P)}<p class="py-mu">${esc(K.laundry)} Tick things as they go in. Ticks stay on this phone.</p></div>`+
+ K.groups.map(([g,gn])=>{const gi=P.filter(i=>i.g===g);return gi.length?`<h3 class="pk-gh">${esc(gn)}</h3><ul class="pk-ul">${gi.map(it=>row(it,{why:1,bag:1,rm:1})).join('')}</ul>`:''}).join('')+
+ `<details class="pk-more"><summary>Not on your list (${off.length})</summary><ul>${off.map(i=>`<li><span><b>${esc(i.n)}</b>${i.sk?`<small>${esc(i.sk)}</small>`:''}</span><button type="button" class="py-lnk" data-pick="${i.id}">Add</button></li>`).join('')}</ul></details>
+ <details class="pk-more"><summary>Leave at home (${K.items.filter(i=>i.b==='leave').length})</summary><ul>${K.items.filter(i=>i.b==='leave').map(i=>`<li><span><b>${esc(i.n)}</b><small>${esc(i.w)}</small></span></li>`).join('')}</ul></details>
+ <p class="pk-reset"><button type="button" class="py-lnk" id="pk-reset">Start over with the suggested list</button></p>`}
+const HINT={wear:'On travel days, wear the bulkiest things: the down coat and boots until Harbin, then the jacket and walking shoes.',side:'Passport, money and phone. On you all day.',back:'Your bag on flights and trains, and for layers on walking days. Power banks stay here or in the side pack, never checked.',carry:'Most people won’t bring one. If you do, it takes a change of clothes and the nicer outfit.',checked:'Everything else.'};
+function vBags(){const P=mine();
+ return K.bags.map(([b,bn])=>{const xs=P.filter(i=>bagOf(i)===b);
+  if(b==='carry')return `<div class="py-card pk-bag pk-co"><div class="pk-bh"><h3>${bn}</h3><label class="pk-sw"><input type="checkbox" id="pk-co" ${S.co?'checked':''}> I’m bringing one</label></div><p class="py-mu">${HINT[b]}</p>${S.co&&xs.length?`<ul class="pk-ul">${xs.map(it=>row(it)).join('')}</ul>`:''}</div>`;
+  const d=xs.filter(i=>S.pack[i.id]).length;
+  return `<div class="py-card pk-bag"><div class="pk-bh"><h3>${bn}</h3><span class="pk-n">${d} of ${xs.length}</span></div><p class="py-mu">${HINT[b]}</p><ul class="pk-ul">${xs.map(it=>row(it)).join('')}</ul></div>`}).join('')+
+ (()=>{const xs=P.filter(i=>i.b==='phone');return `<details class="pk-more pk-ph"><summary>Set up on your phone (${xs.length})</summary><p class="py-mu">Do these at home; some may not download in China.</p><ul class="pk-ul">${xs.map(it=>row(it)).join('')}</ul></details>`})()}
+const SLOTS=[['head','Head'],['head2','Face'],['outer','Outer'],['outer2','Rain'],['mid','Mid layer'],['base','Base layer'],['top','Top'],['smart','Evening'],['legs','Legs'],['legs2','Over-trousers'],['feet','Feet'],['feet2','Socks'],['hands','Hands'],['extra','Extras']];
+function vDay(){const i=V.dsel,d=K.days[i];const P=mine();const wear=P.filter(it=>it.wear&&it.d.includes(i));
+ const extra=P.filter(it=>!it.wear&&it.d.includes(i)&&it.d.length<=6&&it.b!=='phone');
+ return `<div class="pk-days" role="group" aria-label="Pick a day">${K.days.map((x,k)=>`<button type="button" data-dsel="${k}" aria-pressed="${k===i}"><b>${x.n.split(' ')[2]}</b><small>${SEAL[x.c]}</small></button>`).join('')}</div>
+ <div class="py-card"><p class="pk-k">${esc(d.n)} · ${esc(d.cn)}</p><h3>${esc(d.th)}</h3><p class="pk-wx">${d.wx.map(w=>`${esc(w[0])}: about ${w[3]}° / ${w[4]}°F (${w[1]}° / ${w[2]}°C)`).join('<br>')}</p></div>
+ <div class="py-card"><h3>What to wear</h3>${SLOTS.map(([k,l])=>{const xs=wear.filter(it=>it.wear===k);return xs.length?`<div class="pk-of"><span>${l}</span><b>${xs.map(x=>esc(x.n)).join(' + ')}</b></div>`:''}).join('')||'<p class="py-mu">Nothing from your list.</p>'}</div>
+ ${extra.length?`<div class="py-card"><h3>Also bring today</h3><ul class="pk-plain">${extra.map(it=>`<li>${esc(it.n)}</li>`).join('')}</ul></div>`:''}`}
+function vFly(){const a=S.air||{};
+ return `<div class="py-card"><h3>Leaving for the airport or station</h3><ul class="py-ck">${K.air.map(([k,l])=>`<li><label><input type="checkbox" data-air="${k}" ${a[k]?'checked':''}><span><b>${esc(l)}</b></span></label></li>`).join('')}</ul><p class="pk-reset"><button type="button" class="py-lnk" id="pk-ar">Clear for the next trip</button></p></div>
+ <h3 class="pk-gh">Rules worth knowing</h3><p class="py-mu">Read on ${esc(K.read)}. Trust the airline and border staff over this page.</p>${K.rules.map(([t,x,u])=>`<details class="pk-more"><summary>${esc(t)}</summary><p>${esc(x)}</p>${u?`<a class="py-lnk" href="${esc(u)}" target="_blank" rel="noopener">Source</a>`:''}</details>`).join('')}`}
+const TABS=[['all','Everything'],['bags','By bag'],['day','By day'],['fly','Before you fly']];
+function counts(){const ck=r=>[...r.querySelectorAll('input[data-pk]')];
+ app.querySelectorAll('.pk-bag').forEach(c=>{const n=c.querySelector('.pk-n');if(n){const x=ck(c);n.textContent=x.filter(i=>i.checked).length+' of '+x.length}});
+ const sm=app.querySelector('.pk-sum');if(sm){const x=ck(app).filter(i=>i.closest('.pk-ul')),d=x.filter(i=>i.checked).length;sm.querySelector('.pk-bar i').style.width=(x.length?Math.round(100*d/x.length):0)+'%';sm.querySelector('.pk-cnt').innerHTML='<b>'+d+'</b> of '+x.length+' packed';sm.querySelector('.pk-bar').setAttribute('aria-label',d+' of '+x.length+' packed')}}
+function render(){const v={all:vAll,bags:vBags,day:vDay,fly:vFly}[V.tab]();
+ app.innerHTML=`<nav class="pk-tabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${V.tab===k}">${l}</button>`).join('')}</nav><div class="pk-v">${v}</div>`}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab){V.tab=b.dataset.tab;render();return}
+ if(b.dataset.dsel){V.dsel=+b.dataset.dsel;render();return}
+ if(b.dataset.pick){S.pick[b.dataset.pick]?delete S.pick[b.dataset.pick]:S.pick[b.dataset.pick]=1;save();render();return}
+ if(b.id==='pk-reset'){if(confirm('Go back to the suggested list? Your ticks are cleared.')){S=fresh();save();render()}return}
+ if(b.id==='pk-ar'){S.air={};save();render()}});
+app.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.pk){t.checked?S.pack[t.dataset.pk]=1:delete S.pack[t.dataset.pk];save();t.closest('li').classList.toggle('done',t.checked);counts();return}
+ if(t.dataset.air){S.air=S.air||{};S.air[t.dataset.air]=t.checked;save();return}
+ if(t.id==='pk-co'){S.co=t.checked;save();render()}});
+function fromHash(){const m=location.hash.match(/^#(?:pk-)?wear-(\d+)$/);if(m){V.tab='day';V.dsel=Math.min(17,+m[1]);render();return true}return false}
+addEventListener('hashchange',fromHash);
+if(!fromHash())render();
+window.__pack={K,get S(){return S},V,render};
+})();
+
+</script>
+<nav class="tb" aria-label="Site sections"><a href="index.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</a><a href="itinerary.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg></span>Days</a><a href="places.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>Places</a><a href="phrases.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>Phrases</a><a href="pack.html" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 016 0v2"/></svg></span>Pack</a><a href="#help" class="sos" data-tb-sos aria-label="Emergency card"><span class="ic"><i lang="zh">急</i></span>SOS</a></nav><script>(()=>{const s=document.querySelector('.tb [data-tb-sos]');s&&s.addEventListener('click',e=>{e.preventDefault();if(window.__em&&window.__em.open)window.__em.open();else{const h=document.getElementById('help');h&&h.scrollIntoView()}});
+const spy=document.querySelectorAll('.tb [data-spy]');if(spy.length){const ids=[...spy].map(a=>a.dataset.spy);let raf;
+ const upd=()=>{let cur=ids[0];for(const id of ids){const el=document.getElementById(id);if(el&&!el.hidden&&el.getBoundingClientRect().top<innerHeight*0.4)cur=id}
+  spy.forEach(a=>a.dataset.spy===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+ addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});upd()}})()</script><!--/tb--><script id="gh-nopay-js">(function(){function z(r){(r||document).querySelectorAll('a[href^="pay.html"],a[href^="./pay.html"]').forEach(function(a){var p=a.previousElementSibling;if(p&&p.tagName==='SPAN'&&p.textContent.trim()==='\u00b7')p.remove();a.remove()})}z();new MutationObserver(function(){z()}).observe(document.documentElement,{childList:true,subtree:true})})();</script></body>
+</html>

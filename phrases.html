@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phrases · China trip</title>
+<meta name="claude:search" content="A day-by-day group trip itinerary website in an ink-and-seal style: black ink on white paper, red seal stamps for dates, and an ink-wash mountain header with the route shown as a row of city seals. During the trip it opens on today with what's on now and next and tonight's hotel in Chinese for the driver; place names link to their address and map.">
+<style>
+:root{color-scheme:light;--paper:#fbfbf9;--ink:#151515;--red:#c8231b;--mute:#6a6a66;--line:#e6e3dc;--wash:#f3f1ec;
+--serif:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--brush:"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi","Songti SC",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,h4,h5{font-family:var(--serif);line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.cjk{font-family:var(--brush);font-weight:400}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:clamp(28px,5vw,56px)}
+.hero svg.mt{position:absolute;inset:auto 0 0 0;width:100%;height:clamp(180px,30vw,320px);z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(32px,6vw,64px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hero h1 .cjk{color:var(--red);font-size:1.15em}
+.hero p.sub{margin:10px 0 0;font-size:17px;color:#3a3a37;max-width:60ch}
+.route{display:flex;align-items:flex-start;gap:0;margin-top:clamp(28px,5vw,56px);padding-bottom:clamp(36px,6vw,72px);overflow-x:auto;scrollbar-width:none}
+.stop{flex:1 0 104px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding:4px 4px 0}
+.stop::before{content:"";position:absolute;top:34px;left:-50%;width:100%;height:5px;border-radius:3px;background:linear-gradient(90deg,rgba(21,21,21,.85),rgba(21,21,21,.55) 40%,rgba(21,21,21,.9));z-index:0;clip-path:polygon(0 30%,30% 0,70% 20%,100% 0,100% 100%,60% 80%,25% 100%,0 70%)}
+.stop:first-child::before{display:none}
+.stop .s{position:relative;z-index:1;width:62px;height:62px;display:grid;place-items:center;background:var(--red);color:#fff;font-size:36px;border-radius:6px;box-shadow:0 0 0 4px var(--paper);transform:rotate(var(--r,0deg))}
+.stop b{margin-top:10px;font:700 16px var(--serif)}
+.stop small{color:#3a3a37;font-size:13px;white-space:nowrap;background:rgba(251,251,249,.8);padding:0 4px;border-radius:3px}
+.stop.side .s{background:var(--paper);color:var(--red);border:2px solid var(--red)}
+.stop:hover .s{filter:brightness(1.08)}
+
+/* main */
+.lay{display:grid;grid-template-columns:310px minmax(0,1fr);gap:36px;padding-block:28px 12px}
+.list{display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 32px);overflow:auto;position:sticky;top:16px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding-block:4px;scrollbar-width:thin}
+.list>*{flex:none}
+.list .city{padding:16px 10px 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.list .city b{font:700 15px var(--serif);color:var(--red)}
+.list .city small{font-size:12px;color:var(--mute);text-align:right}
+.list button{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:center;text-align:left;padding:8px 10px;min-height:60px;border-radius:4px;width:100%}
+.list button:hover{background:var(--wash)}
+.list button .s{width:40px;height:40px;display:grid;place-items:center;border:1.5px solid var(--red);color:var(--red);font:700 17px var(--serif);border-radius:3px;line-height:1}
+.list button .s small{display:none}
+.list button .tx{display:flex;flex-direction:column;gap:2px}
+.list button b{font-weight:600;font-size:15px;line-height:1.25}
+.list button .m{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.list button .tag{font-size:11px;font-weight:600;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:0 7px;line-height:17px}
+.list button[aria-current=true]{background:var(--ink);color:#fff}
+.list button[aria-current=true] .s{background:var(--red);color:#fff;border-color:var(--red)}
+.list button[aria-current=true] .m{color:#c9c9c4}
+.list button[aria-current=true] .tag{color:#ffb3ad;border-color:#ffb3ad}
+
+.deck{position:relative;display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;align-items:flex-start;padding-bottom:16px;scrollbar-width:none}
+.card{flex:none;width:calc(100% - 10px);scroll-snap-align:start;background:#fff;border:1px solid var(--ink);box-shadow:8px 8px 0 var(--line);margin-right:8px}
+.card .hd{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:24px 140px 22px 24px;border-bottom:1px solid var(--ink);overflow:hidden;min-height:150px}
+.card .hd svg{position:absolute;right:0;bottom:0;width:240px;height:100%;z-index:0}
+.card .hd>*{position:relative;z-index:1}
+.card .hd .ch{position:absolute;right:22px;top:14px;font-size:72px;line-height:1;color:var(--ink)}
+.seal{width:64px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--red);color:#fff;font:900 28px/1 var(--serif);border-radius:4px;transform:rotate(-3deg)}
+.seal small{font:600 12px var(--sans);margin-top:3px}
+.card .hd p{margin:0;font-size:14px;color:var(--mute)}
+.card .hd h3{font-size:clamp(26px,3vw,36px);margin-top:4px}
+.vb{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1.5px solid var(--ink)}
+.vb.big{background:var(--ink);color:#fff}
+.bd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+.bd>div{padding:20px 24px 24px}
+.bd>div+div{border-left:1px dashed var(--line);background:#fdfcf9}
+.bd h4{font:600 13px var(--sans);color:var(--mute);margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.bd h4 i{width:10px;height:10px;transform:rotate(45deg);background:var(--red);display:inline-block}
+.bd h4 i.f{background:transparent;border:1.5px dashed var(--red)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px;padding-bottom:14px;position:relative}
+.tl li::before{content:"";position:absolute;left:86px;top:10px;bottom:-4px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl em{font-style:normal;font-size:13px;color:var(--mute);padding-top:2px}
+.tl .b{padding-left:16px;position:relative}
+.tl .b::before{content:"";position:absolute;left:-3px;top:7px;width:10px;height:10px;transform:rotate(45deg);background:var(--red);z-index:1}
+.tl .b.t::before{background:#fff;border:2px solid var(--red)}
+.tl b{font-weight:600}
+.n{display:block;font-size:14px;color:var(--mute)}
+.fr+.fr{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.fr em{font-style:normal;font-size:13px;color:var(--mute);display:block}
+.fr b{font-weight:600}
+.fr .a{display:block;font-size:13px;font-weight:600;color:var(--red)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opts span{font-size:14px;padding:4px 10px;border-radius:4px;background:#fff;border:1px solid var(--line)}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px}
+.tracks div{border:1px solid var(--ink);padding:10px 12px;background:#fff}
+.tracks h5{font-size:15px;color:var(--red)}
+.tracks p{margin:4px 0 0;font-size:14px}
+.empty{color:var(--mute);font-size:15px}
+.ctl{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ctl div{display:flex;gap:10px;align-items:center}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);font-size:20px}
+.ctl button:hover{background:var(--ink);color:#fff}
+.ctl span{font-size:14px;color:var(--mute)}
+.ctl .cp{width:auto;border-radius:999px;padding:0 16px;font-size:14px;font-weight:600}
+footer{padding-block:28px 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:28px}
+@media(max-width:980px){.bd{grid-template-columns:minmax(0,1fr)}.bd>div+div{border-left:0;border-top:1px dashed var(--line)}}
+@media(max-width:860px){
+ .lay{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:8px}
+ .list{position:sticky;top:0;z-index:5;background:var(--paper);flex-direction:row;max-height:none;overflow-x:auto;border-top:0;border-bottom:3px solid var(--ink);padding:8px 0;gap:4px;scrollbar-width:none}
+ .list .city{display:none}
+ .list button{grid-template-columns:44px;padding:4px;min-height:0;flex:none}
+ .list button{grid-template-columns:44px;width:auto}.list button>span:not(.s){display:none}
+ .list button .s{height:52px;width:44px;flex-direction:column;display:flex;justify-content:center}
+ .list button .s small{display:block;font:400 15px var(--brush);margin-top:2px}
+ .card .hd{padding:18px 64px 18px 18px;min-height:0}.card .hd .ch{font-size:44px;right:12px}.card .hd svg{width:170px}
+ .seal{width:54px;height:54px;font-size:24px}
+ .bd>div{padding:16px 18px 20px}
+ .tl li{grid-template-columns:68px minmax(0,1fr)}.tl li::before{left:74px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.sec{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:18px 24px 18px 16px;border-top:1px solid var(--line)}
+.sec:first-child{border-top:0}
+.sl{display:flex;flex-direction:column;align-items:center;gap:4px;align-self:start;text-align:center}
+.sl .cjk{width:38px;height:38px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:50%;font-size:21px;line-height:1}
+.sl b{font:600 13px var(--sans);color:var(--mute)}
+.si{display:flex;flex-direction:column;gap:10px;padding-top:6px}
+.bl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bl li{position:relative;padding-left:20px}
+.bl li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;transform:rotate(45deg);background:var(--red)}
+.bl li.travel::before{background:#fff;border:2px solid var(--red);width:7px;height:7px}
+.bl li.opt::before{background:#fff;border:1.5px solid var(--mute)}
+.bl li.opt{color:#3a3a37}
+.bl b{font-weight:600}
+.bl li.opt b{font-weight:500}
+.lab{font-weight:600;color:var(--red);margin-right:4px}
+.badge{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:0 8px;line-height:18px;margin-left:8px;vertical-align:2px;color:var(--mute);border:1px solid #bdbab3;background:#fff}
+.bl li.tbd::before{background:#fff;border:1.5px dashed var(--red)}
+.badge.tbd{border-style:dashed}
+.badge.tr{color:var(--red);border-color:var(--red)}
+.bl .n{display:block;font-size:14px;color:var(--mute)}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.pick span{font-size:14px;padding:4px 12px;border:1px solid var(--ink);border-radius:999px;background:#fff}
+.pick i{font-style:normal;font-size:12px;color:var(--mute)}
+.fb{position:relative;padding:14px 16px 16px;border-radius:10px;background:#f4f1ea;overflow:hidden}
+.fb::after{content:"";position:absolute;right:-10px;bottom:-14px;width:180px;height:70px;background:radial-gradient(ellipse at 70% 100%,rgba(21,21,21,.07) 0 45%,transparent 46%),radial-gradient(ellipse at 25% 100%,rgba(21,21,21,.05) 0 38%,transparent 39%);pointer-events:none}
+.fb .c{position:relative;z-index:1}
+.fb .h small{display:block;font-size:12px;font-weight:600;color:var(--red)}
+.fb .h b{display:block;font:700 18px/1.25 var(--serif)}
+.fb .n{display:block;font-size:14px;color:var(--mute)}
+.og{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.og span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:6px 14px 6px 12px;border-radius:999px;background:#fff;border:1px solid #dcd8cf;box-shadow:0 1px 0 rgba(21,21,21,.04)}
+.og span::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--red);flex:none}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:8px}
+.tg div{border:1px solid var(--ink);border-top:4px solid var(--red);background:#fff;padding:10px 12px}
+.tg h5{font-size:15px}
+.tg p{margin:4px 0 0;font-size:14px}
+.si{gap:0;padding-top:2px}
+.row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;position:relative;padding:5px 0}
+.row::before{content:"";position:absolute;left:64px;top:0;bottom:0;border-left:1px solid var(--line)}
+.row>:last-child{padding-left:6px}
+.at{font:600 14px/22px var(--sans);font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);white-space:nowrap}
+.at.r{font-weight:500;color:var(--mute)}
+.at.r em{font-style:normal;margin-right:1px}
+.row.f{padding:8px 0}
+.oc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px}
+.oc div{background:#fff;border:1px solid #dcd8cf;border-radius:8px;padding:9px 12px 10px;position:relative}
+.oc div b{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.oc div b::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--red);flex:none}
+.oc div p{margin:3px 0 0 13px;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.ol{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-top:8px;letter-spacing:.02em}
+.ol+.oc{margin-top:4px}
+@media(max-width:860px){.sec{display:block;padding:14px 14px 12px}.sl{flex-direction:row;gap:8px;margin-bottom:6px}.sl .cjk{width:28px;height:28px;font-size:16px}.sl b{font-size:13px;color:var(--ink)}.row{grid-template-columns:44px minmax(0,1fr);gap:10px}.row::before{left:50px}.at{font-size:12.5px}.oc{grid-template-columns:1fr}}
+.tabs{display:flex;gap:10px;align-items:center;font:600 14px var(--sans);margin-bottom:14px;position:relative;z-index:2}
+.tabs a{color:var(--mute);text-decoration:none;padding:4px 12px;border-radius:999px;border:1px solid transparent}
+.tabs a[aria-current]{color:var(--paper);background:var(--ink)}
+.tabs a:not([aria-current]):hover{border-color:var(--ink);color:var(--ink)}
+.tabs span{color:#bdbab3}
+
+/* links from the plan to Places */
+a.pl{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer}
+a.pl:hover{color:var(--red)}
+.card .hd .from{font-weight:600;color:var(--ink)}
+/* tonight */
+.stay .si{padding-top:4px}
+.ho{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:4px 0}
+.ho+.ho{border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}
+.ho .w{flex:1 1 220px}
+.ho .w small{display:block;font-size:12px;font-weight:600;color:var(--red)}
+.ho .w b{font-weight:600}
+.ho .w .zh{display:block;font:700 16px/1.35 var(--serif)}
+.ho .w .nb{color:var(--mute)}
+.dbtn{height:40px;padding:0 16px;border-radius:999px;background:var(--red);color:#fff!important;font-weight:600;font-size:14px;white-space:nowrap}
+/* today */
+.today{margin:18px 0 4px;border:1px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--line)}
+.today[hidden]{display:none}
+.today .th{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--ink);background:var(--ink);color:#fff}
+.today .th .seal{width:50px;height:50px;font-size:22px;flex:none;transform:rotate(-3deg)}
+.today .th small{display:block;font-size:12px;font-weight:600;color:#ffb3ad;letter-spacing:.04em}
+.today .th b{display:block;font:700 20px/1.2 var(--serif)}
+.today .tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0}
+.today .tb>div{padding:12px 18px 14px;border-top:1px solid var(--line)}
+.today .tb>div+div{border-left:1px solid var(--line)}
+.today .k{display:block;font-size:12px;font-weight:700;color:var(--red);letter-spacing:.03em;margin-bottom:2px}
+.today .k em{font-style:normal;color:var(--mute);font-weight:600;margin-left:6px}
+.today .v{font-weight:600}
+.today .v .n{font-weight:400}
+.today .go{margin:0 18px 14px;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;font-size:14px}
+.today .tn .ho{padding:0}
+/* place sheet + driver */
+.psh{position:fixed;inset:0;z-index:50;display:none}
+.psh.on{display:block}
+.psh .bg{position:absolute;inset:0;background:rgba(21,21,21,.45)}
+.psh .pn{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--paper);border:1px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;padding:18px 20px 22px}
+.psh .k{font-size:13px;font-weight:600;color:var(--red)}
+.psh h2{font-size:26px;margin-top:4px;padding-right:48px}
+.psh .zh{font:700 20px/1.3 var(--serif);margin-top:4px}
+.psh .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);font-size:22px;background:#fff}
+.psh p{margin:10px 0 0}
+.psh dl{margin:12px 0 0;display:grid;grid-template-columns:88px minmax(0,1fr);gap:6px 12px;font-size:14.5px}
+.psh dt{color:var(--mute);font-weight:600;font-size:13px;padding-top:2px}
+.psh dd{margin:0;overflow-wrap:anywhere}
+.psh .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.psh .acts a,.psh .acts button{display:inline-flex;align-items:center;height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--ink);background:#fff;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;color:var(--ink)}
+.psh .acts .pri{background:var(--red);border-color:var(--red);color:#fff}
+.psh .cut{margin-top:10px;border-left:3px solid var(--red);padding:6px 10px;background:#fbf5f3;font-size:14px}
+.drv{position:fixed;inset:0;z-index:60;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;overflow:auto}
+.drv.on{display:flex}
+.drv p{margin:0;font-size:15px;color:var(--mute)}
+.drv .cy{margin-top:14px;font:700 22px var(--serif);color:var(--red)}
+.drv .big{font:900 clamp(40px,12vw,96px)/1.15 var(--serif);margin:16px 0 10px;overflow-wrap:anywhere}
+.drv .addr{font:700 clamp(20px,5.5vw,34px)/1.35 var(--serif);max-width:24ch}
+.drv .en{margin-top:16px;font-size:16px;color:var(--mute)}
+.drv .rw{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;justify-content:center}
+.drv button{height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;background:#fff}
+.drv button.pri{background:var(--ink);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.stop{cursor:pointer}
+/* phones */
+@media(max-width:860px){
+ .list .city{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;padding:0 4px 0 8px;margin:0 0 0 6px;border:0;border-left:2px solid var(--red);min-width:56px}
+ .list .city:first-child{margin-left:0}
+ .list .city small{display:none}
+ .list .city b{font-size:12px;line-height:1.25;white-space:nowrap}
+ .list .city b span{display:block;font:400 14px var(--brush)}
+ .today .tb>div+div{border-left:0}
+}
+@media(max-width:600px){
+ .hero{padding-top:12px}
+ .hero svg.mt{height:96px;opacity:.55}
+ .hero h1{font-size:28px;gap:10px}
+ .hero p.sub{font-size:14px;margin-top:4px}
+ .route{margin-top:12px;padding-bottom:14px}
+ .stop{flex:1 0 64px}
+ .stop .s{width:40px;height:40px;font-size:22px}
+ .stop::before{top:21px;height:4px}
+ .stop b{font-size:13px;margin-top:6px}
+ .stop small{font-size:11px}
+ .tabs{margin-bottom:8px}
+ .today{margin-top:12px;box-shadow:4px 4px 0 var(--line)}
+ .today .th{padding:12px 14px}
+ .today .tb>div{padding:10px 14px 12px}
+ .today .go{margin:0 14px 12px}
+ .lay{padding-top:4px}
+}
+
+/* free-time finder and city shortcuts */
+a.find{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:12px;padding:10px 14px;min-height:44px;border:1.5px solid var(--red);border-radius:8px;background:#fff;color:var(--red);font-weight:700;font-size:15px;text-decoration:none}
+a.find::after{content:"›";margin-left:auto;font-size:20px;line-height:1}
+a.find span{font-weight:500;font-size:13px;color:var(--ink)}
+a.find:hover{background:var(--red);color:#fff}a.find:hover span{color:#fff}
+.near .qk+.qk{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.near .qk>b{display:block;font:700 15px/1.3 var(--serif);margin-bottom:6px}
+.near .qb{display:flex;flex-wrap:wrap;gap:8px}
+.near .qb a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;background:#fff}
+.near .qb a:hover{background:var(--ink);color:#fff}
+.near .lv{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.near .lv a{color:var(--red);font-weight:600}
+
+.sec.wx .wl{margin:0 0 6px;font-size:12.5px;color:#62625e}
+.wx1{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;padding:8px 0;border-top:1px dashed #e0ddd5}
+.wx1:first-of-type{border-top:0;padding-top:0}
+.wx1 b{font-weight:700}
+.wx1 .t{font-weight:700;font-variant-numeric:tabular-nums}
+.wx1 .t i{font-style:normal;color:#b5b1a8}
+.wx1 .w{grid-column:1/-1;font-size:14px;color:#3a3a37}
+.wx1 a{grid-column:1/-1;font-size:13px;font-weight:600;color:#c8231b}
+.wx1 a small{margin-left:6px;font-weight:400;color:#62625e}
+.tabs a.em-l{color:#c8231b;font-weight:700}
+
+.pk-wl{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-weight:700;color:#c8231b}
+/* today homepage */
+.today{border:0;background:none;box-shadow:none;margin:12px 0 8px}
+@media (max-width:700px){body.hm-trip .hero .sub,body.hm-trip .hero .route,body.hm-trip .hero .mt{display:none}body.hm-trip .hero h1{font-size:24px;margin:6px 0 0}}
+
+.bl .hw,.it .hw{display:block;margin-top:4px;font-size:13px;font-weight:600;color:#8a4b00}
+.bl .hw::before,.it .hw::before{content:"Hours: ";font-weight:700}
+/* six-tab nav: wrap instead of overflowing on phones */
+.tabs{flex-wrap:wrap;row-gap:6px}
+@media (max-width:520px){.tabs{gap:2px}.tabs span{display:none}.tabs a{padding:4px 9px}}
+.to-itin{margin:18px 0 6px;font:600 15px var(--sans)}
+.to-itin a{color:var(--ink)}
+
+/* Dec 16: forecast links and quick finds in the day header */
+.wx1 .fcl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.wx1 .fcl a{grid-column:auto}
+.wx1 a.fcb{font-weight:400;color:#62625e;text-decoration:underline;text-underline-offset:2px}
+.dq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.dq+.dq{margin-top:6px}
+.dq-l{flex-basis:100%;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.dq a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 10px;border-radius:8px;background:var(--wash);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.dq a svg{width:16px;height:16px;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dq a:hover{background:#fff;border-color:var(--ink)}
+.dq a:active{transform:translateY(1px)}
+@media (max-width:640px){.dq a{min-height:40px;font-size:14px}}
+.card .hd .dq svg{position:static;width:16px;height:16px;z-index:auto}
+/* Dec 16 21:17: tighter quick finds, one row on desktop */
+.dq{gap:5px;margin-top:10px;margin-right:-116px}
+.dq-l{font-size:11px;margin-bottom:1px}
+.dq a{min-height:30px;padding:0 9px 0 7px;gap:5px;font-size:13px;border-radius:7px}
+.card .hd .dq svg{width:14px;height:14px}
+@media (max-width:860px){.dq{margin-right:-46px}.dq a{min-height:34px;font-size:13px}}
+
+/* day card: hotel + emergency pop-up buttons */
+.dk{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.dk button{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px 0 8px;border-radius:7px;background:#fff;border:1px solid var(--ink);color:var(--ink);font-family:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer}
+.card .hd .dk svg,.day .dk svg,.dk svg{position:static;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;z-index:auto}
+.dk .dk-em{color:#c8231b;border-color:#c8231b}
+.dk .dk-em span{font-weight:700}
+.dk button:active{transform:translateY(1px)}
+@media (max-width:860px){.dk button{min-height:36px}}
+/* Dec 16: pager tidy. Phones use the sticky day strip and swipe, so the arrows go. */
+.ctl{justify-content:flex-start}
+.ctl span{min-width:92px;text-align:center}
+@media (max-width:860px){.ctl{display:none}}
+
+/* Dec 16: compact day card header on phones */
+.dql{display:none}
+@media (max-width:700px){
+ .card .hd{padding:12px;gap:10px;min-height:0}
+ .card .hd>div{flex:1 1 auto;min-width:0}
+ .card .hd>svg,.card .hd .ch{display:none}
+ .card .hd .seal{width:44px;height:44px;font-size:20px;transform:rotate(-2deg)}
+ .card .hd .seal small{font-size:10.5px;margin-top:1px}
+ .card .hd p{font-size:12.5px}
+ .card .hd h3{font-size:20px;line-height:1.2;margin-top:1px}
+ .card .hd .vb{margin:7px 6px 0 0;font-size:12px;padding:1px 8px;border-width:1px;vertical-align:middle}
+ .card .hd .dk{display:inline-flex;vertical-align:middle;margin:7px 0 0;gap:6px;flex-wrap:nowrap}
+ .card .hd .dk button{min-height:32px;font-size:13.5px;padding:0 10px 0 8px;border-radius:7px}
+ .card .hd .dk svg{width:14px;height:14px}
+ .dq{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:10px -12px 0 -54px;padding:0 24px 0 12px;scroll-padding-left:12px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+ .dq::-webkit-scrollbar{display:none}
+ .dq+.dq{margin-top:8px}
+ .dq-l{display:none}
+ .dq a{flex:none;scroll-snap-align:start;min-height:32px;font-size:13.5px;padding:0 10px 0 8px;gap:5px}
+ .card .hd .dq svg{width:14px;height:14px}
+ .dql{display:block;margin:10px 0 -4px -54px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+}
+
+/* Dec 16: route row, no overlap at any width */
+.route{gap:0;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;position:relative;z-index:1}
+.route .stop{flex:1 0 auto;min-width:96px;padding:4px 8px 0;scroll-snap-align:start}
+.route .stop b,.route .stop small{white-space:nowrap}
+.route .stop b{font-size:15px;line-height:1.25}
+.route .stop small{font-size:12.5px}
+.route .stop::before{left:0;width:100%}
+.route .stop:first-child::before{display:block;left:50%;width:50%}
+.route .stop:last-child::before{width:50%}
+.route .stop:only-child::before{display:none}
+@media (max-width:1300px){.hero svg.mt circle{display:none}}
+@media (max-width:1100px){
+ .route{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ .route .stop{min-width:88px;padding:4px 6px 0}
+ .route .stop b{font-size:14px}
+ .route .stop small{font-size:12px}
+}
+@media (max-width:600px){
+ .route{margin-inline:calc(-1 * max(5vw,16px));padding-left:max(5vw,16px)}
+ .route .stop{min-width:72px;padding:4px 5px 0}
+ .route .stop b{font-size:13px}
+ .route .stop small{font-size:11px;padding:0 3px}
+}
+
+/* Dec 16: outfit lines in the schedule */
+.wrb{display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:30px;margin:0;padding:4px 11px 4px 9px;border:1px dashed #cfcbc2;border-radius:999px;background:transparent;color:var(--mute);font-family:inherit;font-size:13.5px;font-weight:500;line-height:1.3;text-align:left;cursor:pointer}
+.wrb svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wrb b{color:var(--ink);font-weight:600}
+.wrb i{font-style:normal;font-size:16px;line-height:1;margin-left:1px}
+.wrb:hover{border-color:var(--mute)}
+.wrb:active{transform:translateY(1px)}
+.wr.c .wrb{border-color:rgba(200,35,27,.45);color:#9a1c15}
+.wr.c .wrb b{color:#9a1c15}
+.row.wr{padding:3px 0}
+
+@media (max-width:860px){.row.wr{display:block;padding:4px 0}.row.wr::before,.row.wr>.at{display:none}.row.wr>div{padding-left:0}}
+
+/* Dec 16 22:05: outfit lines easier to spot */
+.wrb{gap:8px;min-height:34px;padding:6px 12px 6px 9px;border:1px solid #ecdcc4;border-radius:10px;background:#fbf4e9;color:var(--ink);font-size:14px;font-weight:500}
+.wrb svg{width:18px;height:18px;stroke:var(--red);stroke-width:1.7}
+.wrb b{color:var(--red);font-weight:700}
+.wrb i{color:var(--red);opacity:.75;font-size:18px;margin-left:2px}
+.wrb:hover{background:#f7ecda;border-color:#dcc6a4}
+.wr.c .wrb{background:#fcefed;border-color:#f0cdc8;color:var(--ink)}
+.wr.c .wrb b{color:var(--red)}
+.hb{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 10px 0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer}
+.hb svg{position:static;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;z-index:auto}
+.hb:hover{border-color:var(--ink)}
+.hb:active{transform:translateY(1px)}
+.hb:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.hb2{float:right;display:flex;gap:6px;margin:0 0 6px 12px;position:relative;z-index:2}
+.dq{gap:6px;margin:10px 0 0;flex-wrap:wrap;align-items:center;clear:right}
+.dq+.dq{margin-top:6px}
+.dq-l{flex-basis:auto;margin:0 2px 0 0;font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--mute)}
+.dq a{min-height:28px;padding:0 9px 0 7px;gap:5px;font-size:13px;font-weight:500;border-radius:999px;background:transparent;border:1px solid var(--line)}
+.dq a:hover{background:var(--wash);border-color:var(--ink)}
+.dql{display:none!important}
+@media (max-width:860px){.dq{margin-right:0}.dq a{min-height:30px;font-size:13px}}
+/* Dec 16 22:05: day header. Hotel and Wear in the corner, quiet tag, light find chips */
+.card .hd{padding:18px 20px 16px;min-height:0;gap:14px}
+.card .hd>.hx{position:relative;z-index:1;min-width:0}
+.card .hd .ch{top:auto;bottom:8px;right:18px;font-size:56px;opacity:.12;pointer-events:none;z-index:0}
+.card .hd h3{margin-top:2px}
+.card .hd .vb{display:block;margin:4px 0 0;padding:0;border:0;border-radius:0;background:none;font-size:13.5px;font-weight:500;color:var(--mute)}
+.card .hd .vb.big{background:none;color:var(--red);font-weight:600}
+.card .hd .hb svg,.card .hd .dq svg{position:static;width:16px;height:16px;z-index:auto}
+.card .hd .dq svg{width:14px;height:14px}
+@media (min-width:701px){.card .hd .dq{padding-right:64px}}
+@media (max-width:860px){.card .hd{padding:16px}}
+@media (max-width:700px){
+ .card .hd{padding:12px;gap:10px}
+ .hb2{margin:-2px -2px 4px 8px}
+ .hb{width:34px;height:34px;padding:0}
+ .hb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .card .hd .vb{margin:3px 0 0;padding:0;font-size:12.5px;border:0}
+ .card .hd .dq{flex-wrap:wrap;overflow:visible;margin:10px 0 0 -54px;padding:0;-webkit-mask-image:none;mask-image:none;scroll-snap-type:none}
+ .card .hd .dq+.dq{margin-top:6px}
+ .card .hd .dq-l{display:inline}
+ .card .hd .dq a{min-height:30px;font-size:13px;padding:0 9px 0 7px}
+}
+@media (max-width:700px){.wrb{display:flex;width:100%;font-size:14px}.wrb>span{flex:1 1 auto;min-width:0}.wrb i{margin-left:auto;padding-left:6px}}
+
+/* Dec 16 22:15: schedule cleanup. Three sizes (16 titles, 14 time and details, 12.5 small labels),
+   two weights (400, 600), red only for the rail dots and the outfit label and icon. */
+.si{font-size:16px;line-height:24px}
+.at{font:600 14px/24px var(--sans);color:var(--ink)}
+.at.r{font-weight:600;color:var(--mute)}
+.row{padding:8px 0}
+.row.f{padding:8px 0}
+.bl{gap:8px}
+.bl li{padding-left:0;font-size:16px;line-height:24px;color:var(--ink)}
+.bl li.opt{color:var(--ink)}
+.bl b,.bl li.opt b{font-weight:600}
+.bl li::before,.bl li.travel::before,.bl li.opt::before,.bl li.tbd::before{content:"";position:absolute;left:-17px;top:9px;width:7px;height:7px;transform:none;border:0;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff}
+.lab{font-weight:600;color:var(--mute);margin-right:4px}
+.badge,.badge.tr,.badge.tbd{display:inline-block;margin-left:8px;padding:0 7px;border:1px solid var(--line);border-style:solid;border-radius:6px;background:transparent;color:var(--mute);font-size:12.5px;font-weight:600;line-height:20px;vertical-align:1px}
+.lab~.badge.tr{display:none}
+.n,.bl .n,.fb .n{display:block;margin-top:2px;font-size:14px;line-height:20px;color:var(--mute)}
+.bl .hw{display:block;margin-top:4px;font-size:14px;line-height:20px;font-weight:400;color:var(--red)}
+.bl .hw::before{font-weight:600}
+a.pl{color:inherit;text-decoration:underline dotted;text-decoration-color:#a9a59c;text-decoration-thickness:1px;text-underline-offset:4px}
+a.pl:hover{color:var(--ink);text-decoration-color:var(--ink)}
+/* options and ideas: a flat list with hairlines */
+.ol{display:block;margin:8px 0 0;font-size:12.5px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.oc,.ol+.oc{display:block;margin:8px 0 0;border-top:1px solid var(--line)}
+.oc div{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0}
+.oc div b{display:block;font-size:14px;line-height:20px;font-weight:600;color:var(--ink)}
+.oc div b::before{content:none}
+.oc div p{margin:2px 0 0;font-size:14px;line-height:20px;color:var(--mute)}
+/* free time: same title size, no tinted box, quiet label */
+.fb{position:relative;padding:0;border-radius:0;background:none;overflow:visible}
+.fb::after{content:none}
+.fb::before{content:"";position:absolute;left:-11px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff}
+.fb .h small{display:block;font-size:12.5px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.fb .h{display:flex;flex-direction:column-reverse}
+.fb .h small{margin:2px 0 0}
+.fb .h b{display:block;font:600 16px/24px var(--sans)}
+a.find{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;min-height:0;margin-top:8px;padding:4px 0;border:0;border-radius:0;background:none;color:var(--ink);font-size:14px;line-height:20px;font-weight:600;text-decoration:none}
+a.find span{font-size:14px;font-weight:400;color:var(--mute)}
+a.find::after{content:"›";margin-left:2px;font-size:16px;color:var(--mute)}
+a.find:hover,a.find:hover span{background:none;color:var(--red)}
+/* group splits */
+.tg{gap:0 16px;margin-top:8px}
+.tg div{border:0;border-left:2px solid var(--line);background:none;padding:2px 0 2px 12px}
+.tg h5{font-family:var(--sans);font-size:14px;line-height:20px;font-weight:600}
+.tg p{margin:2px 0 0;font-size:14px;line-height:20px;color:var(--mute)}
+/* outfit lines match the system: ink text, red only on the icon and label */
+.wrb{font-size:14px;line-height:20px;font-weight:400}
+.wrb b{font-weight:600}
+.wrb i{color:var(--mute);opacity:1}
+.row.wr{padding:4px 0}
+.sl b{font-size:14px}
+@media(max-width:860px){
+ .at{font-size:14px}
+ .bl li::before,.bl li.travel::before,.bl li.opt::before,.bl li.tbd::before{left:-13px}
+ .fb::before{left:-7px}
+ .tg{grid-template-columns:1fr;gap:8px}
+}
+/* Dec 16 22:16: free time keeps its box (easy to scan ideas), with the new type system */
+.fb{padding:12px 14px 14px;border-radius:10px;background:var(--wash)}
+.fb::before{top:21px}
+.row.f>.at{padding-top:12px}
+.fb .oc,.fb .ol+.oc{display:flex;flex-direction:column;gap:6px;margin-top:8px;border-top:0}
+.fb .oc div{background:#fff;border:0;border-radius:8px;padding:8px 12px}
+.fb a.find{margin-top:10px}
+@media(max-width:860px){.fb{padding:12px}}
+/* Dec 16 22:16: time column wide enough for "~20:45", clear gap before the rail */
+.row{grid-template-columns:60px minmax(0,1fr);gap:16px}
+.row::before{left:68px}
+.at{font-variant-numeric:tabular-nums;overflow:visible}
+@media(max-width:860px){
+ .row{grid-template-columns:52px minmax(0,1fr);gap:14px}
+ .row::before{left:59px}
+ .at{font-size:13px}
+ .bl li::before,.bl li.travel::before,.bl li.opt::before,.bl li.tbd::before{left:-16px}
+ .fb::before{left:-10px}
+}
+/* weather: one temperature line, one advice line, one row of links */
+.sec.wx .wl{margin:0 0 8px;font-size:12.5px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.wx1{display:block;padding:8px 0;border-top:1px solid var(--line)}
+.wx1:first-of-type{border-top:0;padding-top:0}
+.wx1 p{margin:0}
+.wx1 .wt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;font-size:16px;line-height:24px}
+.wx1 .wt b{font-weight:600}
+.wx1 .wt .t{font-weight:600;font-variant-numeric:tabular-nums}
+.wx1 .wt .f{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.wx1 .w{margin-top:2px;font-size:14px;line-height:20px;color:var(--ink)}
+.wx1 .fcl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:8px;font-size:14px;line-height:20px}
+.wx1 .fcl a,.wx1 .fcl a:visited{grid-column:auto;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.wx1 .fcl a span[aria-hidden]{margin-left:3px;color:var(--mute);font-weight:400}
+.wx1 .fcl a:hover{color:var(--red)}
+.wx1 .fcl small{font-size:12.5px;color:var(--mute)}
+/* Dec 16 22:21: weather as a compact widget per city */
+.wx1{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:0 12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.wx1:first-of-type{border-top:0;padding-top:4px}
+.wx1 p{margin:0}
+.wx1 .wi{width:40px;height:40px;border-radius:50%;background:var(--wash);display:grid;place-items:center}
+.wx1 .wi svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wx1 .wm{min-width:0}
+.wx1 .wc{font-size:14px;line-height:20px;font-weight:600;color:var(--mute)}
+.wx1 .wt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;line-height:28px}
+.wx1 .wt .t{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;margin:0;color:var(--ink)}
+.wx1 .wt .f{font-size:14px;font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
+.wx1 .w{margin-top:4px;font-size:14px;line-height:20px;color:var(--ink)}
+.wx1 .fcl{display:flex;gap:6px;margin:0;align-self:start}
+.wx1 .fcl a,.wx1 .fcl a:visited{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap}
+.wx1 .fcl a span[aria-hidden]{margin:0;color:var(--mute);font-weight:400}
+.wx1 .fcl a:hover{border-color:var(--ink);color:var(--ink)}
+@media (max-width:560px){
+ .wx1{grid-template-columns:40px minmax(0,1fr)}
+ .wx1 .fcl{grid-column:2;margin-top:10px}
+ .wx1 .fcl a{min-height:40px;padding:0 12px}
+}
+/* free time: Find places is a real button again, calmer than before */
+.fb a.find,.it.free a.find{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;width:100%;box-sizing:border-box;min-height:44px;margin-top:10px;padding:8px 12px 8px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:14px;line-height:20px;font-weight:600;text-decoration:none}
+.fb a.find span,.it.free a.find span{font-weight:400;color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fb a.find::after,.it.free a.find::after{content:"›";margin-left:auto;padding-left:8px;font-size:20px;line-height:1;color:var(--ink)}
+.fb a.find:hover,.it.free a.find:hover{border-color:var(--ink);background:#fff;color:var(--ink)}
+.fb a.find:hover span,.it.free a.find:hover span{color:var(--mute)}
+.fb a.find:active,.it.free a.find:active{transform:translateY(1px)}
+/* Dec 16 22:21: more room inside the free-time box */
+.fb,.fb:is(*){padding:16px}
+.fb::before{top:25px}
+.row.f>.at{padding-top:16px}
+@media(max-width:860px){.fb{padding:16px}}
+/* Dec 16 22:30: weather buttons sit in the text column; more room above, less below */
+.wx1{grid-template-columns:40px minmax(0,1fr)}
+.wx1 .fcl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;grid-column:auto}
+.wx1:last-child{padding-bottom:4px}
+@media (max-width:560px){.wx1 .fcl{grid-column:auto;margin-top:14px}}
+/* Dec 16 22:30: free-time box. The old ".row>:last-child" rule was cutting its left padding to 6px */
+.row>.fb{padding:20px;border:1px solid #e9e5dc;border-radius:12px;background:linear-gradient(180deg,#f7f5f0 0,var(--wash) 100%)}
+.row>.fb::before{top:30px}
+.row.f>.at{padding-top:24px}
+.fb .fbh{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:0 12px;align-items:center}
+.fb .fbi{width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid #e9e5dc;display:grid;place-items:center}
+.fb .fbi svg,.fb .og svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fb .fbd{align-self:center;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #e9e5dc;font-size:12.5px;line-height:16px;font-weight:600;color:var(--mute);white-space:nowrap}
+.fb .fbh+.n{margin-top:12px}
+.fb .ol{display:block;margin:16px 0 0;font-size:12.5px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.fb .oc,.fb .ol+.oc{display:flex;flex-direction:column;gap:8px;margin-top:8px;border-top:0}
+.fb .oc .oi{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px;border:1px solid #ece8e0;border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s,transform .1s}
+.fb .oc .oi .og{width:32px;height:32px;border-radius:50%;background:var(--wash);display:grid;place-items:center}
+.fb .oc .oi b{display:block;font-size:14px;line-height:20px;font-weight:600;color:var(--ink)}
+.fb .oc .oi b::before{content:none}
+.fb .oc .oi p{margin:2px 0 0;font-size:14px;line-height:20px;color:var(--mute)}
+.fb .oc .oi>i{font-style:normal;font-size:20px;line-height:1;color:var(--mute)}
+.fb .oc .oi.ln{cursor:pointer}
+.fb .oc .oi.ln:hover{border-color:#d9d4c9;box-shadow:0 1px 3px rgba(21,21,21,.06)}
+.fb .oc .oi.ln:active{transform:translateY(1px)}
+.fb .oc .oi a.pl{text-decoration:none;color:inherit}
+.fb a.find{margin-top:12px}
+@media(max-width:860px){.row>.fb{padding:16px}.row>.fb::before{top:26px}.row.f>.at{padding-top:20px}.fb .oc .oi{padding:10px 12px}}
+.fb .oc .oi .ot{min-width:0;padding:0;border:0;border-radius:0;background:none}
+/* keep the 22:25 page edit: a little more room on the left of the box and its idea rows */
+.row>.fb{padding-left:22px}
+.fb .oc .oi{padding:12px 14px}
+@media(max-width:860px){.row>.fb{padding-left:20px}.fb .oc .oi{padding:10px 14px}}
+
+.fb .fbh{grid-template-columns:minmax(0,1fr) auto}
+.row>.fb{padding:16px 16px 16px 18px}
+.row>.fb::before{top:26px}
+.row.f>.at{padding-top:20px}
+@media(max-width:860px){.row>.fb{padding:13px 13px 13px 16px}.row>.fb::before{top:23px}.row.f>.at{padding-top:17px}}
+/* leave-by line under timed stops */
+.lb{display:flex;gap:8px;align-items:flex-start;max-width:520px;margin:8px 0 2px;padding:8px 11px 9px 10px;border-radius:10px;background:var(--wash);font-size:14px;line-height:20px;font-weight:400;color:var(--ink)}
+.lb svg{flex:none;width:17px;height:17px;margin-top:2px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lb>span{display:block;min-width:0}
+.lb .lbw{display:block;font-weight:600}
+.lb .lbw b{font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.lb small{display:block;margin-top:1px;font-size:13px;line-height:18px;color:var(--mute)}
+.oc .bk,.op .bk{display:inline-block;margin-top:4px;font-size:14px;line-height:20px;font-weight:600;color:var(--red);text-decoration:none}.op .bk{display:block}.oc .bk:hover,.op .bk:hover{text-decoration:underline}
+.wx1 .wfc{margin-top:2px;font-size:14px;line-height:20px;color:var(--mute)}
+.wx .wnt,.sec.wx .wnt{margin:8px 0 0;font-size:13px;line-height:18px;color:var(--mute)}
+/* Dec 19: day maps */
+.dmap .si{gap:8px}
+.dmt{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:40px;cursor:pointer;font-size:15px;color:var(--mute)}
+.dmt i{font-style:normal;font-weight:600;color:var(--ink);font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;flex:none}
+.dmt:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:8px}
+.dmw[hidden]{display:none}
+.dmm{height:250px;border:1px solid var(--ink);border-radius:12px}
+@media(min-width:860px){.dmm{height:320px}}
+.dmn{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--mute)}
+@media(pointer:fine){.dmn .tch{display:none}}
+.mn{display:inline-grid;place-items:center;box-sizing:border-box;min-width:22px;height:22px;padding:0 5px;margin:0 6px 0 0;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 12px/1 -apple-system,system-ui,sans-serif;vertical-align:2px;cursor:pointer;position:relative}
+.mn::after{content:"";position:absolute;inset:-10px -6px}
+.mn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.mflash{animation:mflash 1.8s ease-out}
+@keyframes mflash{0%,30%{background-color:#fde7d9;box-shadow:0 0 0 6px #fde7d9}100%{background-color:transparent;box-shadow:0 0 0 6px transparent}}
+@media(prefers-reduced-motion:reduce){.mflash{animation:none;outline:2px solid var(--red)}}
+
+.psh .wbtn{position:absolute;right:66px;top:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid #b7791f;background:#fff7e6;color:#8a5a00;font:800 20px/1 var(--sans,inherit);display:flex;align-items:center;justify-content:center}
+.psh .wpop{position:absolute;right:14px;top:64px;width:min(300px,calc(100% - 28px));z-index:2;background:#fff7e6;border:1.5px solid #b7791f;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.psh .wpop b{display:block;font-size:13px;color:#8a5a00;margin-bottom:2px}
+.psh .wbtn~h2{padding-right:100px}
+.psh p.nb{font-size:14px;color:var(--mute)}
+.psh .wpop ul{margin:2px 0 0;padding-left:18px}.psh .wpop li{margin:3px 0}
+
+/* bill links (Dec 23) */
+.addb{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:#b8241c;text-decoration:none;border:1px solid #f0cbc6;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.sp-fab{position:fixed;right:16px;bottom:24px;z-index:44;display:flex;align-items:center;gap:6px;padding:12px 16px;border-radius:999px;background:#c8231b;color:#fff;font:700 15px/1 -apple-system,BlinkMacSystemFont,sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+@media (max-width:760px){.sp-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:12px;padding:11px 14px}}
+@media print{.sp-fab,.addb{display:none}}
+
+.ph{--pr:#c8231b;--pi:#151515;--pm:#62625e;--pl:#e6e3dc;--pw:#f3f1ec;max-width:880px}
+.phi{color:var(--pm);font-size:15px;margin:8px 0 12px}
+.phj{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.phj a{flex:none;padding:6px 12px;border:1px solid var(--pl);border-radius:8px;background:#fff;color:var(--pi);font-weight:600;font-size:14px;text-decoration:none}
+.phh{display:flex;align-items:center;gap:10px;font-size:20px;margin:26px 0 10px;scroll-margin-top:12px}
+.phh span{display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:var(--pr);color:#fff;font-size:19px;font-weight:700}
+.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.phc{position:relative;background:#fff;border:1px solid var(--pl);border-radius:12px;padding:12px 56px 12px 14px}
+.phs{display:block;width:100%;text-align:left;border:0;background:none;padding:0;color:var(--pi);cursor:pointer}
+.phs .zh{display:block;font-size:30px;line-height:1.25;font-weight:700;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.phc.big .phs .zh{font-size:46px}
+.phm p{margin:4px 0 0}
+.phm .en{font-weight:600;font-size:15px}
+.phm .py{color:var(--pr);font-size:15px}
+.phm .snd{color:var(--pm);font-size:13.5px}
+.php{position:absolute;right:10px;top:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--pl);background:var(--pw);display:grid;place-items:center;color:var(--pi);cursor:pointer}
+.php svg{width:18px;height:18px;fill:currentColor;stroke:none}
+.phv{background:var(--pw);border:1px solid var(--pl);border-radius:14px;padding:4px 12px 12px;margin-top:6px;scroll-margin-top:12px}
+.phv .phh{margin-top:12px}
+.phv .phc+.phc{margin-top:10px}
+.phc.full .phs .zh{font-size:24px;line-height:1.45}
+.phc .vl{display:block}
+.phk{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--pm)}
+.ph-egg-l{display:none!important}
+.ph-eggs-on .ph-egg-l{display:block!important}
+.phegg{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:15px;min-height:44px}
+.phegg input{width:22px;height:22px;accent-color:var(--pr)}
+.phlr{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:l}
+.phlr li{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:10px;background:#fff;border:1px solid var(--pl);border-radius:12px;padding:10px 56px 10px 12px;counter-increment:l}
+.phlr li::before{content:counter(l);grid-row:span 3;color:var(--pr);font-weight:700;font-size:15px;padding-top:6px}
+.phlr .lz{font-size:24px;font-weight:700}
+.phlr .lp{color:var(--pr);font-size:14.5px}.phlr .lp i{color:var(--pm);font-style:normal}
+.phlr .le{font-size:14.5px;font-weight:600}
+.phlr .php{top:10px}
+.pht{margin:14px 0 0;padding-left:20px;color:var(--pi);font-size:15px}.pht li{margin:6px 0}
+.phvoice{background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:10px 12px;color:#5a4410}
+.phf{position:fixed;inset:0;z-index:85;background:#fff;color:#151515;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom,0px));overflow:auto}
+.phf[hidden]{display:none}
+.phf-zh{font-size:min(18vw,120px);line-height:1.2;font-weight:800;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;word-break:break-all}
+.phf.long .phf-zh{font-size:min(8.5vw,56px);line-height:1.35}
+.phf-zh div+div{margin-top:.25em}
+.phf-py{margin-top:18px;color:#c8231b;font-size:20px}
+.phf-en{margin-top:8px;color:#62625e;font-size:17px}
+.phf.long .phf-py,.phf.long .phf-en{font-size:15px}
+.phf-b{display:flex;gap:10px;margin-top:24px}
+.phf-b button{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid #151515;background:#fff;font-weight:700;font-size:16px}
+.phf-b .phf-x{background:#151515;color:#fff}
+@media (max-width:600px){.phs .zh{font-size:28px}.phc.big .phs .zh{font-size:40px}.phg{grid-template-columns:1fr}}
+.php.on{background:var(--pi,#b8241c);color:#fff;border-color:transparent;animation:phpulse 1.1s ease-in-out infinite}
+@keyframes phpulse{50%{box-shadow:0 0 0 6px rgba(184,36,28,.18)}}
+.phmsg{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:90;max-width:520px;margin:0 auto;background:#222;color:#fff;font-size:14px;line-height:1.4;padding:12px 14px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+@media (min-width:861px){.phmsg{bottom:24px}}
+
+.tabs{flex-wrap:wrap;row-gap:6px}.tabs a.em-l{color:#c8231b;font-weight:700}@media (max-width:520px){.tabs{gap:2px}.tabs span{display:none}.tabs a{padding:4px 9px}}
+
+.tb{display:none}
+.tabs .tn-sos{color:#c8231b;font-weight:700}
+@media (max-width:760px){
+ .tabs,.topj{display:none!important}
+ body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
+ .tb{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.86);border-top:.5px solid rgba(0,0,0,.14);box-shadow:0 -1px 12px rgba(0,0,0,.05);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}
+ .tb a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-width:0;min-height:52px;padding:2px 0 0;color:#6b6a65;font:600 10.5px/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+ .tb .ic{display:flex;align-items:center;justify-content:center;width:48px;height:30px;border-radius:15px;transition:background .15s}
+ .tb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .tb [aria-current=page]{color:#b8241c}
+ .tb [aria-current=page] .ic{background:#fbe7e4}
+ .tb [aria-current=page] svg{stroke-width:2.1}
+ .tb a:active .ic{background:#efece6}
+ .tb .sos{color:#b8241c}
+ .tb .sos .ic i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#c8231b;color:#fff;font:400 14px/1 "Kaiti SC","STKaiti","KaiTi","Songti SC",serif;font-style:normal}
+ .tb .sos:active .ic{background:#fbe7e4}
+ .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+ .py-toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+ .phmsg{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (max-width:340px){.tb a{font-size:9.5px}.tb .ic{width:40px}}
+.sp-fab{position:fixed;right:16px;bottom:24px;z-index:44;display:flex;align-items:center;gap:6px;padding:12px 16px;border-radius:999px;background:#c8231b;color:#fff;font:700 15px/1 -apple-system,BlinkMacSystemFont,sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+@media (max-width:760px){.sp-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:12px;padding:11px 14px}}
+@media print{.sp-fab{display:none}}
+</style>
+<style id="gh-nopay">a[href^="pay.html"],a[href^="./pay.html"]{display:none!important}</style></head>
+<body>
+<header class="hero band" style="padding-bottom:8px"><div class="wrap"><nav class="tabs" aria-label="Site sections"><a href="index.html">Today</a><span>·</span><a href="itinerary.html">Itinerary</a><span>·</span><a href="places.html">Places</a><span>·</span><a href="pack.html">Packing</a><span>·</span><a href="phrases.html" aria-current="page">Phrases</a><span>·</span><a href="#" class="em-l" data-em-open>急 Emergency</a></nav>
+<h1><span class="cjk">话</span>Phrases</h1><p class="lede">Big text to show people, with pronunciation and a play button. Works with no signal.</p></div></header>
+<main class="band"><div class="wrap"><div class="ph" id="ph-app"><p class="phi">Tap a card to show it full screen. The play button reads it aloud.</p><nav class="phj" aria-label="Phrase groups"><a href="#ph-veg">Vegetarian</a><a href="#ph-food">Food</a><a href="#ph-go">Getting around</a><a href="#ph-pay">Paying and shopping</a><a href="#ph-hotel">Hotel</a><a href="#ph-help">Help</a><a href="#ph-basics">Polite basics</a><a href="#ph-hk">Hong Kong</a><a href="#ph-learn">Learn before you go</a></nav><div class="phv" id="ph-veg"><h3 class="phh"><span>素</span>Vegetarian</h3><div class="phc big"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">我吃素。</span></button><div class="phm"><p class="en">I’m vegetarian.</p><p class="py">Wǒ chī sù.</p><p class=snd>Say: waw chr soo</p></div><button type="button" class="php" data-say="我吃素。" data-lang="zh-CN" aria-label="Play I’m vegetarian." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc full"><p class="phk">For restaurant staff, show this:</p><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh"><span class="vl">我吃素：不吃肉，也不吃鱼和海鲜。</span><span class="vl">请不要放肉汤、猪油、鱼露、蚝油或鸡精。</span><span class="vl">鸡蛋可以吃。</span><span class="vl">谢谢！</span></span></button><div class="phm"><p class="en"><span class="vl">I’m vegetarian: no meat, and no fish or seafood.</span><span class="vl">Please don’t use meat broth, lard, fish sauce, oyster sauce or chicken powder.</span><span class="vl">Eggs are fine.</span><span class="vl">Thank you!</span></p><p class="py"><span class="vl">Wǒ chī sù: bù chī ròu, yě bù chī yú hé hǎixiān.</span><span class="vl">Qǐng bú yào fàng ròutāng, zhūyóu, yúlù, háoyóu huò jījīng.</span><span class="vl">Jīdàn kěyǐ chī.</span><span class="vl">Xièxie!</span></p></div><button type="button" class="php" data-say-full aria-label="Play the full card" data-lang="zh-CN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div></div><h3 class="phh" id="ph-food"><span>食</span>Food</h3><div class="phg"><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">有素菜吗？</span></button><div class="phm"><p class="en">Do you have vegetarian dishes?</p><p class="py">Yǒu sùcài ma?</p><p class=snd>Say: yo soo-tsai mah</p></div><button type="button" class="php" data-say="有素菜吗？" data-lang="zh-CN" aria-label="Play Do you have vegetarian dishes?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">鸡蛋可以吃。</span></button><div class="phm"><p class="en">Eggs are fine for me.</p><p class="py">Jīdàn kěyǐ chī.</p><p class=snd>Say: jee-dahn kuh-yee chr</p></div><button type="button" class="php" data-say="鸡蛋可以吃。" data-lang="zh-CN" aria-label="Play Eggs are fine for me." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">这个有肉吗？</span></button><div class="phm"><p class="en">Does this have meat in it?</p><p class="py">Zhège yǒu ròu ma?</p><p class=snd>Say: jer-guh yo roe mah</p></div><button type="button" class="php" data-say="这个有肉吗？" data-lang="zh-CN" aria-label="Play Does this have meat in it?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">不要肉。</span></button><div class="phm"><p class="en">No meat, please.</p><p class="py">Bú yào ròu.</p><p class=snd>Say: boo yow roe</p></div><button type="button" class="php" data-say="不要肉。" data-lang="zh-CN" aria-label="Play No meat, please." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">我要这个。</span></button><div class="phm"><p class="en">I’ll have this one (point).</p><p class="py">Wǒ yào zhège.</p><p class=snd>Say: waw yow jer-guh</p></div><button type="button" class="php" data-say="我要这个。" data-lang="zh-CN" aria-label="Play I’ll have this one (point)." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">不要辣。</span></button><div class="phm"><p class="en">Not spicy, please.</p><p class="py">Bú yào là.</p><p class=snd>Say: boo yow lah</p></div><button type="button" class="php" data-say="不要辣。" data-lang="zh-CN" aria-label="Play Not spicy, please." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">微辣。</span></button><div class="phm"><p class="en">Just a little spicy.</p><p class="py">Wēi là.</p><p class=snd>Say: way lah</p></div><button type="button" class="php" data-say="微辣。" data-lang="zh-CN" aria-label="Play Just a little spicy." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">好吃！</span></button><div class="phm"><p class="en">Delicious!</p><p class="py">Hǎochī!</p><p class=snd>Say: how chr</p></div><button type="button" class="php" data-say="好吃！" data-lang="zh-CN" aria-label="Play Delicious!" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">买单。</span></button><div class="phm"><p class="en">The bill, please.</p><p class="py">Mǎidān.</p><p class=snd>Say: my dahn</p></div><button type="button" class="php" data-say="买单。" data-lang="zh-CN" aria-label="Play The bill, please." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div></div><h3 class="phh" id="ph-go"><span>行</span>Getting around</h3><div class="phg"><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">请带我去这里。</span></button><div class="phm"><p class="en">Please take me here (show the address).</p><p class="py">Qǐng dài wǒ qù zhèlǐ.</p><p class=snd>Say: ching dye waw chew jer-lee</p></div><button type="button" class="php" data-say="请带我去这里。" data-lang="zh-CN" aria-label="Play Please take me here (show the address)." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">请在这里停车。</span></button><div class="phm"><p class="en">Please stop here.</p><p class="py">Qǐng zài zhèlǐ tíngchē.</p><p class=snd>Say: ching dzai jer-lee ting-chuh</p></div><button type="button" class="php" data-say="请在这里停车。" data-lang="zh-CN" aria-label="Play Please stop here." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">地铁站在哪里？</span></button><div class="phm"><p class="en">Where is the subway station?</p><p class="py">Dìtiě zhàn zài nǎlǐ?</p><p class=snd>Say: dee-tyeh jahn dzai nah-lee</p></div><button type="button" class="php" data-say="地铁站在哪里？" data-lang="zh-CN" aria-label="Play Where is the subway station?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">洗手间在哪里？</span></button><div class="phm"><p class="en">Where is the restroom?</p><p class="py">Xǐshǒujiān zài nǎlǐ?</p><p class=snd>Say: she-show-jyen dzai nah-lee</p></div><button type="button" class="php" data-say="洗手间在哪里？" data-lang="zh-CN" aria-label="Play Where is the restroom?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">我迷路了。</span></button><div class="phm"><p class="en">I’m lost.</p><p class="py">Wǒ mílù le.</p><p class=snd>Say: waw mee-loo luh</p></div><button type="button" class="php" data-say="我迷路了。" data-lang="zh-CN" aria-label="Play I’m lost." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div></div><h3 class="phh" id="ph-pay"><span>付</span>Paying and shopping</h3><div class="phg"><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">多少钱？</span></button><div class="phm"><p class="en">How much is it?</p><p class="py">Duōshao qián?</p><p class=snd>Say: dwaw-shaow chyen</p></div><button type="button" class="php" data-say="多少钱？" data-lang="zh-CN" aria-label="Play How much is it?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">可以用支付宝吗？</span></button><div class="phm"><p class="en">Can I pay with Alipay?</p><p class="py">Kěyǐ yòng Zhīfùbǎo ma?</p><p class=snd>Say: kuh-yee yoong jr-foo-bao mah</p></div><button type="button" class="php" data-say="可以用支付宝吗？" data-lang="zh-CN" aria-label="Play Can I pay with Alipay?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">可以刷卡吗？</span></button><div class="phm"><p class="en">Can I pay by card?</p><p class="py">Kěyǐ shuākǎ ma?</p><p class=snd>Say: kuh-yee shwah-kah mah</p></div><button type="button" class="php" data-say="可以刷卡吗？" data-lang="zh-CN" aria-label="Play Can I pay by card?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">我扫你。</span></button><div class="phm"><p class="en">I’ll scan your code.</p><p class="py">Wǒ sǎo nǐ.</p><p class=snd>Say: waw saow nee</p></div><button type="button" class="php" data-say="我扫你。" data-lang="zh-CN" aria-label="Play I’ll scan your code." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">你扫我。</span></button><div class="phm"><p class="en">You scan my code.</p><p class="py">Nǐ sǎo wǒ.</p><p class=snd>Say: nee saow waw</p></div><button type="button" class="php" data-say="你扫我。" data-lang="zh-CN" aria-label="Play You scan my code." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">太贵了。</span></button><div class="phm"><p class="en">That’s too expensive.</p><p class="py">Tài guì le.</p><p class=snd>Say: tie gway luh</p></div><button type="button" class="php" data-say="太贵了。" data-lang="zh-CN" aria-label="Play That’s too expensive." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">便宜一点吧？</span></button><div class="phm"><p class="en">A little cheaper?</p><p class="py">Piányi yìdiǎn ba?</p><p class=snd>Say: pyen-yee ee-dyen bah</p></div><button type="button" class="php" data-say="便宜一点吧？" data-lang="zh-CN" aria-label="Play A little cheaper?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div></div><h3 class="phh" id="ph-hotel"><span>宿</span>Hotel</h3><div class="phg"><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">我有预订。</span></button><div class="phm"><p class="en">I have a reservation.</p><p class="py">Wǒ yǒu yùdìng.</p><p class=snd>Say: waw yo yoo-ding</p></div><button type="button" class="php" data-say="我有预订。" data-lang="zh-CN" aria-label="Play I have a reservation." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">可以寄存行李吗？</span></button><div class="phm"><p class="en">Can you keep our luggage?</p><p class="py">Kěyǐ jìcún xíngli ma?</p><p class=snd>Say: kuh-yee jee-tsoon shing-lee mah</p></div><button type="button" class="php" data-say="可以寄存行李吗？" data-lang="zh-CN" aria-label="Play Can you keep our luggage?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">Wi‑Fi密码是多少？</span></button><div class="phm"><p class="en">What’s the Wi‑Fi password?</p><p class="py">Wi‑Fi mìmǎ shì duōshao?</p><p class=snd>Say: wifi mee-mah shr dwaw-shaow</p></div><button type="button" class="php" data-say="Wi‑Fi密码是多少？" data-lang="zh-CN" aria-label="Play What’s the Wi‑Fi password?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">我们要退房。</span></button><div class="phm"><p class="en">We’d like to check out.</p><p class="py">Wǒmen yào tuìfáng.</p><p class=snd>Say: waw-mun yow tway-fahng</p></div><button type="button" class="php" data-say="我们要退房。" data-lang="zh-CN" aria-label="Play We’d like to check out." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div></div><h3 class="phh" id="ph-help"><span>急</span>Help</h3><div class="phg"><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">请帮帮我！</span></button><div class="phm"><p class="en">Please help me!</p><p class="py">Qǐng bāngbang wǒ!</p><p class=snd>Say: ching bahng-bahng waw</p></div><button type="button" class="php" data-say="请帮帮我！" data-lang="zh-CN" aria-label="Play Please help me!" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">我需要医生。</span></button><div class="phm"><p class="en">I need a doctor.</p><p class="py">Wǒ xūyào yīshēng.</p><p class=snd>Say: waw shoo-yow ee-shung</p></div><button type="button" class="php" data-say="我需要医生。" data-lang="zh-CN" aria-label="Play I need a doctor." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">请叫救护车。</span></button><div class="phm"><p class="en">Please call an ambulance.</p><p class="py">Qǐng jiào jiùhùchē.</p><p class=snd>Say: ching jyaow jyo-hoo-chuh</p></div><button type="button" class="php" data-say="请叫救护车。" data-lang="zh-CN" aria-label="Play Please call an ambulance." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">请报警。</span></button><div class="phm"><p class="en">Please call the police.</p><p class="py">Qǐng bàojǐng.</p><p class=snd>Say: ching bao-jing</p></div><button type="button" class="php" data-say="请报警。" data-lang="zh-CN" aria-label="Play Please call the police." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">医院在哪里？</span></button><div class="phm"><p class="en">Where is the hospital?</p><p class="py">Yīyuàn zài nǎlǐ?</p><p class=snd>Say: ee-ywen dzai nah-lee</p></div><button type="button" class="php" data-say="医院在哪里？" data-lang="zh-CN" aria-label="Play Where is the hospital?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">我的护照丢了。</span></button><div class="phm"><p class="en">I lost my passport.</p><p class="py">Wǒ de hùzhào diū le.</p><p class=snd>Say: waw duh hoo-jaow dyo luh</p></div><button type="button" class="php" data-say="我的护照丢了。" data-lang="zh-CN" aria-label="Play I lost my passport." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div></div><h3 class="phh" id="ph-basics"><span>礼</span>Polite basics</h3><div class="phg"><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">你好。</span></button><div class="phm"><p class="en">Hello.</p><p class="py">Nǐ hǎo.</p><p class=snd>Say: nee how</p></div><button type="button" class="php" data-say="你好。" data-lang="zh-CN" aria-label="Play Hello." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">谢谢。</span></button><div class="phm"><p class="en">Thank you.</p><p class="py">Xièxie.</p><p class=snd>Say: shyeh-shyeh</p></div><button type="button" class="php" data-say="谢谢。" data-lang="zh-CN" aria-label="Play Thank you." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">不客气。</span></button><div class="phm"><p class="en">You’re welcome.</p><p class="py">Bú kèqi.</p><p class=snd>Say: boo kuh-chee</p></div><button type="button" class="php" data-say="不客气。" data-lang="zh-CN" aria-label="Play You’re welcome." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">不好意思。</span></button><div class="phm"><p class="en">Excuse me / sorry (small things).</p><p class="py">Bù hǎoyìsi.</p><p class=snd>Say: boo how-ee-suh</p></div><button type="button" class="php" data-say="不好意思。" data-lang="zh-CN" aria-label="Play Excuse me / sorry (small things)." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">对不起。</span></button><div class="phm"><p class="en">I’m sorry.</p><p class="py">Duìbuqǐ.</p><p class=snd>Say: dway-boo-chee</p></div><button type="button" class="php" data-say="对不起。" data-lang="zh-CN" aria-label="Play I’m sorry." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">不要，谢谢。</span></button><div class="phm"><p class="en">No, thank you.</p><p class="py">Bú yào, xièxie.</p><p class=snd>Say: boo yow, shyeh-shyeh</p></div><button type="button" class="php" data-say="不要，谢谢。" data-lang="zh-CN" aria-label="Play No, thank you." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">我不会说中文。</span></button><div class="phm"><p class="en">I don’t speak Chinese.</p><p class="py">Wǒ bú huì shuō Zhōngwén.</p><p class=snd>Say: waw boo hway shwaw jong-wun</p></div><button type="button" class="php" data-say="我不会说中文。" data-lang="zh-CN" aria-label="Play I don’t speak Chinese." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">我听不懂。</span></button><div class="phm"><p class="en">I don’t understand.</p><p class="py">Wǒ tīng bu dǒng.</p><p class=snd>Say: waw ting boo dong</p></div><button type="button" class="php" data-say="我听不懂。" data-lang="zh-CN" aria-label="Play I don’t understand." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hans"><span class="zh">再见。</span></button><div class="phm"><p class="en">Goodbye.</p><p class="py">Zàijiàn.</p><p class=snd>Say: dzai-jyen</p></div><button type="button" class="php" data-say="再见。" data-lang="zh-CN" aria-label="Play Goodbye." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div></div><h3 class="phh" id="ph-hk"><span>港</span>Hong Kong (Cantonese)</h3><p class="phi">Hong Kong uses Cantonese and traditional characters. The pronunciation line uses Jyutping, where the numbers mark tones.</p><div class="phg"><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hant-HK"><span class="zh">唔該。</span></button><div class="phm"><p class="en">Thank you (for help or service) / excuse me.</p><p class="py">m4 goi1</p><p class=snd>Say: mm goy</p></div><button type="button" class="php" data-say="唔該。" data-lang="zh-HK" aria-label="Play Thank you (for help or service) / excuse me." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hant-HK"><span class="zh">多謝。</span></button><div class="phm"><p class="en">Thank you (for a gift).</p><p class="py">do1 ze6</p><p class=snd>Say: daw jeh</p></div><button type="button" class="php" data-say="多謝。" data-lang="zh-HK" aria-label="Play Thank you (for a gift)." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hant-HK"><span class="zh">我食齋。</span></button><div class="phm"><p class="en">I’m vegetarian.</p><p class="py">ngo5 sik6 zaai1</p><p class=snd>Say: ngaw sik jai</p></div><button type="button" class="php" data-say="我食齋。" data-lang="zh-HK" aria-label="Play I’m vegetarian." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hant-HK"><span class="zh">唔要肉。</span></button><div class="phm"><p class="en">No meat, please.</p><p class="py">m4 jiu3 juk6</p><p class=snd>Say: mm yiu yook</p></div><button type="button" class="php" data-say="唔要肉。" data-lang="zh-HK" aria-label="Play No meat, please." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hant-HK"><span class="zh">唔該埋單。</span></button><div class="phm"><p class="en">The bill, please.</p><p class="py">m4 goi1 maai4 daan1</p><p class=snd>Say: mm goy my dahn</p></div><button type="button" class="php" data-say="唔該埋單。" data-lang="zh-HK" aria-label="Play The bill, please." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="phc"><button type="button" class="phs" data-ph-show lang="zh-Hant-HK"><span class="zh">幾多錢？</span></button><div class="phm"><p class="en">How much is it?</p><p class="py">gei2 do1 cin2</p><p class=snd>Say: gay daw cheen</p></div><button type="button" class="php" data-say="幾多錢？" data-lang="zh-HK" aria-label="Play How much is it?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div></div><h3 class="phh" id="ph-learn"><span>学</span>Learn before you go</h3><p class="phi">Ten phrases cover most days. Play each one, say it back, then try it without looking.</p><ol class="phlr"><li><button type="button" class="php" data-say="你好。" data-lang="zh-CN" aria-label="Play Hello." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="lz" lang="zh-Hans">你好。</span><span class="lp">Nǐ hǎo. · <i>nee how</i></span><span class="le">Hello.</span></li><li><button type="button" class="php" data-say="谢谢。" data-lang="zh-CN" aria-label="Play Thank you." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="lz" lang="zh-Hans">谢谢。</span><span class="lp">Xièxie. · <i>shyeh-shyeh</i></span><span class="le">Thank you.</span></li><li><button type="button" class="php" data-say="不好意思。" data-lang="zh-CN" aria-label="Play Excuse me / sorry (small things)." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="lz" lang="zh-Hans">不好意思。</span><span class="lp">Bù hǎoyìsi. · <i>boo how-ee-suh</i></span><span class="le">Excuse me / sorry (small things).</span></li><li><button type="button" class="php" data-say="我吃素。" data-lang="zh-CN" aria-label="Play I’m vegetarian." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="lz" lang="zh-Hans">我吃素。</span><span class="lp">Wǒ chī sù. · <i>waw chr soo</i></span><span class="le">I’m vegetarian.</span></li><li><button type="button" class="php" data-say="不要肉。" data-lang="zh-CN" aria-label="Play No meat, please." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="lz" lang="zh-Hans">不要肉。</span><span class="lp">Bú yào ròu. · <i>boo yow roe</i></span><span class="le">No meat, please.</span></li><li><button type="button" class="php" data-say="我要这个。" data-lang="zh-CN" aria-label="Play I’ll have this one (point)." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="lz" lang="zh-Hans">我要这个。</span><span class="lp">Wǒ yào zhège. · <i>waw yow jer-guh</i></span><span class="le">I’ll have this one (point).</span></li><li><button type="button" class="php" data-say="多少钱？" data-lang="zh-CN" aria-label="Play How much is it?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="lz" lang="zh-Hans">多少钱？</span><span class="lp">Duōshao qián? · <i>dwaw-shaow chyen</i></span><span class="le">How much is it?</span></li><li><button type="button" class="php" data-say="买单。" data-lang="zh-CN" aria-label="Play The bill, please." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="lz" lang="zh-Hans">买单。</span><span class="lp">Mǎidān. · <i>my dahn</i></span><span class="le">The bill, please.</span></li><li><button type="button" class="php" data-say="请带我去这里。" data-lang="zh-CN" aria-label="Play Please take me here (show the address)." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="lz" lang="zh-Hans">请带我去这里。</span><span class="lp">Qǐng dài wǒ qù zhèlǐ. · <i>ching dye waw chew jer-lee</i></span><span class="le">Please take me here (show the address).</span></li><li><button type="button" class="php" data-say="洗手间在哪里？" data-lang="zh-CN" aria-label="Play Where is the restroom?" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="lz" lang="zh-Hans">洗手间在哪里？</span><span class="lp">Xǐshǒujiān zài nǎlǐ? · <i>she-show-jyen dzai nah-lee</i></span><span class="le">Where is the restroom?</span></li></ol><ul class="pht"><li>Mandarin has four tones, and the marks in the pinyin show them. If you get a tone wrong, people usually still understand, especially when you point at the card too.</li><li>Before you fly, download Chinese for offline use in Apple Translate or Google Translate. Both work offline in China without a VPN, so you can type or speak anything that isn’t here.</li><li>In Hong Kong, people speak Cantonese, and many also speak English. Mandarin is understood in most shops and hotels.</li></ul><p class="phi phvoice" hidden></p><div class="phf" id="phf" role="dialog" aria-modal="true" aria-label="Phrase, full screen" hidden><div class="phf-zh"></div><div class="phf-py"></div><div class="phf-en"></div><div class="phf-b"><button type="button" class="phf-say" hidden>Play</button><button type="button" class="phf-x">Close</button></div></div></div></div></main>
+<footer class="band"><div class="wrap">Phrases are Mandarin in simplified characters, except the Hong Kong section. Pinyin shows the tones; the “Say” line is a rough guide. Played audio uses your phone’s own Chinese voice.</div></footer>
+<script>/* Amap app links */(function(){
+var ua=navigator.userAgent||'',os=/iPhone|iPad|iPod/.test(ua)?'ios':/Android/.test(ua)?'and':'';
+window.AMAPP=function(u){if(!os)return u;var x;try{x=new URL(u)}catch(e){return u}
+ if(x.hostname!=='uri.amap.com'||x.pathname!=='/search')return u;
+ var k=x.searchParams.get('keyword')||'',c=(x.searchParams.get('city')||'').replace(/市$/,''),ce=x.searchParams.get('center');
+ if(!k)return u;if(c&&k.indexOf(c)<0)k=c+' '+k;
+ var b='';if(ce){var g=ce.split(',').map(Number);if(g.length===2&&isFinite(g[0])&&isFinite(g[1])){var d=.03;b='&lat1='+(g[1]+d).toFixed(5)+'&lon1='+(g[0]-d).toFixed(5)+'&lat2='+(g[1]-d).toFixed(5)+'&lon2='+(g[0]+d).toFixed(5)}}
+ var dev=b&&x.searchParams.get('coordinate')!=='gaode'?1:0;
+ return os==='ios'?'iosamap://poi?sourceApplication=chinatrip&name='+encodeURIComponent(k)+b+'&dev='+dev
+  :'androidamap://poi?sourceApplication=chinatrip&keywords='+encodeURIComponent(k)+b+'&dev='+dev};
+if(os)document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://uri.amap.com/search"]');
+ if(!a||a.hasAttribute('data-web'))return;var h=window.AMAPP(a.href);if(h!==a.href)a.setAttribute('href',h)},true);
+})();</script><script>
+(function(){
+const E={"of":{"of":{"city":["City cold","Cozy city layers","Take the mid layer off indoors, where it’s heated."],"hike":["Warm hiking","Warm, comfy hiking layers","Layers come off on the climbs and go back on at the top."],"night":["Night out","Dark jeans and a nice jacket, or dressier",""],"freeze":["Deep freeze","Full winter, bundle up","Keep your phone in an inside pocket; the cold drains batteries fast."],"damp":["Damp chill","Easy layers for grey, damp days","Damp cold feels colder than the number, and some places are barely heated."],"trail":["Hiking cold","Warm hiking layers for the peaks","Colder and sometimes icy up on the peaks, and the mist rolls in fast."],"mild":["Mild","Relaxed and light","The warm jacket can stay in the bag."]},"bag":{"wear":"Worn on travel days","side":"Side pack","back":"Backpack","carry":"Carry-on","checked":"Checked bag","phone":"Phone"},"d":[[{"o":"city","w":"From landing","a":"Arrival and dinner by the hotel","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Beijing",3,-7,38,20]],"t":"The down coat is on the Taobao order to the Beijing hotel, so collect it at check-in."}],[{"o":"city","w":"All day","a":"Lama Temple, hutongs, Jingshan at sunset","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Beijing",3,-7,38,20]],"t":"Jingshan at sunset gets cold fast. Add the thermal top if you feel the cold."}],[{"o":"hike","w":"Morning to afternoon","a":"Mutianyu Great Wall","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Down coat","wear"],["Comfortable trousers","checked"],["Walking shoes with grip","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"],["Neck gaiter for the wind","checked"]],"wx":[["Beijing",3,-7,38,20]],"x":[["Snacks","back"],["Water bottle","back"]]},{"o":"night","w":"Evening","a":"Ganges dinner and the Chimney bar","it":[["Smarter outfit","checked"],["Down coat over it","wear"],["Warm hat","checked"],["Gloves","checked"]],"wx":[["Beijing",3,-7,38,20]],"ch":"Change at the hotel in the break from about 16:30."}],[{"o":"city","w":"All day","a":"Forbidden City, Shichahai","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Beijing",3,-7,38,20]],"t":"Lots of time outside at the Forbidden City. Add the thermal top on a windy day."}],[{"o":"city","w":"All day","a":"Fly to Shanghai, the Bund at night","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Beijing",3,-7,38,20],["Shanghai",11,2,51,36]],"t":"Wear the coat on the plane rather than packing it. Shanghai is milder and damp. Swimsuit if you try the pool or spa.","x":[["Swimsuit","checked"]]}],[{"o":"city","w":"Morning and afternoon","a":"Free morning and lunch","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Shanghai",11,2,51,36]]},{"o":"night","w":"Evening","a":"Skyline dinner and the club in Puxi","it":[["Smarter outfit","checked"],["Down coat over it","wear"],["Warm hat","checked"],["Gloves","checked"]],"wx":[["Shanghai",11,2,51,36]],"ch":"Change at the hotel in the break, 13:30 to about 16:15.","t":"Home around 2am, so keep the coat for the late walk."}],[{"o":"city","w":"All day","a":"Rest day","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Shanghai",8,1,46,33]],"t":"Swimsuit if you go to the spa.","x":[["Swimsuit","checked"]]}],[{"o":"city","w":"All day","a":"Your track, Zhangyuan, dinner and cocktails","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Shanghai",8,1,46,33]]}],[{"o":"city","w":"Morning to early afternoon","a":"Maglev and the flight to Harbin","it":[["Down coat","wear"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Warm trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves with liners","checked"]],"wx":[["Shanghai",8,1,46,33]],"t":"Wear the coat on the plane rather than packing it."},{"o":"freeze","w":"From about 16:00","a":"St. Sophia at dusk, Central Street, ice lanterns","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Warm trousers","checked"],["Heavy coat","wear"],["Insulated boots","wear"],["Wool socks","checked"],["Hat over the ears","checked"],["Neck gaiter or face cover","checked"],["Gloves with liners","checked"],["Hand and foot warmers","checked"]],"wx":[["Harbin",-13,-25,9,-12]],"ch":"Put the thermals and mid layer on at the hotel at about 15:30, then change into the coats, pants and boots at the cold-gear pickup.","x":[["Ice cleats","checked"]]}],[{"o":"freeze","w":"All day","a":"River carnival, then Ice and Snow World","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Warm trousers","checked"],["Heavy coat","wear"],["Insulated boots","wear"],["Wool socks","checked"],["Hat over the ears","checked"],["Neck gaiter or face cover","checked"],["Gloves with liners","checked"],["Hand and foot warmers","checked"]],"wx":[["Harbin",-13,-25,9,-12]],"t":"Put fresh hand and foot warmers in during the hotel break, 14:00 to 16:15.","x":[["Ice cleats","checked"],["Insulated over-trousers","checked"],["Rechargeable hand warmer","back"]]}],[{"o":"freeze","w":"Morning to the airport","a":"Harbin hotel to the airport","it":[["Heavy coat","wear"],["Insulated boots","wear"],["Hat over the ears","checked"],["Gloves with liners","checked"]],"wx":[["Harbin",-13,-25,9,-12]],"t":"Just the outer layers for the short trip."},{"o":"damp","w":"From landing","a":"Chengdu, dinner at Mi Xun","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chengdu",10,2,49,36]],"ch":"Switch to the jacket and walking shoes at the Chengdu hotel, and pack the Harbin layers away."}],[{"o":"damp","w":"All day","a":"Panda Base, hot pot, night cruise","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chengdu",10,2,49,36]],"t":"Wear the hot pot top to dinner; the smell sticks.","x":[["A top you don’t mind smelling of hot pot","checked"]]}],[{"o":"damp","w":"All day","a":"Train to Chongqing, dinner","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chengdu",10,2,49,36],["Chongqing",10,6,49,42]]}],[{"o":"damp","w":"All day","a":"Hot pot, Hongyadong, river cruise","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chongqing",10,6,49,42]],"t":"Wear the hot pot top to dinner; the smell sticks. Keep the mid layer for the windy cruise.","x":[["A top you don’t mind smelling of hot pot","checked"]]}],[{"o":"damp","w":"All day","a":"Liziba, the 8D city walk, group dinner","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chongqing",10,6,49,42]],"t":"Lots of stairs, so wear the shoes with grip."}],[{"o":"trail","w":"All day","a":"Yuanjiajie, Tianzi rim, Pullman hot spring","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Warm jacket","checked"],["Rain shell for the mist","checked"],["Comfortable trousers","checked"],["Walking shoes with grip","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves","checked"]],"wx":[["Zhangjiajie",10,3,49,37]],"t":"The train is at 7:12, so lay it out the night before.","g":"Zhangjiajie group","x":[["Snacks","back"],["Water bottle","back"],["Swimsuit","checked"]]},{"o":"damp","w":"All day","a":"Free day in Chongqing","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chongqing",10,6,49,42]],"g":"Chongqing group"}],[{"o":"trail","w":"All day","a":"Ten-Mile Gallery, Golden Whip Stream, train back","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Warm jacket","checked"],["Rain shell for the mist","checked"],["Comfortable trousers","checked"],["Walking shoes with grip","checked"],["Wool socks","checked"],["Warm hat","checked"],["Gloves","checked"]],"wx":[["Zhangjiajie",10,3,49,37]],"g":"Zhangjiajie group","x":[["Snacks","back"],["Water bottle","back"]]},{"o":"damp","w":"All day","a":"Free morning, dinner near the hotel","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chongqing",10,6,49,42]],"g":"Chongqing group"}],[{"o":"damp","w":"Morning","a":"Flight from Chongqing","it":[["Warm jacket","checked"],["Fleece or wool mid layer","checked"],["Long-sleeve top","checked"],["Trousers","checked"],["Walking shoes","checked"],["Wool socks","checked"],["Small umbrella","checked"]],"wx":[["Chongqing",10,6,49,42]]},{"o":"mild","w":"From landing","a":"Hong Kong","it":[["T-shirt and light jacket","checked"],["Trousers","checked"],["Walking shoes","checked"]],"wx":[["Hong Kong",19,14,65,56]],"ch":"Swap to the light layer once you have your bags in Hong Kong."}],[{"o":"mild","w":"Morning","a":"Flight from Hong Kong","it":[["T-shirt and light jacket","checked"],["Trousers","checked"],["Walking shoes","checked"]],"wx":[["Hong Kong",19,14,65,56]],"t":"Keep the coat in your carry-on for landing in Sapporo."},{"o":"freeze","w":"From landing","a":"Bus to Niseko, check in","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Warm trousers","checked"],["Heavy coat","wear"],["Insulated boots","wear"],["Wool socks","checked"],["Hat over the ears","checked"],["Neck gaiter or face cover","checked"],["Gloves with liners","checked"],["Hand and foot warmers","checked"]],"wx":[["Niseko",-4,-8,25,17]],"ch":"Put the coat, hat and gloves on before you leave the airport.","x":[["Ice cleats","checked"]]}],[{"o":"freeze","w":"All day","a":"Skiing, après in Hirafu, dinner at Melt","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Warm trousers","checked"],["Heavy coat","wear"],["Insulated boots","wear"],["Wool socks","checked"],["Hat over the ears","checked"],["Neck gaiter or face cover","checked"],["Gloves with liners","checked"],["Hand and foot warmers","checked"]],"wx":[["Niseko",-4,-8,25,17]],"t":"Ski jacket, ski pants, goggles and helmet go on top of the thermals; rent them at the base if you aren’t bringing them.","x":[["Rechargeable hand warmer","back"]]}],[{"o":"freeze","w":"All day","a":"Morning ski, then the flight to Tokyo","it":[["Thermal top and bottoms","checked"],["Fleece mid layer","checked"],["Warm trousers","checked"],["Heavy coat","wear"],["Insulated boots","wear"],["Wool socks","checked"],["Hat over the ears","checked"],["Neck gaiter or face cover","checked"],["Gloves with liners","checked"],["Hand and foot warmers","checked"]],"wx":[["Niseko",-4,-8,25,17]],"t":"Wear the coat on the plane rather than packing it."}]]},"city":{"bj":{"n":"Beijing","post":"emb"},"sh":{"n":"Shanghai","post":"sh"},"hb":{"n":"Harbin","post":"sy","note":"Harbin is covered by the consulate in Shenyang, about 550 km away. Call before going."},"cd":{"n":"Chengdu","post":"cd"},"cq":{"n":"Chongqing","post":"cd","note":"Chongqing is covered by the consulate in Chengdu. Call before going."},"zj":{"n":"Zhangjiajie","post":"emb","note":"Hunan is covered by the embassy in Beijing. Call first."},"hk":{"n":"Hong Kong","post":"hk","hk":1},"jp":{"n":"Niseko","post":"sap","jp":1,"note":"Visits are by appointment. After hours, the U.S. Embassy in Tokyo answers."}},"post":{"emb":{"n":"U.S. Embassy Beijing","cn":"美国驻华大使馆","ca":"北京市朝阳区安家楼路55号","a":"55 Anjialou Road, Chaoyang District, Beijing","tel":"+86 10 8531 4000","ah":"+86 10 8531 4000"},"sh":{"n":"U.S. Consulate General Shanghai, American Citizen Services","cn":"美国驻上海总领事馆 美国公民服务处","ca":"上海市南京西路1038号梅龙镇广场8楼","a":"Westgate Mall, 8th floor, 1038 Nanjing West Road, Shanghai","tel":"+86 21 3217 4650","ah":"+86 21 3217 4650"},"sy":{"n":"U.S. Consulate General Shenyang","cn":"美国驻沈阳总领事馆","ca":"沈阳市和平区十四纬路52号","a":"52 14th Wei Road, Heping District, Shenyang","tel":"+86 24 2322 1198","ah":"+86 24 2322 1198"},"cd":{"n":"U.S. Consulate General Chengdu","cn":"美国驻成都总领事馆","ca":"成都市领事馆路4号","a":"4 Lingshiguan Road, Section 4, Renmin South Road, Chengdu","tel":"+86 28 8558 3992","ah":"+86 10 8531 4000"},"sap":{"n":"U.S. Consulate General Sapporo","cn":"在札幌米国総領事館","ca":"札幌市中央区北1条西28丁目","a":"Kita 1-jo Nishi 28-chome, Chuo-ku, Sapporo","tel":"+81 11 641 1115","ah":"+81 3 3224 5000"},"hk":{"n":"U.S. Consulate General Hong Kong & Macau","cn":"美国驻香港总领事馆","ca":"香港中环花园道26号","a":"26 Garden Road, Central, Hong Kong","tel":"+852 2841 2211","ah":"+852 2523 9011"}},"nums":[["110","Police","报警"],["120","Ambulance","急救"],["119","Fire","火警"]],"numsHK":[["999","Police, ambulance, fire","紧急"]],"numsJP":[["110","Police","警察"],["119","Ambulance and fire","救急・消防"]],"ph":[["我需要看医生。","I need a doctor."],["请帮我叫救护车。","Please call an ambulance for me."],["请帮我报警。","Please call the police for me."],["请带我去最近的医院。","Please take me to the nearest hospital."],["我是美国公民，请帮我联系美国大使馆。","I am a U.S. citizen. Please help me contact the U.S. Embassy."],["我迷路了，请帮我回酒店。","I am lost. Please help me get back to my hotel."],["我吃素：不吃肉、鱼、海鲜，也不要用肉汤。鸡蛋可以吃。","I am vegetarian: no meat, fish or seafood, and no meat broth. Eggs are fine."]],"hotel":{"hotel-bj":{"id":"hotel-bj","n":"Conrad Beijing","cn":"北京康莱德酒店","ca":"北京市朝阳区东三环北路29号","a":"29 East 3rd Ring Rd North, Chaoyang (东三环北路29号)","nb":""},"hotel-sh":{"id":"hotel-sh","n":"Regent Shanghai Pudong","cn":"上海浦东丽晶酒店","ca":"上海市浦东新区世纪大道210号","a":"210 Century Ave, Pudong (世纪大道210号)","nb":""},"hotel-hrb":{"id":"hotel-hrb","n":"Hotel Indigo Harbin Central Avenue","cn":"哈尔滨中央大街英迪格酒店","ca":"哈尔滨市道里区中央大街259号","a":"259 Central Avenue, Daoli","nb":""},"hotel-cd":{"id":"hotel-cd","n":"voco Chengdu Chunxi Road","cn":"成都春熙路voco酒店","ca":"成都市锦江区东大街上东大街段9号","a":"No. 9 Shangdongdajie Section, Dongda Street, Jinjiang (near Chunxi Road)","nb":""},"hotel-zjj":{"id":"hotel-zjj","n":"Pullman Zhangjiajie","cn":"张家界京武雅高铂尔曼酒店","ca":"张家界市武陵源区高云路188号","a":"188 Gaoyun Rd, Wulingyuan","nb":"Not booked yet as of Dec 16"}},"days":[{"n":"Sat Dec 26","c":"bj","side":null,"ho":[["","hotel-bj"]]},{"n":"Sun Dec 27","c":"bj","side":null,"ho":[["","hotel-bj"]]},{"n":"Mon Dec 28","c":"bj","side":null,"ho":[["","hotel-bj"]]},{"n":"Tue Dec 29","c":"bj","side":null,"ho":[["","hotel-bj"]]},{"n":"Wed Dec 30","c":"sh","side":null,"ho":[["","hotel-sh"]]},{"n":"Thu Dec 31","c":"sh","side":null,"ho":[["","hotel-sh"]]},{"n":"Fri Jan 1","c":"sh","side":null,"ho":[["","hotel-sh"]]},{"n":"Sat Jan 2","c":"sh","side":null,"ho":[["","hotel-sh"]]},{"n":"Sun Jan 3","c":"hb","side":null,"ho":[["","hotel-hrb"]]},{"n":"Mon Jan 4","c":"hb","side":null,"ho":[["","hotel-hrb"]]},{"n":"Tue Jan 5","c":"cd","side":null,"ho":[["","hotel-cd"]]},{"n":"Wed Jan 6","c":"cd","side":null,"ho":[["","hotel-cd"]]},{"n":"Thu Jan 7","c":"cq","side":null,"ho":[["","cq"]]},{"n":"Fri Jan 8","c":"cq","side":null,"ho":[["","cq"]]},{"n":"Sat Jan 9","c":"cq","side":null,"ho":[["","cq"]]},{"n":"Sun Jan 10","c":"cq","side":"zj","ho":[["Zhangjiajie (3)","hotel-zjj"],["Chongqing (5)","cq"]]},{"n":"Mon Jan 11","c":"cq","side":"zj","ho":[["","cq"]]},{"n":"Tue Jan 12","c":"hk","side":null,"ho":[["","hk"]]},{"n":"Wed Jan 13","c":"jp","side":null,"ho":[["","jp"]]},{"n":"Thu Jan 14","c":"jp","side":null,"ho":[["","jp"]]},{"n":"Fri Jan 15","c":"jp","side":null,"ho":[["","tk"]]}],"noh":{"cq":"Chongqing hotel not booked yet","hk":"Hong Kong stay not planned yet","jp":"Moxy Niseko Village, not booked as of your Dec 9 notes","tk":"Tokyo hotel not booked yet"},"wx":{"bj":{"12":[3,-7,38,20],"1":[2,-9,35,15]},"sh":{"12":[11,2,51,36],"1":[8,1,46,33]},"hb":{"12":[-10,-20,14,-5],"1":[-13,-25,9,-12]},"cd":{"12":[11,4,51,40],"1":[10,2,49,36]},"cq":{"12":[11,7,52,45],"1":[10,6,49,42]},"zj":{"12":[12,5,54,41],"1":[10,3,49,37]},"hk":{"12":[21,15,69,60],"1":[19,14,65,56]},"jp":{"12":[-4,-8,25,17],"1":[-4,-8,25,17]}},"wear":{"bj":"Dry and freezing at night. Warm coat, hat and gloves.","sh":"Damp and chilly, near freezing at night. Warm layers and a rain jacket.","hb":"Far below freezing all day. Thermals, insulated boots, a face cover and hand warmers. Keep your phone warm; batteries die fast.","cd":"Grey and damp with little sun. Layers and a warm jacket; some indoor places are barely heated.","cq":"Grey, damp and often misty. Layers, a light rain jacket and good shoes for the stairs.","zj":"Cool and often misty, and colder, sometimes icy, up on the peaks. Warm layers and grippy shoes.","hk":"Mild and mostly dry. A light jacket for the evening.","jp":"Below freezing all day, with snow most days. Ski layers on the hill, and the full winter coat and boots in the village."},"fc":{"bj":"101010100","sh":"101020100","hb":"101050101","cd":"101270101","cq":"101040100","zj":"101251101","hk":"101320101","jp":""},"aw":{"bj":"https://www.accuweather.com/en/cn/beijing/101924/daily-weather-forecast/101924","sh":"https://www.accuweather.com/en/cn/shanghai/106577/daily-weather-forecast/106577","hb":"https://www.accuweather.com/en/cn/harbin/102669/daily-weather-forecast/102669","cd":"https://www.accuweather.com/en/cn/chengdu/106774/daily-weather-forecast/106774","cq":"https://www.accuweather.com/en/cn/chongqing/102144/daily-weather-forecast/102144","zj":"https://www.accuweather.com/en/cn/zhangjiajie/1775661/daily-weather-forecast/1775661","hk":"https://www.accuweather.com/en/hk/hong-kong/1123655/daily-weather-forecast/1123655","jp":"https://www.accuweather.com/en/jp/niseko-cho/217815/daily-weather-forecast/217815"},"fx":{"Dec 26":{"bj":[30,13,"Windy and chilly, plenty of sun"]},"Dec 27":{"bj":[37,22,"Hazy sun"]},"Dec 28":{"bj":[40,14,"Hazy sunshine"]},"Dec 29":{"bj":[40,16,"Hazy sunshine"]},"Dec 30":{"bj":[37,22,"Mostly cloudy"],"sh":[54,46,"Turning cloudy, 25% chance of rain"]},"Dec 31":{"sh":[52,29,"Cloudy"]},"Jan 1":{"sh":[38,19,"Sunny and colder"]},"Jan 2":{"sh":[44,27,"Plenty of sun"]},"Jan 3":{"sh":[51,37,"Sunny"],"hb":[2,-12,"Mostly sunny and bitterly cold"]},"Jan 4":{"hb":[18,-1,"Cloudy, morning flurries, afternoon snow, 62% chance"]},"Jan 5":{"hb":[15,-4,"Clouds giving way to sun"],"cd":[53,37,"Sunny"]},"Jan 6":{"cd":[51,35,"Mostly cloudy"]},"Jan 7":{"cd":[51,32,"Plenty of sunshine"],"cq":[55,36,"Plenty of sunshine"]},"Jan 8":{"cq":[56,36,"Plenty of sunshine"]},"Jan 9":{"cq":[56,37,"More sun than clouds, 20% chance of rain"]}},"fxas":"Dec 25"};window.EMD=E;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=`.em-s,.em-f,.em-b,.em-hp{--e-paper:#fbfbf9;--e-ink:#151515;--e-card:#fff;--e-line:#e6e3dc;--e-mute:#62625e;--e-red:#c8231b;--e-serif:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;--e-sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--e-brush:"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi","Songti SC",serif;color-scheme:light}
+@media (prefers-color-scheme:dark){.em-s,.em-f,.em-hp{--e-paper:#131312;--e-ink:#efede7;--e-card:#1c1c1a;--e-line:#33322e;--e-mute:#aeaca5;color-scheme:dark}}
+.em-b{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 6px;border-radius:999px;border:0;background:var(--e-ink);color:var(--e-paper);font:600 15px/1 var(--e-sans);box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer}
+.em-b span{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--e-red);color:#fff;font:400 20px/1 var(--e-brush)}
+.em-s{position:fixed;inset:0;z-index:80;background:var(--e-paper);color:var(--e-ink);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:none;font:16px/1.5 var(--e-sans);-webkit-text-size-adjust:100%}
+.em-s.on{display:block}.em-s *,.em-f *{box-sizing:border-box}
+.em-s button,.em-f button{font:inherit;color:inherit;cursor:pointer}
+.em-top{padding-top:6px;position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 6px 4px;background:var(--e-paper);border-bottom:1px solid var(--e-line)}
+.em-top button{min-height:48px;padding:0 12px;border:0;background:none;font-weight:600;font-size:16px}
+.em-top h2{margin:0;padding-right:8px;font:700 19px/1 var(--e-serif);display:flex;align-items:center;gap:8px}
+.em-top h2 i{font:normal 400 22px/1 var(--e-brush);color:var(--e-red)}
+.em-w{max-width:520px;margin:0 auto;padding:14px 18px 48px;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.em-ctx{color:var(--e-mute);font-size:15px;line-height:44px}
+.em-ctx b{color:var(--e-ink);font-weight:600}
+.em-ctx button{display:inline;margin-left:4px;padding:12px 4px;border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--e-ink);font-weight:600}
+.em-pick{margin:4px 0 0;padding:8px 0 4px;border-top:1px solid var(--e-line)}
+.em-pick[hidden]{display:none}
+.em-pick div{display:flex;flex-wrap:wrap;gap:0 2px;align-items:center}
+.em-pick button{min-height:44px;padding:0 10px;border:0;background:none;border-radius:8px;font-size:15px}
+.em-pick button[aria-pressed=true]{background:var(--e-ink);color:var(--e-paper);font-weight:600}
+.em-pick .dy{justify-content:space-between;margin-top:4px}
+.em-pick .dy span{font-weight:600}
+.em-pick .dy button{font-size:20px;min-width:48px}
+.em-calls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 10px}
+.em-calls.one{grid-template-columns:1fr}
+.em-gl{margin:16px 2px -8px;font-weight:700;font-size:14px;color:var(--e-ink)}
+.em-gl+.em-calls{margin-top:14px}
+.em-call{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;padding:10px 4px;border-radius:14px;background:var(--e-red);color:#fff;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
+.em-call:active{filter:brightness(.9)}
+.em-call b{font:700 34px/1 var(--e-sans);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.em-call span{margin-top:8px;font-weight:600;font-size:15px;line-height:1.2}
+.em-call small{font:400 13px/1.2 var(--e-serif);opacity:.9;margin-top:2px}
+.em-note{margin:0 2px;color:var(--e-mute);font-size:14.5px}
+.em-sl{display:flex;align-items:center;gap:10px;margin:34px 0 12px}
+.em-sl i{display:flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border:1.5px solid var(--e-ink);border-radius:50%;font:normal 400 17px/1 var(--e-brush)}
+.em-sl b{font:600 15px var(--e-sans)}
+.em-card{background:var(--e-card);border:1px solid var(--e-line);border-radius:16px;padding:18px 18px 16px;margin-bottom:16px}
+.em-card .lb{margin:0 0 6px;color:var(--e-mute);font-size:14px}
+.em-card .zh{margin:0;font:700 25px/1.3 var(--e-serif);overflow-wrap:anywhere}
+.em-card .ca{margin:6px 0 0;font:400 17px/1.45 var(--e-serif);overflow-wrap:anywhere}
+.em-card .en{margin:8px 0 0;color:var(--e-mute);font-size:15px}
+.em-card .x{margin:10px 0 0;color:var(--e-mute);font-size:14.5px}
+.em-card hr{border:0;border-top:1px solid var(--e-line);margin:14px -18px}
+.em-drv{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:16px;border:1.5px solid var(--e-ink);border-radius:999px;background:transparent;font-weight:600!important;font-size:16px!important}
+.em-tel{display:flex;align-items:center;justify-content:space-between;min-height:52px;color:var(--e-ink);text-decoration:none;border-top:1px solid var(--e-line)}
+.em-tel:first-of-type{border-top:0}
+.em-tel span{color:var(--e-mute);font-size:15px}
+.em-tel b{font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:3px;font-variant-numeric:tabular-nums}
+.em-ph{background:var(--e-card);border:1px solid var(--e-line);border-radius:16px;overflow:hidden}
+.em-ph button{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 16px;border:0;border-top:1px solid var(--e-line);background:none;text-align:left}
+.em-ph button:first-child{border-top:0}
+.em-ph button div{flex:1}
+.em-ph button b{display:block;font:600 20px/1.35 var(--e-serif)}
+.em-ph button span{display:block;color:var(--e-mute);font-size:14.5px;margin-top:2px}
+.em-ph button i{font-style:normal;font-size:22px;color:var(--e-mute)}
+.em-back{display:block;width:100%;min-height:52px;margin:36px 0 0;border:1.5px solid var(--e-ink);border-radius:999px;background:transparent;font-weight:600!important}
+.em-src{margin:14px 2px 0;color:var(--e-mute);font-size:13.5px;text-align:center}
+.em-f{position:fixed;inset:0;z-index:90;background:var(--e-paper);color:var(--e-ink);display:none;overflow:hidden;font-family:var(--e-sans)}
+.em-f.on{display:block}
+.em-ft{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;gap:6px;padding:6px 8px;justify-content:space-between;border-bottom:1px solid var(--e-line);background:var(--e-paper)}
+.em-ft span{display:flex;gap:4px}
+.em-ft button{min-height:48px;min-width:48px;padding:0 12px;border:0;border-radius:999px;background:none;font-weight:600;font-size:16px}
+.em-fi{position:absolute;left:0;right:0;top:calc(61px + env(safe-area-inset-top,0px));bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px 22px 28px;overflow-y:auto}
+.em-f.rot .em-fi{top:50%;left:50%;right:auto;bottom:auto;width:calc(100vh - 80px);height:calc(100vw - 16px);transform:translate(-50%,-50%) rotate(90deg);margin-top:30px}
+.em-fi p{margin:0 0 14px;color:var(--e-mute);font-size:17px}
+.em-fi .big{font:700 calc(var(--z,1)*clamp(38px,11.5vw,84px))/1.25 var(--e-serif);overflow-wrap:anywhere}
+.em-f.rot .em-fi .big{font-size:calc(var(--z,1)*clamp(38px,11vh,100px))}
+.em-fi .sm{margin-top:18px;font:400 calc(var(--z,1)*clamp(22px,6.2vw,34px))/1.45 var(--e-serif);overflow-wrap:anywhere}
+.em-f.rot .em-fi .sm{font-size:calc(var(--z,1)*clamp(22px,6vh,40px))}
+.em-fi .en{margin-top:18px;font-size:16px;color:var(--e-mute)}
+@supports (padding:env(safe-area-inset-top)){.em-top,.em-ft{padding-top:calc(6px + env(safe-area-inset-top,0px))}}
+.em-hp{position:fixed;inset:0;z-index:82;display:none;align-items:flex-end;justify-content:center;background:rgba(10,10,10,.45)}
+.em-hp.on{display:flex}
+.em-hpw{position:relative;width:min(560px,100%);max-height:88vh;overflow-y:auto;background:var(--e-paper);color:var(--e-ink);border-radius:18px 18px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px));font:16px/1.5 var(--e-sans);box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+@media (min-width:700px){.em-hp{align-items:center}.em-hpw{border-radius:18px}}
+.em-hpt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.em-hpt b{font-size:17px}.em-hpt small{display:block;color:var(--e-mute);font-size:13.5px;font-weight:400}
+.em-hpx{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--e-line);background:var(--e-card);font-size:20px;line-height:1}
+.em-hpc{background:var(--e-card);border:1px solid var(--e-line);border-radius:14px;padding:14px 16px;margin-top:10px}
+.em-hpc .lb{margin:0 0 4px;color:var(--e-mute);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.em-hpc .zh{margin:0;font:700 clamp(28px,8vw,40px)/1.25 var(--e-serif);overflow-wrap:anywhere}
+.em-hpc .ca{margin:8px 0 0;font:500 clamp(20px,5.6vw,26px)/1.4 var(--e-serif);overflow-wrap:anywhere}
+.em-hpc .en{margin:10px 0 0;color:var(--e-mute);font-size:15px}
+.em-hpc .nb{margin:8px 0 0;color:var(--e-red);font-size:14px;font-weight:600}
+.em-hpc .em-drv{margin-top:12px}
+.em-hp .em-hpn{margin:0;color:var(--e-mute)}
+.em-of .em-hpt b{font-size:17px}
+.em-ofs{background:var(--e-card);border:1px solid var(--e-line);border-radius:14px;padding:13px 15px;margin-top:10px}
+.em-ofs .lb{margin:0;color:var(--e-mute);font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.em-ofs .lb i{font-style:normal;color:var(--e-ink)}
+.em-ofs h3{margin:3px 0 0;font:700 20px/1.2 var(--e-serif)}
+.em-ofs .vi{margin:2px 0 0;font-size:14.5px;font-weight:500}
+.em-ofs .tp{margin:2px 0 0;color:var(--e-mute);font-size:13px}
+.em-ofs ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.em-ofs li{font-size:13.5px;line-height:1.25;padding:5px 9px;border-radius:999px;background:var(--e-paper);border:1px solid var(--e-line)}
+.em-ofs li.ex{background:var(--e-card);border-style:dashed}
+.em-ofs .bg{margin:10px 0 0;font-size:13px;color:var(--e-mute);line-height:1.45}
+.em-ofs .bg b{color:var(--e-ink);font-weight:600}
+.em-ofs .tip{margin:8px 0 0;font-size:13.5px;line-height:1.45}
+.em-ofc{display:flex;gap:8px;align-items:flex-start;margin:10px 2px 0;padding:9px 12px;border-radius:12px;background:rgba(200,35,27,.1);color:var(--e-red);font-size:14px;font-weight:600;line-height:1.4}
+.em-ofc span{flex:none}
+.em-off{margin:12px 2px 0;font-size:12.5px;color:var(--e-mute)}
+.em-off a{color:var(--e-ink);font-weight:600}
+
+@media print{.em-b{display:none}}`;
+let st=null,stack=[],Z=1;
+function chinaIdx(){const q=(location.search.match(/[?&]now=([\d\-T:]+)/)||[])[1];const n=q?new Date(q+':00Z'):new Date(Date.now()+8*3600e3);const y=n.getUTCFullYear(),m=n.getUTCMonth()+1,d=n.getUTCDate();if(y===2026&&m===12&&d>=26)return d-26;if(y===2027&&m===1&&d<=15)return d+5;return -1}
+function dayIdx(){const i=chinaIdx();if(i>=0)return i;try{if(typeof window.emDay==='function'){const k=window.emDay();if(k>=0)return k}}catch(e){}return 0}
+function push(el){el.classList.add('on');stack.push(el);document.documentElement.style.overflow='hidden';try{history.pushState({em:stack.length},'')}catch(e){}}
+function pop(fromHist){const el=stack.pop();if(!el)return;el.classList.remove('on');if(!stack.length)document.documentElement.style.overflow='';if(!fromHist){try{history.back()}catch(e){}}}
+addEventListener('popstate',ev=>{if(stack.length&&!(history.state&&history.state.em>=stack.length)){pop(true);ev.stopImmediatePropagation()}},true);
+function full(top,big,sm,en){const f=st.f;f.classList.remove('rot');Z=1;f.style.setProperty('--z',1);f.querySelector('.em-fi p').textContent=top;f.querySelector('.big').textContent=big;f.querySelector('.sm').textContent=sm||'';f.querySelector('.en').textContent=en||'';push(f);f.querySelector('.x').focus()}
+const tel=s=>s.replace(/[^\d+]/g,'');
+const cityOf=d=>d?(d.side&&d.ho.some(x=>x[1]==='hotel-zjj')?'zj':d.c):'bj';
+function render(ci,di,pick,both){
+ const c=E.city[ci],p=E.post[c.post],day=E.days[di];
+ const here=day&&(day.c===ci||day.side===ci);
+ const hotels=(here?day.ho:[]).map(([lab,h])=>E.hotel[h]?{h:Object.assign({},E.hotel[h],{lab})}:{none:(lab?lab+': ':'')+(E.noh[h]||'Hotel not booked yet')});
+ const hotelHTML=hotels.length?hotels.map(x=>x.h?`<div class="em-card">${x.h.lab?`<p class="lb">${esc(x.h.lab)}</p>`:''}<p class="zh">${esc(x.h.cn)}</p><p class="ca">${esc(x.h.ca)}</p><p class="en">${esc(x.h.n)}</p><button type="button" class="em-drv" data-full="h:${esc(x.h.id)}">Show driver</button></div>`:`<div class="em-card"><p class="en" style="margin:0">${esc(x.none)}</p></div>`).join(''):`<div class="em-card"><p class="en" style="margin:0">No hotel in ${esc(c.n)} on ${esc(day?day.n:'this day')}. Tap Change above to pick where you are.</p></div>`;
+ const N=c.hk?E.numsHK:c.jp?E.numsJP:E.nums;
+ const cl=([n,en,cn])=>`<a class="em-call" href="tel:${n}"><b>${n}</b><span>${esc(en)}</span><small>${esc(cn)}</small></a>`;const nums=N.map(cl).join('');
+ const tels=[['Main line',p.tel]].concat(p.ah!==p.tel?[['After hours',p.ah]]:[]);
+ st.s.querySelector('.em-w').innerHTML=`<div class="em-ctx"><span><b>${esc(c.n)}</b> · ${esc(day?day.n:'')}</span><button type="button" data-pk aria-expanded="${!!pick}">Change</button></div>
+ <div class="em-pick" ${pick?'':'hidden'}><div>${Object.keys(E.city).map(k=>`<button type="button" data-city="${k}" aria-pressed="${k===ci}">${esc(E.city[k].n)}</button>`).join('')}</div><div class="dy"><button type="button" data-step="-1" aria-label="Day before">‹</button><span>${esc(day?day.n:'')}</span><button type="button" data-step="1" aria-label="Day after">›</button></div></div>
+ ${both?`<p class="em-gl">Mainland China</p><div class="em-calls">${E.nums.map(cl).join('')}</div><p class="em-gl">Hong Kong</p><div class="em-calls one">${E.numsHK.map(cl).join('')}</div><p class="em-gl">Japan</p><div class="em-calls">${E.numsJP.map(cl).join('')}</div><p class="em-note">Free from any phone. 999 is police, ambulance and fire in Hong Kong; in Japan, 110 is police and 119 is ambulance and fire. In China, staff may not speak English, so show a phrase below.</p>`:`<div class="em-calls${N.length===1?' one':''}">${nums}</div><p class="em-note">Free from any phone. ${c.hk?'999 is police, ambulance and fire.':c.jp?'110 is police; 119 is ambulance and fire.':'Staff may not speak English, so show a phrase below.'}</p>`}
+ <div class="em-sl"><i>宿</i><b>Tonight</b></div>${hotelHTML}
+ <div class="em-sl"><i>美</i><b>U.S. help</b></div><div class="em-card"><p class="lb">${esc(p.n)}</p><p class="zh" style="font-size:21px">${esc(p.cn)}</p><p class="ca">${esc(p.ca)}</p><p class="en">${esc(p.a)}</p>${c.note?`<p class="x">${esc(c.note)}</p>`:''}<hr>${tels.map(([l,t])=>`<a class="em-tel" href="tel:${tel(t)}"><span>${l}</span><b>${esc(t)}</b></a>`).join('')}${p.ah===p.tel?'<p class="x" style="margin-top:2px">Answers after hours too.</p>':''}<button type="button" class="em-drv" data-full="p:${esc(c.post)}">Show driver</button></div>
+ ${c.jp?'':`<div class="em-sl"><i>话</i><b>Show someone</b></div><div class="em-ph">${E.ph.map(([cn,en],i)=>`<button type="button" data-full="x:${i}"><div><b>${esc(cn)}</b><span>${esc(en)}</span></div><i aria-hidden="true">›</i></button>`).join('')}</div>`}
+ <button type="button" class="em-back" data-close>Back to the trip</button>
+ <p class="em-src">U.S. office details from travel.state.gov, checked Dec 16. Works with no signal.</p>`;
+ st.ci=ci;st.di=di;
+}
+
+function hotelPop(di){const d=E.days[di];if(!d)return;const hp=st.hp;hp.classList.remove('em-of');hp.setAttribute('aria-label','Tonight’s hotel');
+ const items=d.ho.map(([lab,h])=>{const x=E.hotel[h];if(!x)return `<div class="em-hpc">${lab?`<p class="lb">${esc(lab)}</p>`:''}<p class="em-hpn">${esc(E.noh[h]||'Hotel not booked yet')}</p></div>`;
+  return `<div class="em-hpc">${lab?`<p class="lb">${esc(lab)}</p>`:''}<p class="zh" lang="zh-Hans">${esc(x.cn)}</p><p class="ca" lang="zh-Hans">${esc(x.ca)}</p><p class="en">${esc(x.n)}${x.a?' · '+esc(x.a):''}</p>${x.nb?`<p class="nb">${esc(x.nb)}</p>`:''}<button type="button" class="em-drv" data-full="h:${esc(x.id)}">Full screen for the driver</button></div>`}).join('');
+ hp.querySelector('.em-hpw').innerHTML=`<div class="em-hpt"><div><b>请带我去 · Take me to this hotel</b><small>${esc(d.n)} · tonight</small></div><button type="button" class="em-hpx" aria-label="Close">✕</button></div>${items}`;
+ push(hp);hp.querySelector('.em-hpx').focus()}
+function ofPop(di){const d=E.days[di],O=E.of,S=O&&O.d[di];if(!d||!S)return;const hp=st.hp;
+ const deg=n=>(n<0?'−'+(-n):n)+'°';
+ const wx=w=>w.map(([c,h,l,hf,lf],i)=>`${w.length>1?esc(c)+' ':''}${deg(h)} / ${deg(l)}C <span>(${deg(hf)} / ${deg(lf)}F)</span>`).join(' · ');
+ const bags=x=>{const by={};x.forEach(([n,b])=>{(by[b]=by[b]||[]).push(n)});const L=[];
+  ['wear','side','back','carry','phone'].forEach(b=>{if(by[b])L.push(`<b>${esc(by[b].join(', '))}</b>: ${esc(O.bag[b].toLowerCase())}`)});
+  if(by.checked)L.push(L.length?'the rest: checked bag':'all in the checked bag');return L.join(' · ')};
+ const seg=(s,i)=>{const o=O.of[s.o];const all=s.it.concat(s.x||[]);
+  return `${s.ch&&i?`<p class="em-ofc"><span aria-hidden="true">↺</span>${esc(s.ch)}</p>`:''}<div class="em-ofs"><p class="lb">${s.g?`<i>${esc(s.g)}</i> · `:''}${esc(s.w)} · ${esc(s.a)}</p><h3>${esc(o[0])}</h3><p class="vi">${esc(o[1])}</p><p class="tp">Typical ${wx(s.wx)}</p><ul>${s.it.map(([n])=>`<li>${esc(n)}</li>`).join('')}${(s.x||[]).map(([n])=>`<li class="ex">+ ${esc(n)}</li>`).join('')}</ul><p class="bg">Packing: ${bags(all)}</p>${s.t||o[2]?`<p class="tip">${esc(s.t||o[2])}</p>`:''}</div>`};
+ const pk=document.getElementById('pack')?'#pack':'pack.html';
+ hp.setAttribute('aria-label','What to wear');hp.classList.add('em-of');
+ hp.querySelector('.em-hpw').innerHTML=`<div class="em-hpt"><div><b>What to wear</b><small>${esc(d.n)}${S.length>1&&!S[0].g?' · '+S.length+' outfits':''}${S[0].g?' · the groups split':''}</small></div><button type="button" class="em-hpx" aria-label="Close">✕</button></div>${S.map(seg).join('')}<p class="em-off">Temperatures are typical for the month, not a forecast. Bags match the <a href="${pk}">packing list</a>.</p>`;
+ push(hp);hp.querySelector('.em-hpx').focus()}
+function openDay(di){di=Math.max(0,Math.min(E.days.length-1,+di||0));render(cityOf(E.days[di]),di);push(st.s);st.s.scrollTop=0;st.s.querySelector('.em-top button').focus()}
+function onFull(v){const[k,id]=v.split(':');
+  if(k==='h'){const h=E.hotel[id];full('请带我去 · Please take me to',h.cn,h.ca,h.n)}
+  else if(k==='p'){const p=E.post[id];full('请带我去 · Please take me to',p.cn,p.ca,p.n)}
+  else{const[cn,en]=E.ph[+id];full('',cn,'',en)}}
+function open(){const di=dayIdx();render(cityOf(E.days[di]),di,0,chinaIdx()<0);push(st.s);st.s.scrollTop=0;st.s.querySelector('.em-top button').focus()}
+function init(){
+ const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+ const b=document.createElement('button');b.type='button';b.className='em-b';b.innerHTML='<span>急</span>Emergency';b.setAttribute('aria-label','Emergency card: numbers, hotel, U.S. embassy, phrases');
+ const sh=document.createElement('div');sh.className='em-s';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label','Emergency card');sh.innerHTML='<div class="em-top"><button type="button" aria-label="Back to the trip">‹ Back</button><h2><i>急</i>Emergency</h2></div><div class="em-w"></div>';
+ const f=document.createElement('div');f.className='em-f';f.setAttribute('role','dialog');f.setAttribute('aria-modal','true');f.setAttribute('aria-label','Full screen');f.innerHTML='<div class="em-ft"><button type="button" class="x">‹ Back</button><span><button type="button" data-z="-1" aria-label="Smaller text">A−</button><button type="button" data-z="1" aria-label="Bigger text">A+</button><button type="button" data-rot aria-label="Turn sideways">Turn ↻</button></span></div><div class="em-fi"><p></p><div class="big"></div><div class="sm"></div><div class="en"></div></div>';
+ const hp=document.createElement('div');hp.className='em-hp';hp.setAttribute('role','dialog');hp.setAttribute('aria-modal','true');hp.setAttribute('aria-label','Tonight’s hotel');hp.innerHTML='<div class="em-hpw"></div>';
+ document.body.append(sh,f,hp);st={s:sh,f,hp};
+ hp.addEventListener('click',e=>{if(e.target===hp){pop(false);return}if(e.target.closest('a[href]')){pop(false);return}const t=e.target.closest('button');if(!t)return;if(t.classList.contains('em-hpx')){pop(false);return}if(t.dataset.full)onFull(t.dataset.full)});
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-ho-day],[data-em-day],[data-of-day]');if(!t||t.closest('.em-s,.em-hp'))return;e.preventDefault();if(t.dataset.hoDay!==undefined)hotelPop(+t.dataset.hoDay);else if(t.dataset.ofDay!==undefined)ofPop(+t.dataset.ofDay);else openDay(+t.dataset.emDay)});
+ sh.querySelector('.em-top button').addEventListener('click',()=>pop(false));
+ f.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.classList.contains('x'))pop(false);else if(t.dataset.rot!==undefined)f.classList.toggle('rot');else if(t.dataset.z){Z=Math.max(.6,Math.min(1.8,Z+0.2*+t.dataset.z));f.style.setProperty('--z',Z)}});
+ sh.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.close!==undefined){pop(false);return}
+  if(t.dataset.pk!==undefined){const pk=sh.querySelector('.em-pick');pk.hidden=!pk.hidden;t.setAttribute('aria-expanded',!pk.hidden);return}
+  if(t.dataset.city){render(t.dataset.city,st.di,1);return}
+  if(t.dataset.step){const di=Math.max(0,Math.min(E.days.length-1,st.di+ +t.dataset.step));render(cityOf(E.days[di]),di,1);return}
+  const v=t.dataset.full;if(!v)return;onFull(v)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length)pop(false)});
+ document.querySelectorAll('[data-em-open]').forEach(x=>x.addEventListener('click',e=>{e.preventDefault();open()}));
+ if(location.hash==='#emergency')open();
+ addEventListener('hashchange',()=>{if(location.hash==='#emergency'&&!stack.length)open()});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+window.__em={render,open,openDay,hotelPop,ofPop,get st(){return st}};
+})();
+
+</script>
+<script>
+(()=>{const root=document.getElementById('ph-app');if(!root)return;
+const doc=document.documentElement;
+const vis=el=>[...el.querySelectorAll('.vl')];
+// speech: the page's Claude voice where the site offers it, else the device's own voice
+const SS=window.speechSynthesis;let voices=[],tts=null,btn=null,utt=null,wd=0,tstart=0,tbad=0;
+const note=root.querySelector('.phvoice');
+const msg=document.createElement('div');msg.className='phmsg';msg.setAttribute('role','status');msg.hidden=true;document.body.appendChild(msg);let mt=0;
+const tell=(t,ms)=>{clearTimeout(mt);msg.textContent=t;msg.hidden=false;mt=setTimeout(()=>{msg.hidden=true},ms||7000)};
+const showBtns=()=>{root.querySelectorAll('.php').forEach(b=>b.hidden=false);fsay.hidden=false};
+const mark=(b,on)=>{if(!b)return;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')};
+const done=()=>{clearTimeout(wd);mark(btn,false);if(fsay)fsay.textContent='Play';btn=null};
+const pick=lang=>{const l=lang.toLowerCase();return voices.find(v=>v.lang.toLowerCase().replace('_','-')===l)||(l==='zh-hk'?voices.find(v=>/yue|zh-hk|cantonese/i.test(v.lang+v.name)):voices.find(v=>/^zh/i.test(v.lang)&&!/hk|tw/i.test(v.lang)))};
+const NOVOICE='No Chinese voice on this device, so it may stay silent. iPhone: Settings › Accessibility › Spoken Content › Voices › Chinese. Mac: System Settings › Accessibility › Spoken Content › System voice › Manage voices. Android: Text-to-speech settings.';
+const device=(t,lang,b)=>{const NOSND=window.claude?OFFL:'No sound came out. Check the volume, then press play again.';
+ if(!SS){done();tell('This browser can’t play sound here. Read the pinyin and the “say” line instead.');return}
+ if(SS.speaking||SS.pending)SS.cancel();try{SS.resume()}catch(e){}
+ const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=pick(lang);if(v)u.voice=v;u.rate=0.8;utt=u;
+ let st=0;u.onstart=()=>{st=1;clearTimeout(wd);wd=setTimeout(()=>{if(utt===u){SS.cancel();done()}},4000+t.length*600)};u.onend=()=>{if(utt===u)done()};
+ u.onerror=ev=>{if(utt!==u)return;done();if(ev.error!=='interrupted'&&ev.error!=='canceled')tell(v?NOSND:NOVOICE)};
+ SS.speak(u);
+ wd=setTimeout(()=>{if(utt===u&&!st){SS.cancel();done();tell(v?NOSND:NOVOICE)}},2500)};
+const OFFL='No sound played here. Check your volume and that the tab isn’t muted. The offline copy, opened in Safari or Chrome, uses your device’s voice.';
+const STOPS=['viewer_stopped','busy','rate_limited'];
+const say=(t,lang,b)=>{
+ const same=btn&&btn===b;
+ if(btn){const was=btn;done();if(tts)try{tts.stop()}catch(e){}if(SS)SS.cancel();if(same&&was)return}
+ btn=b;mark(b,true);if(b===fsay)fsay.textContent='Playing…';
+ if(tts){const mine=b;tstart=0;clearTimeout(wd);wd=setTimeout(()=>{if(btn===mine&&!tstart){try{tts.stop()}catch(_){}tbad++;if(tbad>=2)tts=null;device(t,lang,mine)}},4500);tts.speak(t,{language:lang,rate:0.8}).then(()=>{if(btn===mine){if(tstart)done();else{clearTimeout(wd);tbad++;if(tbad>=2)tts=null;device(t,lang,mine)}}},e=>{if(btn!==mine)return;clearTimeout(wd);const c=e&&e.code;
+   if(c==='viewer_stopped'){done();return}
+   if(c==='busy'||c==='rate_limited'){done();tell(c==='busy'?'Finish dictating first, then press play again.':'Too many plays in a row. Wait a moment and try again.');return}
+   if(c==='not_granted')tts=null;device(t,lang,mine)});return}
+ device(t,lang,b)};
+const ready=()=>{voices=SS.getVoices()||[];const zh=voices.some(v=>/^zh|yue/i.test(v.lang));showBtns();
+ if(!tts&&!zh&&voices.length&&note){note.hidden=false;note.textContent=NOVOICE}};
+const F=document.getElementById('phf'),fz=F.querySelector('.phf-zh'),fp=F.querySelector('.phf-py'),fe=F.querySelector('.phf-en'),fsay=F.querySelector('.phf-say');let cur=null,last=null;
+if(SS){ready();if(SS.addEventListener)SS.addEventListener('voiceschanged',ready);else SS.onvoiceschanged=ready}
+if(window.claude&&typeof window.claude.use==='function'){try{window.claude.use('tts').then(t=>{if(t){tts=t;try{t.onState(({state})=>{if(state==='speaking'||state==='paused')tstart=1})}catch(_){}if(note)note.hidden=true;showBtns()}},()=>{})}catch(e){}}
+const textOf=c=>{const z=c.querySelector('.phs .zh');const ls=vis(z);return ls.length?ls.map(s=>s.textContent).join(''):z.textContent};
+const show=c=>{const z=c.querySelector('.phs .zh'),py=c.querySelector('.py'),en=c.querySelector('.en');const full=z.querySelector('.vl');
+ fz.innerHTML='';fp.innerHTML='';fe.innerHTML='';
+ if(full){vis(z).forEach(s=>{const d=document.createElement('div');d.textContent=s.textContent;fz.appendChild(d)});vis(py).forEach(s=>{const d=document.createElement('div');d.textContent=s.textContent;fp.appendChild(d)});vis(en).forEach(s=>{const d=document.createElement('div');d.textContent=s.textContent;fe.appendChild(d)})}
+ else{fz.textContent=z.textContent;fp.textContent=py.textContent;fe.textContent=en.textContent}
+ F.classList.toggle('long',!!full);F.lang=z.closest('[lang]').lang;const pb=c.querySelector('.php');cur={t:textOf(c),lang:pb?pb.dataset.lang:'zh-CN'};
+ last=document.activeElement;F.hidden=false;document.body.style.overflow='hidden';F.querySelector('.phf-x').focus()};
+const hide=()=>{F.hidden=true;document.body.style.overflow='';if(btn){done();if(tts)try{tts.stop()}catch(e){}SS&&SS.cancel()}last&&last.focus&&last.focus()};
+root.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.matches('[data-ph-show]')){show(b.closest('.phc'));return}
+ if(b.matches('[data-say-full]')){say(textOf(b.closest('.phc')),'zh-CN',b);return}
+ if(b.dataset.say){say(b.dataset.say,b.dataset.lang||'zh-CN',b);return}
+ if(b.matches('.phf-x')){hide();return}
+ if(b.matches('.phf-say')&&cur){say(cur.t,cur.lang,b);return}});
+F.addEventListener('click',ev=>{if(ev.target===F)hide()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!F.hidden)hide()});
+if(location.hash==='#ph-veg-show'){const c=root.querySelector('#ph-veg .phc.full');c&&show(c)}
+})();
+
+</script>
+<nav class="tb" aria-label="Site sections"><a href="index.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</a><a href="itinerary.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg></span>Days</a><a href="places.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>Places</a><a href="phrases.html" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>Phrases</a><a href="pack.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 016 0v2"/></svg></span>Pack</a><a href="#help" class="sos" data-tb-sos aria-label="Emergency card"><span class="ic"><i lang="zh">急</i></span>SOS</a></nav><script>(()=>{const s=document.querySelector('.tb [data-tb-sos]');s&&s.addEventListener('click',e=>{e.preventDefault();if(window.__em&&window.__em.open)window.__em.open();else{const h=document.getElementById('help');h&&h.scrollIntoView()}});
+const spy=document.querySelectorAll('.tb [data-spy]');if(spy.length){const ids=[...spy].map(a=>a.dataset.spy);let raf;
+ const upd=()=>{let cur=ids[0];for(const id of ids){const el=document.getElementById(id);if(el&&!el.hidden&&el.getBoundingClientRect().top<innerHeight*0.4)cur=id}
+  spy.forEach(a=>a.dataset.spy===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+ addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});upd()}})()</script><!--/tb--><script id="gh-nopay-js">(function(){function z(r){(r||document).querySelectorAll('a[href^="pay.html"],a[href^="./pay.html"]').forEach(function(a){var p=a.previousElementSibling;if(p&&p.tagName==='SPAN'&&p.textContent.trim()==='\u00b7')p.remove();a.remove()})}z();new MutationObserver(function(){z()}).observe(document.documentElement,{childList:true,subtree:true})})();</script></body>
+</html>
