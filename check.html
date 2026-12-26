@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline check · China trip</title>
+<body style="font:16px/1.5 system-ui,-apple-system,sans-serif;padding:24px;max-width:640px;margin:auto"><h1 style="font-size:22px">Is the trip site saved on this phone?</h1><p id="o">Checking…</p><ul id="l"></ul><p><a href="index.html">Back to the trip site</a></p>
+<script>
+var C=["index.html","itinerary.html","places.html","pack.html","phrases.html","places.json","tripmap.js"];
+function say(t){document.getElementById('o').textContent=t}
+if(!('serviceWorker' in navigator)){say('This browser can’t save the site for offline use.')}else{
+navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){var n=0;(function t(){Promise.all(C.map(function(u){return caches.match(u,{ignoreSearch:true}).then(function(r){return [u,!!r]})})).then(function(rs){var ok=rs.every(function(r){return r[1]});document.getElementById('l').innerHTML=rs.map(function(r){return '<li>'+r[0]+': '+(r[1]?'saved':'not yet')+'</li>'}).join('');if(ok)say('Yes. Every page is saved, so the site opens with no signal.');else if(n++<20){say('Saving…');setTimeout(t,1500)}else say('Not saved yet. Open it again while you have signal.')})})()}).catch(function(e){say('Saving failed: '+e)})}
+</script>
