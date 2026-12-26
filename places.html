@@ -91,7 +91,7 @@ header{padding-top:18px}
 .bd{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .b{font-size:11.5px;font-weight:600;border-radius:999px;padding:0 8px;line-height:20px;border:1px solid #bdbab3;color:var(--mute);background:#fff;white-space:nowrap}
 .b.plan{background:var(--red);border-color:var(--red);color:#fff}
-.b.veg{border-color:#2f6b3a;color:#2f6b3a}.b.nw{border-color:#6b4fa0;color:#6b4fa0}
+.b.veg{border-color:#2f6b3a;color:#2f6b3a}.nwk{background:#f3effa;border-radius:10px;padding:2px 12px 8px}.nwk h3{color:#6b4fa0}.b.nw{border-color:#6b4fa0;color:#6b4fa0}
 .b.op{border-color:#2f6b3a;color:#2f6b3a;background:#eef5ef}.b.cs{border-color:#8a4b00;color:#8a4b00;background:#fbf3e6}.b.sh{color:var(--mute);border-color:#cfcbc2;background:var(--wash)}.b.ds{border-color:#22577a;color:#22577a}
 .mr{display:flex;align-items:center;gap:10px}.opn{height:36px;border:1px solid #cfcbc2;border-radius:999px;background:#fff;padding:0 14px;font-size:14px;font-weight:600;color:var(--ink)}.opn[aria-pressed=true]{background:#2f6b3a;border-color:#2f6b3a;color:#fff}
 .nn{font-size:13px;color:var(--mute);margin:-2px 0 8px}
@@ -950,7 +950,7 @@ function detail(id,push){
   tile('',`href="${apple}" target="_blank" rel="noopener"`,'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>','Apple Maps'),
   p.pl?tile('',`href="${esc(p.pl)}" target="_blank" rel="noopener"`,'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/>','Photos'):'',
   tile(' sv','id="star" aria-pressed="'+saved.has(p.id)+'"',saved.has(p.id)?'<path fill="currentColor" d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.2 6L12 16.4 6.6 19.3l1.2-6L3.4 9.2l6-.7z"/>':'<path d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.2 6L12 16.4 6.6 19.3l1.2-6L3.4 9.2l6-.7z"/>',saved.has(p.id)?'Saved':'Save')].filter(Boolean);
- const more=[window.enHTML?enHTML(p.id,1):'',(p.nt||[]).length?`<div class="sec"><h3>Notes</h3><ul class="ul">${p.nt.map(n=>`<li>${esc(n.replace(/^Doc:\s*/,'From the activities doc: '))}</li>`).join('')}</ul></div>`:'',
+ const more=[(p.nt||[]).length?`<div class="sec"><h3>Notes</h3><ul class="ul">${p.nt.map(n=>`<li>${esc(n.replace(/^Doc:\s*/,'From the activities doc: '))}</li>`).join('')}</ul></div>`:'',
   rest.length?`<div class="sec"><h3>Everything else we found</h3><dl class="kv">${rest.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`:'',
   `<div class="sec src"><h3>Sources</h3>${(p.l||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}${(p.src||[]).length?`<p>From: ${esc(p.src.join(', '))}${/^[A-Z]+-\d/.test(p.id)?` · ${esc(p.id)}`:''}</p>`:''}<p class="hint">${p.vf?'Rechecked Dec 16, but things change. Glance at Amap or Dianping before going.':'Hours and prices may be out of date. Check Amap or Dianping before going.'}</p></div>`].join('');
  $('#pane').innerHTML=`<article class="dt" aria-labelledby="dtt">
@@ -965,6 +965,8 @@ function detail(id,push){
  ${p.vf?`<div class="vf${p.vf[0]==='warn'?' w':''}"><b>${p.vf[0]==='warn'?'Rechecked Dec 16 · not fully confirmed':'Rechecked Dec 16'}</b>${esc(p.vf[1]||'Hours and price above match current sources.')}${p.vf[2]?` <a href="${esc(p.vf[2])}" target="_blank" rel="noopener">${esc(host(p.vf[2]))}</a>`:''}</div>`:''}
  ${veg.length?`<div class="blk"><h3>Vegetarian</h3><dl class="kv">${veg.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`:''}
  ${p.an||p.tk?`<div class="blk"><h3>Our take</h3>${p.an?`<div class="note"><small>Anish's note</small>${esc(p.an)}</div>`:''}${p.tk?`<div class="note"><small>Planning read</small>${esc(p.tk)}</div>`:''}</div>`:''}
+ ${p.nc?`<div class="blk nwk"><h3>${p.nc==='confirmed'?'New find':'New find, partly checked'}</h3><p>${esc(((p.dt||[]).find(r=>r[0]==='Research status')||[,''])[1])}</p></div>`:''}
+ ${window.enHTML?enHTML(p.id,1):''}
  <details class="mr2"><summary>More details and sources</summary>${more}</details>
  </div></article>`;
  const pane=$('#pane');pane.classList.add('on');pane.scrollTop=0;const dt0=pane.querySelector('.dt');if(dt0)dt0.scrollTop=0;
@@ -1126,5 +1128,5 @@ const spy=document.querySelectorAll('.tb [data-spy]');if(spy.length){const ids=[
  addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});upd()}})()</script><!--/tb--><script id="gh-nopay-js">(function(){function z(r){(r||document).querySelectorAll('a[href^="pay.html"],a[href^="./pay.html"]').forEach(function(a){var p=a.previousElementSibling;if(p&&p.tagName==='SPAN'&&p.textContent.trim()==='\u00b7')p.remove();a.remove()})}z();new MutationObserver(function(){z()}).observe(document.documentElement,{childList:true,subtree:true})})();</script><script id="gh-sw">(function(){if(!('serviceWorker' in navigator))return;var C=["index.html", "itinerary.html", "places.html", "pack.html", "phrases.html", "places.json", "tripmap.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 function toast(t){var d=document.createElement('div');d.textContent=t;d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:10px 16px;border-radius:999px;font:500 14px/1.3 system-ui,-apple-system,sans-serif;z-index:99999;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},4500)}
 function check(){return Promise.all(C.map(function(u){return caches.match(u,{ignoreSearch:true})})).then(function(r){return r.every(Boolean)})}
-window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){var n=0;(function tick(){check().then(function(ok){if(ok){if(localStorage.getItem('ct-offline')!=="ct-e4c8eb7a4e"){localStorage.setItem('ct-offline',"ct-e4c8eb7a4e");toast('Saved on this phone. It now opens with no signal.')}}else if(n++<20)setTimeout(tick,1500)})})()}).catch(function(){})})})();</script></body>
+window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){var n=0;(function tick(){check().then(function(ok){if(ok){if(localStorage.getItem('ct-offline')!=="ct-4c2d681d50"){localStorage.setItem('ct-offline',"ct-4c2d681d50");toast('Saved on this phone. It now opens with no signal.')}}else if(n++<20)setTimeout(tick,1500)})})()}).catch(function(){})})})();</script></body>
 </html>
