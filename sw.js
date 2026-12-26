@@ -1,5 +1,5 @@
 // Saves the trip site on the phone so it opens with no signal.
-const V="ct-6169c28409", CORE=["index.html", "itinerary.html", "places.html", "pack.html", "phrases.html", "places.json", "tripmap.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
+const V="ct-e4c8eb7a4e", CORE=["index.html", "itinerary.html", "places.html", "pack.html", "phrases.html", "places.json", "tripmap.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k.startsWith('ct-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
